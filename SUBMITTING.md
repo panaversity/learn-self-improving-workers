@@ -1,0 +1,119 @@
+# Submitting Your Work
+
+This bootcamp is also an assignment. You do all your work in **your own fork** of this repository, and you submit your fork once through the submission form. The grader reads everything else from your fork: your code, your step tags, your notes, your run evidence and your eval reports.
+
+> ⛔ **Do not open pull requests to this repository.** Pull requests to `panaversity/learn-self-improving-workers` are not how you submit, and they will be closed without review. Your work stays in your fork. If you have a question, [create an issue](https://github.com/panaversity/learn-self-improving-workers/issues) instead (see [Getting help](#getting-help)).
+
+## 1. Fork the repository
+
+1. Sign in to GitHub and open https://github.com/panaversity/learn-self-improving-workers.
+2. Click **Fork**, then choose your own account as the owner.
+3. Keep the repository name `learn-self-improving-workers`, and leave **Copy the `main` branch only** checked.
+
+Your fork is public, like the original. Never commit secrets (see [Keep secrets out of git](#7-keep-secrets-out-of-git)).
+
+## 2. Clone your fork
+
+Clone **your fork**, not the original, in [GitHub Desktop](https://desktop.github.com/download/): choose **File → Clone Repository**, pick `<your-username>/learn-self-improving-workers` on the **GitHub.com** tab, choose where to save it, and click **Clone**. When GitHub Desktop asks how you plan to use this fork, choose **For my own purposes**.
+
+<details>
+<summary>Prefer the command line?</summary>
+
+```bash
+git clone https://github.com/<your-username>/learn-self-improving-workers.git
+cd learn-self-improving-workers
+git remote add upstream https://github.com/panaversity/learn-self-improving-workers.git
+```
+
+</details>
+
+Then set up your Claude project with your local folder and your fork, and tell it never to commit or push, as in [How we work](README.md#how-we-work-local-first-human-in-the-loop).
+
+## 3. Keep your fork in sync
+
+Before starting each step, open your fork on GitHub and click **Sync fork → Update branch**, then click **Fetch origin** and **Pull origin** in GitHub Desktop.
+
+To avoid merge conflicts, don't edit the bootcamp's own files (`README.md`, `AGENTS.md`, `SUBMITTING.md`, `docs/`, and the `README.md` inside each step folder). Put your own notes in a `NOTES.md` inside the step folder.
+
+## 4. Do the work in each step folder
+
+- Start with the readiness check in [`step-00-readiness-check/`](step-00-readiness-check/). It isn't graded.
+- Work through the steps in order. All your code for a step goes inside its folder, and each step starts from a copy of your previous step's code.
+- Commit often, with clear messages, in GitHub Desktop. Claude doesn't commit for you, so every commit is one you have read.
+
+## 5. Run on your own accounts
+
+Every student uses **their own** accounts, made for the bootcamp:
+
+- **Anthropic Console:** a workspace made for the bootcamp, with a monthly spending limit, and its own API key. From step 5 your hosted worker's agents and environments live in this workspace, named with the step number, so a later step doesn't replace an earlier one.
+- **Cloudflare:** your own Workers (the portal, the webhooks and the action layer), named `lsiw-step-NN-<part>`.
+- **Neon:** your own project for this bootcamp, with one branch per step from step 3. Delete a step's branch once its grade is in (see [Costs and cleanup](docs/costs-and-cleanup.md)).
+- **Stripe:** test mode only (step 23).
+
+Keep each step's hosted parts running until it has been graded, and write their URLs and resource names at the top of that step's `NOTES.md`.
+
+## 6. Tag each finished step
+
+When a step is finished and tested, and its evidence is committed (see [section 8](#8-submit-your-work)), tag it in GitHub Desktop: in **History**, right-click the step's last commit, choose **Create Tag…**, name it `step-01-done`, then click **Push origin**.
+
+Tags are final. To fix something after tagging, commit the fix and add a new tag with a version suffix (`step-01-done-v2`). The grader reads the highest version of each step's tag.
+
+## 7. Keep secrets out of git
+
+- Keep local values in `.env` (Node scripts) and `.dev.vars` (Workers), and deployed values in `wrangler secret put` and your Console workspace. The `.gitignore` already keeps them out of git.
+- Never commit an API key, a vault credential, a token or a connection string. Commit `.env.example` and `.dev.vars.example` with placeholders.
+- Never commit a trace or a transcript that holds a real person's data or a key. The bootcamp's data is made up, so keep it that way.
+- If you commit a secret by accident, **rotate it right away**. Deleting the commit isn't enough, because your fork is public.
+
+## 8. Submit your work
+
+You submit **once**, through the form, and your work is judged from your fork.
+
+**📝 Submission form:** the link will be added here before the first cohort starts.
+
+**Before you submit, for every step you finished, your fork has:**
+
+- the step's code, committed and pushed, with its `step-NN-done` tag;
+- the step's **run evidence** in its folder: `run.md`, a short record of one real run (its trigger, the company and person it ran for, the tools it called, its stop reason, its cost and its request ids), and `trace.png`, a screenshot of that run's trace. From step 6, add `portal.png`, the run as the person saw it in Stockroom's portal. Crop out anything private;
+- from step 8, the step's **eval report** (`eval-report.md`), produced by `npm run eval`;
+- the step's `NOTES.md`, with its URLs and resource names at the top and, for a milestone step, the link to its defence video.
+
+**The form asks for:** your name and contact details, where you study and your student ID; your fork's URL; the last step you completed; the portal URL of that step (from step 6); and the link to your latest project defence video.
+
+## 9. How each step is graded
+
+Each step is graded out of 10, and passes at 7.
+
+| Criterion | Points | What the grader checks |
+| --- | --- | --- |
+| A real run | 2 | The worker does the step's job in a real run, as `run.md` and `trace.png` show, and the grader can repeat it from your notes |
+| Builds what the step asks | 2 | Everything in the step's **What you will build** and **Submission checklist** is there, inside the same worker |
+| Measured | 2 | The step's tests pass, and from step 8 its eval report meets the step's target. A failed test outweighs everything else in this row |
+| Design and code quality | 1 | Clear tool definitions, prompts and memory files kept as code, recoverable errors, readable code |
+| Safety, isolation and spend | 2 | No secrets in git, every run has a budget, every governed action goes through the action layer, and from step 6 the cross-tenant suite passes and the step's tenant-isolation item is met |
+| NOTES.md | 1 | A short explanation, in your own words, of what you built, the choices you made and how to run it |
+
+**Project defence (steps 4, 7, 11, 16, 20 and 25):** these steps end a milestone, and each needs a recorded defence (section 10). It is pass or fail: a step that needs one doesn't pass without it. A failed defence can be re-recorded once.
+
+**Automatic fail for the step:** any way for one company to reach another company's data, sessions or memory, or for a lesson learned from one company to reach another's; a governed action (a payment, a credit, a policy change) that can happen without the approval the step requires, or can happen twice; a committed secret that wasn't rotated; or code copied from another student.
+
+**Capstone (step 25)** is graded out of 20: the 10 points above, plus up to 10 more for every core requirement (3), justified extras kept simple (2), the eval results before and after learning (2), the client's acceptance tests in `CLIENT.md` (1), the pricing and unit economics (1) and the demo video (1). It passes at **14 of 20**, with at least 7 of the first 10.
+
+## 10. Defend your project
+
+Claude writes much of your code, so the bootcamp checks that you understand what it wrote. At the end of each milestone (steps 4, 7, 11, 16, 20 and the step 25 capstone) you record a **project defence**: a screen recording, with your voice, of you walking through your own work. Up to five minutes (ten for the capstone), at a link the grader can open without signing in, given in that step's `NOTES.md`.
+
+Cover these four things, in your own words:
+
+1. **It works.** Show one run, in under a minute.
+2. **One run, from its trace.** Follow one run from its trigger through each model call and tool call to its stop reason, and say why it stopped there.
+3. **One isolation or approval decision.** Explain where the run's company and person come from (never from the model), what stops another company's data or memory from reaching it, and which test proves it. From step 12, you may instead explain what stops a governed action from happening without approval, or twice.
+4. **One change you made.** Something Claude proposed that you changed, refused or fixed, and why.
+
+Talk, don't read. The grader may also ask any student for a short live defence on a call.
+
+## Getting help
+
+- Re-read the step's README and ask Claude, in a thread of your Claude project, to explain whatever is unclear.
+- Still stuck, or found a prompt or a link that doesn't work? [Create an issue](https://github.com/panaversity/learn-self-improving-workers/issues). Search the open issues first, name the step in the title, say what you tried, and never paste a key, a token or a connection string.
+- Issues are for questions only. Your work is submitted from your fork, once, through the submission form, never as a pull request or an issue.

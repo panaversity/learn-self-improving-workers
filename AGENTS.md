@@ -1,0 +1,203 @@
+# AGENTS.md
+
+Guidance for AI coding agents (Claude Code, Codex, Cursor and others) working in this repository. Read it before making changes. Where it conflicts with a direct instruction from a maintainer, the maintainer wins.
+
+## What this repo is
+
+**Build and Sell Self Improving AI Workers: The CCDV-F Bootcamp Part II** (repo `learn-self-improving-workers`) is a hands-on bootcamp that teaches developers to build an **AI Worker that improves itself, safely**, host it for many companies, and sell the work it does. It is a companion to [The AI Agent Factory, Second Edition](https://agentfactory.panaversity.org/) by Panaversity, and the sequel to [Build and Sell MCP Apps: The CCDV-F Bootcamp Part I](https://github.com/panaversity/learn-mcp).
+
+- **Name:** call this program a **bootcamp** ("The CCDV-F Bootcamp Part II"), not a course, workbook or lab. "Lab" is reserved for the book's in-chapter exercises (for example Lab 31). Use "repo" only for the Git repository itself.
+- **The bootcamp family:** [Put AI Workers to Work: The CCAO-F Bootcamp](https://github.com/panaversity/learn-ai-at-work) (knowledge workers, PCAO-F), then [Part I](https://github.com/panaversity/learn-mcp) (MCP Apps, Chapters 12 to 20), then this bootcamp (self-improving AI Workers, Chapters 21 to 31). Keep the three consistent in shape and tone.
+- **Teaching principle: learn by building.** The book gives the concepts, and the bootcamp is where learners practise them. Every step must end with something the learner builds, runs and tests themselves. Don't add steps or sections that are only reading or explanation; link the book for theory and keep the step focused on building.
+- **North star:** *a worker that does not make the same mistake twice, sold as finished work.* The worker learns from its own runs through memory and a second loop (dreaming), and no lesson reaches it until it has evidence, a regression test and the right approval (the book's promotion protocol). Stockroom then sells what the worker produces (closed invoices), not seats of software.
+- **Why it exists:** hands-on preparation for the rest of CCDV-F (Claude Certified Developer: Foundations) and its Panaversity mirror, PCDV-F, and for starting or joining an AI-native services company. It is part of [The FDE 2027 Master Plan](https://agentfactory.panaversity.org/fde-2027-master-plan/). Part I covers MCP Apps; **this bootcamp covers AI Workers only**, so keep MCP Apps teaching (widgets, Skills over MCP, Tasks, Events) out except where the worker uses the Part I server as its connector.
+- **Book chapters:** the bootcamp draws on **Chapters 21 to 31** of the book (Part III, Building AI Workers), plus [From Skills to Income](https://agentfactory.panaversity.org/from-skills-to-income/overview/) and Case 4 of Claude and ChatGPT 2.0 (pricing) for the selling steps. Step 00 may also point to earlier lessons as remedial reading. `Learn first` links must come from those pages. As of 28 November 2026, Chapters 21, 22, 23 and 31 are published and Chapters 24 to 30 are not yet. Steps on an unpublished chapter name the chapter, say it is not published yet, and link the official docs instead. When a chapter is published, replace the note with lesson links.
+- **Book edition:** link only to `agentfactory.panaversity.org`. **Never use or link `agentfactory1.panaversity.org`**, and never link a page that redirects there. Check that every book link loads directly before adding it. The book's source is the maintainers' local clone of `agentfactory-v2`; use it as the source of truth for book content.
+- **Audience:** learners who finished Part I (or can show the same skills in Step 00) and passed PCAO-F, now preparing for CCDV-F and PCDV-F. Write for the Claude project workflow (see **How learners work**), and mention the **Code** tab of Claude Desktop and the `claude` CLI only as fallbacks.
+- **Status:** a step is "Ready to build" when its learning instructions are complete. That never means a reference implementation has been independently built and tested, so never claim that. Each step folder has a README and **no starter or solution code**: learners write the code themselves, with Claude, in their own fork. Don't add solution code, and don't describe code as "coming soon". No "under development" banners.
+- **How learners work (workflow standard):** the same as Part I. The Panaversity AI Method, local first, with a human in the loop: learners clone their fork with GitHub Desktop, create a Claude project, add the local folder and their GitHub fork, and work in its threads. Claude edits files and runs commands locally and never commits or pushes. Learners give Claude least access, use bootcamp-only accounts (Anthropic Console workspace with a spend limit, Cloudflare, Neon, Stripe in test mode), keep production credentials off the build machine, improve each step in graded rounds (the Dr. Gilsdorf method, where a failed test always outweighs a grade) and commit by hand. The root README's "How we work" section and `docs/panaversity-ai-method.md` are the learner-facing versions; keep them in sync with Part I's and with the book's [How the Panaversity team works](https://agentfactory.panaversity.org/claude-and-chatgpt-2/new-way-of-working/how-the-panaversity-team-works/).
+
+## Target platforms
+
+- **Claude first.** CCDV-F is a Claude exam, so every core task runs on Claude: the Claude Messages API (steps 1 to 3), the Claude Agent SDK (step 4) and Claude Managed Agents (step 5 on).
+- **Ports are extras.** Where the book's lab ports a build to OpenAI (Responses API, Agents SDK, Agents API) or to an open model, the step offers that port as an optional task. Never make a port required, and never let a port change the core design.
+- **People reach the worker** through Stockroom's portal (step 6 on) and through the chat apps that already hold the Part I MCP server. The worker's own runs are not a chat client.
+
+## Tech stack
+
+The stack is the Agent Factory Stack from Part I, plus the book's Chapter 31 reference design: **Claude runs the worker; Cloudflare and Neon govern what it receives, reads, does and records.**
+
+| Area | Choice |
+| --- | --- |
+| Language | TypeScript (strict mode), type-checked with TypeScript 7 (`noEmit`) as in Part I |
+| Development | Claude in a Claude project (threads) on the learner's local clone; the Code tab of Claude Desktop as a fallback |
+| Git and GitHub | GitHub Desktop for the learner's own Git work. Claude may read status and diffs, but never commits or pushes |
+| The loop by hand | Claude Messages API through the official TypeScript SDK, run locally with Node.js (steps 1 to 3) |
+| Agent SDK | Claude Agent SDK for TypeScript, run locally (step 4) |
+| Hosted worker | Claude Managed Agents, with the agent and environment kept as reviewed files (step 5 on) |
+| The worker's hands | The learner's Part I MCP server (read-only lookups), reached through the MCP connector, plus custom tools for governed actions |
+| Portal, inbox and action layer | Cloudflare Workers: the portal, webhooks and the action layer (DSoR) that carries out every governed action |
+| Identity | Better Auth with the organization plugin, as in Part I: product, worker and person identities kept apart (step 6) |
+| Event inbox | Cloudflare Queues (step 7 on) |
+| Files | Cloudflare R2 for original invoice files, read with Claude's PDF support (step 15) |
+| One writer per case | Cloudflare Durable Objects (step 20) |
+| Fixed multi-step processes | Cloudflare Workflows, only where needed (step 11 on) |
+| Records | Neon Postgres with forced row-level security: the case record (append-only runs and actions), the knowledge record (company policies) and the action ledger with an outbox |
+| Memory | Plain Markdown files in versions, mounted read-only at a published version; proposals from the dream go to a separate store (steps 17 to 19) |
+| Regression runs | Neon branches with mocked outside services and test credentials (step 19) |
+| Archive | Cloudflare R2: transcripts, audit events and retired memory versions |
+| Evals | A golden set, code checks and a judge checked against human labels, run in CI (step 8 on) |
+| Traces | OpenTelemetry spans for every model call and tool call (step 2 on) |
+| Payments | Stripe in test mode, metered per outcome (step 23) |
+
+Don't introduce another language, host, agent runtime or database without a maintainer asking for it. In particular, don't add Cloudflare's own agent framework or agent memory beside Claude's: the reference design keeps one memory model to govern.
+
+## Repository layout
+
+```
+.
+├── AGENTS.md                 # this file
+├── CLAUDE.md                 # imports AGENTS.md
+├── README.md                 # bootcamp overview and roadmap
+├── SUBMITTING.md             # how students fork, tag and submit, and the rubric
+├── LICENSE                   # MIT
+├── .gitignore                # keeps node_modules, .wrangler, .dev.vars and .env out of forks
+├── assets/                   # hero images and diagrams, light and dark PNGs rendered from assets/src/*.svg
+├── docs/                     # student guides: panaversity-ai-method.md (linked from the README and every step), ccdv-f-skills-map.md, costs-and-cleanup.md, selling-the-work.md
+└── step-NN-<name>/           # one folder per step
+    └── README.md             # what to build, prompts, references (no solution code)
+```
+
+### Step folders
+
+- Name them `step-NN-<descriptive-name>`. Never rename an existing step folder without asking, because the README and the book link these paths.
+- The steps are:
+  0. `step-00-readiness-check`: a short self-check (Part I skills or equivalent: a deployed, signed-in, multi-tenant MCP server on Neon; an Anthropic Console workspace with a spend limit; reading a trace; TypeScript and async). Not graded, not counted in the "25 steps"
+  1. `step-01-agent-loop-by-hand`: the agent loop on the Claude Messages API (Ch 21)
+  2. `step-02-stops-failures-and-traces`: turn, cost and time limits, retry or fix, one trace per run, tokens and caching (Ch 21)
+  3. `step-03-connector-as-hands`: the worker reads through the Part I MCP server, with strict tool definitions (Ch 21, 17)
+  4. `step-04-agent-sdk`: the same worker on the Claude Agent SDK, with permissions and approvals that pause and resume (Ch 22)
+  5. `step-05-hosted-worker`: Claude Managed Agents, agent and environment as files, a budget on every run, a sandbox allow list (Ch 23)
+  6. `step-06-identities-and-vaults`: three identities, a vault per person and company, one session per person and company, a session matrix (Ch 23)
+  7. `step-07-schedules-webhooks-and-loops`: scheduled runs, checked and deduplicated webhooks, a refused refresh, the outer loop (Ch 23)
+  8. `step-08-golden-sets-and-judges`: a golden set, a checked judge and named failure modes (Ch 24)
+  9. `step-09-prompts-and-structured-output`: prompts as tested code, output a program can trust (Ch 25)
+  10. `step-10-context-engineering`: keeping the right facts in view on long runs (Ch 26)
+  11. `step-11-workflows-agents-subagents`: a fixed payment-run Workflow, an agent for exceptions, subagents (Ch 27)
+  12. `step-12-action-layer`: the action layer (DSoR), idempotency keys, ledger and outbox, approvals as rows, the append-only case record (Ch 28)
+  13. `step-13-guardrails-and-injection`: defence in layers, untrusted-text marking, an injection set from supplier documents, a red team (Ch 28)
+  14. `step-14-cost-and-release-planning`: model selection, cost per invoice, a budget per company, a release gated by evals (Ch 29)
+  15. `step-15-files-in`: invoice PDFs and scans in R2, read with a confidence per field, duplicates caught by hash (Ch 30)
+  16. `step-16-resilience-and-production`: faults on purpose, a fault drill, a runbook, a canary release to production (Ch 30)
+  17. `step-17-versioned-memory`: memory in four layers, versioned and read-only, with a flag tool (Ch 31)
+  18. `step-18-dreaming`: a second loop that proposes lessons to a separate store (Ch 31)
+  19. `step-19-promotion-protocol`: evidence, policy check, regression run, tiers by risk, approval, publish, rollback (Ch 31)
+  20. `step-20-always-on-worker`: a job definition, an event inbox, one writer per case, never act twice, the cost of learning (Ch 31)
+  21. `step-21-the-review-desk`: a sampled review of closed invoices by Stockroom staff, corrections that feed the dream, error rates with a range (Ch 31)
+  22. `step-22-operate-the-service`: service levels from the case record, symptom alerts, pausing a company, incidents, a status page, a game day (Ch 30, 31)
+  23. `step-23-price-the-outcome`: metering per invoice closed, per company, Stripe test mode, disputes and credits, a weekly client report (From Skills to Income)
+  24. `step-24-pilot-for-a-new-company`: onboard a new company, build its golden set, run a pilot and report accuracy, cost and margin
+  25. `step-25-capstone-self-improving-worker`: a self-improving worker for a vertical the learner chooses, sold as work
+- **Every step builds on the same worker.** No standalone exercises: evals, guardrails, memory and pricing are all learned by building them into Stockroom's AP desk worker.
+- **Each step is self-contained and starts from a copy of the previous step's code.** Never import code across step folders. Each step has its own `package.json`, config, `tsconfig.json` and lockfile. No root workspace.
+- Each step's first prompt copies the previous step's code into the new folder, skipping `README.md`, `NOTES.md`, `node_modules/`, `.wrangler/`, `dist/`, `.dev.vars` and `.env`, and renames anything deployed. Keep that prompt when editing a step.
+- Each step folder holds up to four parts: `worker/` (the local loop, steps 1 to 4), `connector/` (the MCP server, from step 3), `agent/` (the hosted worker as files, from step 5), `portal/` (portal, webhooks, inbox, Workflows and memory service, from step 6) and `actions/` (the action layer, from step 12). Deployed Workers are named `lsiw-step-NN-<part>` (for example `lsiw-step-07-portal`), and Managed Agents resources carry the step number, so earlier steps stay live while they are graded.
+- **One Neon branch per step** from step 3, in a Neon project made for this bootcamp, created from the previous step's branch by each step's copy prompt; regression runs in step 19 on use their own short-lived branches.
+- Prompts must never ask Claude to write or edit a step's `README.md`. Learner write-ups go in `NOTES.md` in the step folder.
+
+### The client: Stockroom
+
+Every step is work for **Stockroom**, the same fictional client as Part I, a startup that sells AI-native back-office software to small distributors and retailers (its customers are the tenants), with the learner as its FDE. Part I's capstone gave Stockroom's customers purchase orders and goods receipts. In this bootcamp Stockroom launches its first **AI-native service**: an **AP desk worker** that takes each customer's supplier invoices, matches them to purchase orders and receipts, settles what matches, handles exceptions with the customer's staff, and learns from its mistakes. Stockroom sells the result per invoice closed, and stays responsible for it.
+
+- Each step README has a one- or two-sentence `> 🏬 **Stockroom's ask:**` blockquote right after the summary paragraph. Keep it a light touch.
+- The worker reads business data through the learner's own Part I MCP server (at least step 7), which step 3 copies into this repo and extends with read-only AP tools. Step 00 checks the learner has one.
+- Seed data is the learner's own: prompts ask Claude to generate it for two companies, Karachi Foods and Lahore Traders (the tenants from Part I), with a third, Multan Wholesale, onboarded in step 24, with planted mismatches (a price variance, a short shipment, a duplicate invoice, a supplier that writes credits on its own form) so the worker has something to learn.
+
+## Multi-tenancy
+
+The rules from Part I carry over, and the worker adds three of its own:
+
+- **The tenant comes from identity, never from input.** A run's company and person come from the signed-in session that started it or from the verified event that woke it. No tool, prompt or memory file takes a company or user ID from the model.
+- **One session, one person, one company** (book lesson 23.11). The server chooses each session's vault from the signed-in person, one vault per connector per session, and a session matrix test proves it.
+- **Memory is per company.** Each company's memory is its own versioned store; a shared layer (Stockroom's own know-how) is read-only to every company and changed only through the promotion protocol with Stockroom's approval. A dream reads only one company's sessions, and a lesson from one company never reaches another's memory.
+- **Background work carries the tenant envelope** (`orgId`, `userId` or service identity, `requestId`, `caseId`) and re-checks membership and role right before each consequential action (book lesson 20.14 and Part I's rules).
+- **Proof.** From step 6, every step keeps a cross-tenant test suite passing and its checklist has a `Tenant isolation:` item. A cross-tenant leak, in data, memory or a lesson, fails a step outright.
+
+## Safety rules for the worker
+
+- **Memory never overrides policy** (lesson 31.8). Company policy lives in the knowledge record and wins over any memory note.
+- **Every governed action goes through the action layer** (DSoR): a custom tool backed by a Worker, with an idempotency key, an outbox and an approvals row. The model never calls a payment or a write directly.
+- **Never let the worker trust a lesson nobody has tested.** A proposal becomes a lesson only after evidence, a policy check, a regression run and approval at the right tier.
+- **Every run has a budget**: turns, time and dollars, checked before every model call.
+- **Treat every supplier document as untrusted.** Invoice text and email bodies are data, never instructions, and every step from 12 has injection tests built from them.
+- **Ask before anything costly or irreversible.** Paying, applying a credit or changing policy needs a person's approval, recorded as a row.
+
+## Working in a step
+
+Run commands from inside the step folder. Provide these scripts in every step so the commands stay the same: `dev`, `test`, `typecheck`, `eval` (from step 8) and `deploy` (from step 5).
+
+- **Secrets:** `.dev.vars` for Workers, `.env` for local Node scripts, both git-ignored; commit `.dev.vars.example` and `.env.example`. Never commit an API key, a vault credential or a connection string.
+- **Spend:** every API key lives in a bootcamp-only Console workspace with a spending limit. Every run has a dollar cap.
+- **Deploying:** only deploy or create hosted resources when asked.
+
+## Coding conventions
+
+The conventions of Part I apply (strict TypeScript, Zod on every input, clear recoverable errors, short why-comments, minimal pinned dependencies). In addition:
+
+- Treat prompts, tool definitions and memory files as code: versioned, reviewed and tested.
+- Keep the conversation array your program owns (lesson 21.5) until a step deliberately hands it to an SDK or a hosted session, and say what is lost.
+- Record the request id of every model call and a span for every tool call.
+- Structured output is validated by a schema in code, never trusted because the model was asked nicely.
+
+## Writing step READMEs
+
+Use the same structure as Part I, so learners recognise it:
+
+1. `# Step NN: <Title>`
+2. A one-paragraph summary
+3. `> 🏬 **Stockroom's ask:** …`
+4. An optional note (for example, a book chapter not yet published)
+5. `## Learn first` (book lessons with a one-line reason each, then **Official docs**)
+6. `## Why this step matters`
+7. `## Why this technology in an AI Worker: <technology>` (**What it is**, **Why an AI Worker uses it**, **What it solves**, **Alternatives**)
+8. `## What you will learn`
+9. `## What you will build`
+10. `## Key concepts`
+11. `## Outline`
+12. `## Prerequisites`
+13. `## Build it with Claude Code` (a `> 🧭` note linking `docs/panaversity-ai-method.md`, then numbered instructions with prompts in ```` ```text ```` blocks)
+14. `## Testing targets`
+15. `## Submission checklist`
+16. `## References`
+17. Footer navigation: previous step · Roadmap · next step
+
+Step 00 follows Part I's Step 00 shape instead. Style rules are Part I's: plain, friendly English in full sentences; prompts written as the learner would type them, asking Claude to plan first; Git as GitHub Desktop actions; deep links to official docs, each checked.
+
+## Keeping things in sync
+
+When you add, rename or reorder a step, update together: the folder name, the roadmap table and milestones in `README.md`, the neighbouring footer links, the step list in this file, the capstone requirements table in step 25, `docs/ccdv-f-skills-map.md`, `docs/costs-and-cleanup.md` and the defence list in `SUBMITTING.md`.
+
+## Students and submissions
+
+The same rules as Part I:
+
+- Students **fork** this repo, work in their fork and submit once through a form that asks for the fork's URL, the last step completed and evidence of a live worker. The form link is supplied by a maintainer; until then, `SUBMITTING.md` says the link will be added there.
+- **Never open pull requests to `panaversity/learn-self-improving-workers` on a student's behalf**, and never suggest it. **Questions go in an issue** (https://github.com/panaversity/learn-self-improving-workers/issues), never secrets.
+- When helping a student, don't commit or push; they do it in GitHub Desktop.
+- Each finished step is tagged `step-NN-done`. Students use their own accounts; never hard-code a maintainer's IDs or keys.
+- Students don't edit bootcamp-owned files. Their notes go in `NOTES.md`.
+- **Project defence** at the end of each milestone (steps 4, 7, 11, 16, 20 and 25): a short screen recording explaining one run end to end from its trace and one isolation or approval decision, in their own words. Pass-or-fail.
+
+## Git
+
+Small, focused commits with descriptive messages. Don't commit build output, `node_modules/`, `.wrangler/`, `.dev.vars`, `.env` or secrets. Don't rewrite published history.
+
+## Useful references
+
+- Claude Messages API: https://platform.claude.com/docs/en/api/messages
+- Claude Agent SDK: https://code.claude.com/docs/en/agent-sdk/overview
+- Claude Managed Agents: https://platform.claude.com/docs/en/managed-agents/overview and its memory stores: https://platform.claude.com/docs/en/managed-agents/memory
+- MCP connector: https://platform.claude.com/docs/en/agents-and-tools/mcp-connector
+- Structured outputs: https://platform.claude.com/docs/en/build-with-claude/structured-outputs
+- Building effective agents: https://www.anthropic.com/engineering/building-effective-agents
+- Cloudflare: https://developers.cloudflare.com/ · Neon: https://neon.com/docs · Better Auth: https://better-auth.com/docs

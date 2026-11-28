@@ -1,0 +1,174 @@
+# Build and Sell Self Improving AI Workers: The CCDV-F Bootcamp Part II
+
+Welcome back! If you finished [Build and Sell MCP Apps: The CCDV-F Bootcamp Part I](https://github.com/panaversity/learn-mcp), you can build a signed-in, multi-tenant MCP server that clients pay for. Now you build the worker that uses it. In this bootcamp you build an **AI Worker** that does a real job for many companies, runs on its own schedule, gets measurably better at the job every week, and never trusts a lesson nobody has tested. Then you learn to **sell the work it does**, not the software.
+
+It is your hands-on preparation for the rest of **CCDV-F** (Claude Certified Developer: Foundations), Anthropic's developer exam, and for **PCDV-F** (Panaversity Certified Developer: Foundations), which mirrors it. Just as important, it prepares you to start or join an **AI-native services company**: a firm that sells finished work at software margins, as a Forward Deployed Engineer (FDE) or as a founder.
+
+> **Every AI worker makes mistakes. A good one does not make the same mistake twice.**
+> *The AI Agent Factory, [Chapter 31](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/)*
+
+This bootcamp is the hands-on companion to the book [The AI Agent Factory, Second Edition](https://agentfactory.panaversity.org/). **You learn by building.** The book teaches the concepts, and this bootcamp is where you practise them: every step ends with something you build, run and test yourself. Each step's README starts with a **Learn first** section that links the book lessons to study first. Those lessons come from **Chapters 21 to 31** of the book, the second half of [Part III, Building AI Workers](https://agentfactory.panaversity.org/building-ai-workers/overview/). Chapters 21, 22, 23 and 31 are published now. Where a chapter isn't published yet (Chapters 24 to 30), the step says so and links the official docs instead, and the step is updated when the chapter arrives.
+
+## Why this bootcamp
+
+- **A hands-on way of learning.** You read the concepts in the book, then build them into one real worker, one small step at a time. By the end, everything you know, you have built yourself.
+- **Hands-on preparation for CCDV-F.** Part I practised the exam's MCP, security and evaluation objectives. This part practises the rest: the agent loop, agent SDKs, hosted agents, evaluation, prompts and structured output, context engineering, agent architecture, guardrails, cost and shipping. The [CCDV-F skills map](docs/ccdv-f-skills-map.md) shows which step practises which objective, and what to study in the book besides.
+- **The second of the book's two products.** The book teaches two products: **MCP Apps** (Part I) and **AI Workers that improve themselves** (this bootcamp). Chapter 31, which this bootcamp ends on, is the capstone of Part III, and Panaversity's own exam questions cover it, because CCDV-F does not.
+- **Sell the work, not the software.** A worker that holds a job can be sold by the job done: per invoice closed, per claim filed, per file reconciled. The last milestone turns your worker into a service a client pays for by the outcome, with the accountability that comes with it.
+- **Part of the FDE 2027 Master Plan.** It is one piece of [The FDE 2027 Master Plan](https://agentfactory.panaversity.org/fde-2027-master-plan/), which trains Forward Deployed Engineers and the next generation of AI startup founders.
+
+### Coming from Part I
+
+| In Part I you built | Here it becomes | Steps |
+| --- | --- | --- |
+| A multi-tenant MCP server on Cloudflare and Neon | The worker's hands: the read-only lookups it calls | 3, 5 |
+| Sign-in with Better Auth, companies and roles | Three identities (product, worker, person) and a vault per person | 6 |
+| Queues, Workflows and Durable Objects | The worker's event inbox, its payment run and one writer per case | 7, 11, 20 |
+| Elicitation confirmations | Approvals as rows, with tiers by risk | 12, 19 |
+| Security hardening | Guardrails in layers, an injection set and a red team | 13 |
+| A tool-selection eval set | A golden set, a checked judge and a regression run before every lesson | 8, 19 |
+| Tests, observability and a production deploy | Fault drills, a production release, a review desk and service levels | 16, 21, 22 |
+| Stripe plans and usage limits | Pricing by outcome, metered per company | 23 |
+
+## Your client: Stockroom
+
+Your client is **Stockroom** again, the startup from Part I that sells AI-native back-office software to small distributors and retailers. You are still its FDE. Part I's capstone gave Stockroom's customers purchase orders and goods receipts. Now Stockroom launches its first **AI-native service**, and you build it:
+
+- **Steps 1 to 20** build Stockroom's **AP desk worker**. Every day it takes each customer's supplier invoices, matches each one to its purchase order and goods receipt, settles what matches, and works through the exceptions (a price that changed, a short shipment, an invoice sent twice) with the customer's staff. It starts as a loop of a few dozen lines, becomes a hosted worker that serves many companies, and ends as an always-on worker that learns from its own mistakes, with every lesson tested and approved.
+- **Steps 21 to 24** turn it into a service. Stockroom's own people check a sample of the work, run it to written service levels, sell closed invoices rather than seats, and stay responsible for every invoice the worker closes.
+- **Step 25**, the capstone, builds a self-improving worker for a job of your choice: Stockroom's next desk, or a vertical such as accounting, insurance, compliance or healthcare administration. You may bring a client of your own.
+
+Each step's README opens with **🏬 Stockroom's ask**: what the client needs from that step, and why.
+
+## Tech stack
+
+The stack is Part I's **Agent Factory Stack** (TypeScript, Cloudflare, Better Auth, Neon, MCP), with the reference design from the book's [Chapter 31 reference](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/reference/): **Claude runs the worker; Cloudflare and Neon govern what it receives, reads, does and records.**
+
+| Area | Choice |
+| --- | --- |
+| Language | TypeScript |
+| Development | Claude in a Claude project (threads), working on your local clone; GitHub Desktop for every commit |
+| The loop, then the SDK | The [Claude Messages API](https://platform.claude.com/docs/en/api/messages) by hand (steps 1 to 3), then the [Claude Agent SDK](https://code.claude.com/docs/en/agent-sdk/overview) (step 4), run on your computer |
+| Hosted worker | [Claude Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview), from step 5 |
+| The worker's hands | Your Part I MCP server, through the [MCP connector](https://platform.claude.com/docs/en/agents-and-tools/mcp-connector), plus custom tools for governed actions |
+| Portal, inbox and action layer | [Cloudflare Workers](https://developers.cloudflare.com/workers/), [Queues](https://developers.cloudflare.com/queues/), [Durable Objects](https://developers.cloudflare.com/durable-objects/), [Workflows](https://developers.cloudflare.com/workflows/) and [R2](https://developers.cloudflare.com/r2/) |
+| Identity | [Better Auth](https://better-auth.com/docs) with companies and roles |
+| Records and tests | [Neon](https://neon.com/docs) Postgres with forced row-level security, and [Neon branches](https://neon.com/docs/introduction/branching) for regression runs |
+| Memory | Versioned Markdown files, mounted read-only; the dream's proposals go to a separate store |
+| Payments | [Stripe](https://docs.stripe.com/) in test mode (step 23) |
+
+**Claude first, ports optional.** CCDV-F is a Claude exam, so every required task runs on Claude. Where the book's labs move the same build to OpenAI or an open model, the step offers that port as an optional extra.
+
+## Getting started
+
+### Prerequisites
+
+- Part I finished, or the same skills shown in [Step 0](step-00-readiness-check/)
+- [Node.js](https://nodejs.org/) 24 or later and npm, [GitHub Desktop](https://desktop.github.com/download/) and [Git](https://git-scm.com/downloads)
+- [Claude Desktop](https://claude.com/download), signed in with a Pro plan or higher
+- An [Anthropic Console](https://platform.claude.com/) account, with a workspace made for the bootcamp and a monthly spending limit
+- Your [Cloudflare](https://dash.cloudflare.com/sign-up) and [Neon](https://neon.com/) accounts from Part I
+
+#### What it costs
+
+- **Claude API and Managed Agents:** unlike Part I, the worker calls the model itself, so this bootcamp costs a little money. Every run you build has a dollar cap from step 2, and [Costs and cleanup](docs/costs-and-cleanup.md) estimates each step. Set a spending limit on your Console workspace before step 1.
+- **Cloudflare and Neon:** the free plans are enough if you delete each step's Neon branch once it is graded (the bootcamp uses one per step from step 3).
+- **Stripe:** test mode (step 23) is free.
+
+### How we work: local first, human in the loop
+
+This bootcamp follows the **[Panaversity AI Method](docs/panaversity-ai-method.md)**, the way Panaversity's own team works with AI ([How the Panaversity team works](https://agentfactory.panaversity.org/claude-and-chatgpt-2/new-way-of-working/how-the-panaversity-team-works/)), exactly as in Part I:
+
+1. **Clone your fork** with GitHub Desktop.
+2. **Make a Claude project** for the bootcamp, with your local `learn-self-improving-workers` folder and your GitHub fork. In its instructions, write: *"Work in my local clone of learn-self-improving-workers. Read AGENTS.md first. Never commit or push: I review, commit and push in GitHub Desktop."*
+3. **Work in threads**, one per step, and paste the step's prompts in order.
+4. **You commit, not Claude.** Read the diff, then commit, tag and push in GitHub Desktop.
+5. **Long jobs while your computer is off** run in a cloud session on your fork, and come back as a branch you review.
+6. **Least access.** Let routine step commands run under narrow permissions, approve anything sensitive yourself, and refuse every `git push`. Keep keys in `.env` and `.dev.vars`, never in a prompt. Your worker gets the same rule in step 12.
+7. **Improve, then check and commit.** Run the step's tests and checklist, grade the work out of 10 with evidence, and improve it in rounds toward 9.5 (the [Dr. Gilsdorf method](https://agentfactory.panaversity.org/claude-and-chatgpt-2/new-way-of-working/how-the-panaversity-team-works/#how-do-we-improve-the-work)). A failed test or a cross-tenant leak means the step isn't done, whatever the grade says. For milestone steps, get a second AI's independent review.
+
+### Set up: fork, clone and sync
+
+> ⛔ **Do not open pull requests to this repository.** Your work stays in your fork, and you submit through the submission form (see [SUBMITTING.md](SUBMITTING.md)).
+
+> 💬 **Have a question? Create an issue.** If a step is unclear, a prompt doesn't work or a link is broken, [create an issue in this repo](https://github.com/panaversity/learn-self-improving-workers/issues). Name the step in the title, and never paste a key or a token.
+
+1. **Fork** [panaversity/learn-self-improving-workers](https://github.com/panaversity/learn-self-improving-workers) to your own account.
+2. **Clone your fork** in GitHub Desktop (**File → Clone Repository**), and choose **For my own purposes**.
+3. **Set up your Claude project** as in [How we work](#how-we-work-local-first-human-in-the-loop).
+4. **Keep your fork in sync** before each step: **Sync fork → Update branch** on GitHub, then **Fetch origin** and **Pull origin** in GitHub Desktop. Don't edit the bootcamp's own files; put your notes in `NOTES.md` in the step folder.
+5. **Work, tag and submit.** Tag each finished step `step-NN-done` in GitHub Desktop and push it. [SUBMITTING.md](SUBMITTING.md) has the details.
+
+## Roadmap
+
+Each step lives in its own numbered folder and starts from a copy of the step before. There is no starter or solution code: **you write the code yourself**, with Claude, in your own fork.
+
+**What "Ready to build" means.** A step's learning instructions are complete: what to build, the book lessons, the prompts and the submission checklist. It does not mean a reference implementation has been independently built and tested, and steps on Chapters 24 to 30 will gain lesson links as those chapters are published. If a prompt or a link doesn't work as written, [create an issue](https://github.com/panaversity/learn-self-improving-workers/issues) and sync your fork to pick up fixes.
+
+Start with **Step 00: Are You Ready? Readiness Check**. If you pass its checks, go straight to step 1.
+
+| Step | Directory | Topic | Book | Instructions |
+| --- | --- | --- | --- | --- |
+| 0 | [`step-00-readiness-check/`](step-00-readiness-check/) | Are you ready? Part I skills, a Console workspace with a spending limit, reading a trace. Not graded | | ✅ Ready to build |
+| 1 | [`step-01-agent-loop-by-hand/`](step-01-agent-loop-by-hand/) | The agent loop by hand: call, keep, check, run and return, on the Claude Messages API | Ch 21 | ✅ Ready to build |
+| 2 | [`step-02-stops-failures-and-traces/`](step-02-stops-failures-and-traces/) | Stops, failures and traces: turn, cost and time limits, retry or fix, a span for every call, and what each call costs | Ch 21 | ✅ Ready to build |
+| 3 | [`step-03-connector-as-hands/`](step-03-connector-as-hands/) | The connector as the worker's hands: read-only lookups through your Part I MCP server | Ch 21, 17 | ✅ Ready to build |
+| 4 | [`step-04-agent-sdk/`](step-04-agent-sdk/) | The same worker on the Claude Agent SDK: what it takes over, permissions, and approvals that pause and resume | Ch 22 | ✅ Ready to build |
+| 5 | [`step-05-hosted-worker/`](step-05-hosted-worker/) | A hosted worker on Claude Managed Agents: agent and environment as reviewed files, a budget on every run, a sandbox allow list | Ch 23 | ✅ Ready to build |
+| 6 | [`step-06-identities-and-vaults/`](step-06-identities-and-vaults/) | Three identities and a vault per person: one session, one person, one company, proved by a session matrix | Ch 23 | ✅ Ready to build |
+| 7 | [`step-07-schedules-webhooks-and-loops/`](step-07-schedules-webhooks-and-loops/) | Schedules, webhooks and the outer loop: the morning run, checked events, a refused refresh | Ch 23 | ✅ Ready to build |
+| 8 | [`step-08-golden-sets-and-judges/`](step-08-golden-sets-and-judges/) | Evaluating the worker: a golden set, a judge checked against people, and failures named by cause | Ch 24 | ✅ Ready to build |
+| 9 | [`step-09-prompts-and-structured-output/`](step-09-prompts-and-structured-output/) | Prompts as tested code, and output a program can trust | Ch 25 | ✅ Ready to build |
+| 10 | [`step-10-context-engineering/`](step-10-context-engineering/) | Context engineering: the right facts in view across a long run | Ch 26 | ✅ Ready to build |
+| 11 | [`step-11-workflows-agents-subagents/`](step-11-workflows-agents-subagents/) | Workflows, agents and subagents: a fixed payment run, an agent for the exceptions | Ch 27 | ✅ Ready to build |
+| 12 | [`step-12-action-layer/`](step-12-action-layer/) | The action layer: governed actions with idempotency keys, a ledger and an outbox, approvals as rows, and an append-only case record | Ch 28 | ✅ Ready to build |
+| 13 | [`step-13-guardrails-and-injection/`](step-13-guardrails-and-injection/) | Guardrails and prompt injection: defence in layers, untrusted-text marking, an injection set from supplier documents, and a red team | Ch 28 | ✅ Ready to build |
+| 14 | [`step-14-cost-and-release-planning/`](step-14-cost-and-release-planning/) | Model selection, cost per invoice, a budget per company, and a release that an eval run must pass | Ch 29 | ✅ Ready to build |
+| 15 | [`step-15-files-in/`](step-15-files-in/) | Invoices as files: PDFs and scans stored in R2, read with a confidence per field, duplicates caught by hash | Ch 30 | ✅ Ready to build |
+| 16 | [`step-16-resilience-and-production/`](step-16-resilience-and-production/) | Resilience and the production release: faults on purpose, a fault drill, a runbook, and a canary release | Ch 30 | ✅ Ready to build |
+| 17 | [`step-17-versioned-memory/`](step-17-versioned-memory/) | Memory in four layers: versioned, read-only per run, per company, with a flag tool | Ch 31 | ✅ Ready to build |
+| 18 | [`step-18-dreaming/`](step-18-dreaming/) | Dreaming: a second loop that reads past runs and proposes lessons to a separate store | Ch 31 | ✅ Ready to build |
+| 19 | [`step-19-promotion-protocol/`](step-19-promotion-protocol/) | The promotion protocol: evidence, a policy check, a regression run on a Neon branch, tiers by risk, approval, publish and roll back | Ch 31 | ✅ Ready to build |
+| 20 | [`step-20-always-on-worker/`](step-20-always-on-worker/) | The always-on worker: a job definition, an event inbox, one writer per case, never act twice, and the cost of learning | Ch 31 | ✅ Ready to build |
+| 21 | [`step-21-the-review-desk/`](step-21-the-review-desk/) | The review desk: a sampled review of closed invoices, corrections that feed the dream, and error rates a customer can trust | Ch 31 | ✅ Ready to build |
+| 22 | [`step-22-operate-the-service/`](step-22-operate-the-service/) | Operate the service: service levels from the case record, alerts, pausing a company, incidents and a game day | Ch 30, 31 | ✅ Ready to build |
+| 23 | [`step-23-price-the-outcome/`](step-23-price-the-outcome/) | Price the outcome: metering per invoice closed, per company, in Stripe test mode, with disputes, credits and a weekly client report | From Skills to Income | ✅ Ready to build |
+| 24 | [`step-24-pilot-for-a-new-company/`](step-24-pilot-for-a-new-company/) | A pilot for a new company: onboard it, build its golden set, and report accuracy, cost and margin | All | ✅ Ready to build |
+| 25 | [`step-25-capstone-self-improving-worker/`](step-25-capstone-self-improving-worker/) | Capstone: a self-improving worker for a job you choose, sold as work | All | ✅ Ready to build |
+
+### Milestones
+
+| Milestone | Steps | What you can do at the end |
+| --- | --- | --- |
+| 1. The worker's loop | 1 to 4 | Write the agent loop by hand, stop it, trace it, give it tools, and run it on an agent SDK |
+| 2. Hosted, for many companies | 5 to 7 | Host the worker for many companies, each person in their own session, on a schedule and on events |
+| 3. Measured and reliable | 8 to 11 | Measure the worker, trust its output, keep long runs on track, and choose a workflow or an agent |
+| 4. Safe and shippable | 12 to 16 | Gate every action, resist injection, control cost, take in files, survive faults and release to production |
+| 5. A worker that learns | 17 to 20 | Give the worker a memory, a dream and a gate, and keep it on the job |
+| 6. Run and sell the service | 21 to 25 | Check the work, run it to service levels, charge by the outcome, run a pilot for a new client, and deliver a worker of your own |
+
+At the end of each milestone (steps 4, 7, 11, 16, 20 and 25) you record a short **project defence**: you walk through one run from its trace and explain one isolation or approval decision in your own words ([SUBMITTING.md](SUBMITTING.md#10-defend-your-project)).
+
+**Multi-tenancy runs through the whole bootcamp.** From step 6, every run belongs to one person and one company, each company's memory is its own, and every step's checklist includes a tenant-isolation check. A lesson that leaks from one company to another fails the step.
+
+### How each step works
+
+1. Start a new thread for the step in your Claude project.
+2. Read the **Learn first** lessons.
+3. Paste the prompts in order. Let Claude plan before it writes code, and review what it proposes.
+4. Run the step's tests and its eval, and check every item in its submission checklist.
+5. Review the diff, then commit, tag and push it yourself in GitHub Desktop.
+
+## Official documentation
+
+**Claude**
+- [Messages API](https://platform.claude.com/docs/en/api/messages), [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs), [context editing](https://platform.claude.com/docs/en/build-with-claude/context-editing), [Files API](https://platform.claude.com/docs/en/build-with-claude/files) and the [MCP connector](https://platform.claude.com/docs/en/agents-and-tools/mcp-connector)
+- [Claude Agent SDK](https://code.claude.com/docs/en/agent-sdk/overview)
+- [Claude Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview) and its [memory stores](https://platform.claude.com/docs/en/managed-agents/memory)
+- [Define success criteria and build evaluations](https://platform.claude.com/docs/en/test-and-evaluate/develop-tests) and [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)
+
+**Cloudflare, Neon and Better Auth**: as in Part I, [Cloudflare docs](https://developers.cloudflare.com/), [Neon docs](https://neon.com/docs) and [Better Auth docs](https://better-auth.com/docs).
+
+## License
+
+MIT. See [LICENSE](LICENSE).
