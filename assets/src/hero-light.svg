@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-labelledby="t d" xmlns:c2pa="http://c2pa.org/manifest">
+  <title id="t">Build and Sell Self Improving AI Workers: The CCDV-F Bootcamp Part II</title>
+  <desc id="d">Under development. Events reach a hosted AI worker on Claude Managed Agents, which acts only through an action layer and records every step in Neon. A second loop, dreaming, proposes lessons that pass a regression run and an approval before a new memory version is published.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/><stop offset="0.55" stop-color="#f5f7fc"/><stop offset="1" stop-color="#f1f0fd"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.78" cy="0.55" r="0.45">
+      <stop offset="0" stop-color="#7c5cff" stop-opacity="0.10"/><stop offset="1" stop-color="#7c5cff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f6f7fc"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#00b3a4"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#1b2550" stroke-opacity="0.05" stroke-width="1"/>
+    </pattern>
+    <pattern id="stripes" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="7" height="14" fill="#f59e0b" fill-opacity="0.22"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#5b6cff"/>
+    </marker>
+    <marker id="arrowv" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#7c5cff"/>
+    </marker>
+  </defs>
+  <rect width="1280" height="640" fill="url(#bg)"/>
+  <rect width="1280" height="640" fill="url(#grid)"/>
+  <rect width="1280" height="640" fill="url(#glow)"/>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+    <text x="64" y="84" fill="#5b3fd6" font-size="16" font-weight="600" letter-spacing="2.5">CCDV-F BOOTCAMP PART II · AI AGENT FACTORY</text>
+    <text x="64" y="150" fill="#0f1530" font-size="56" font-weight="800">Build and Sell</text>
+    <text x="64" y="212" fill="url(#accent)" font-size="56" font-weight="800">Self-Improving</text>
+    <text x="64" y="274" fill="url(#accent)" font-size="56" font-weight="800">AI Workers</text>
+    <text x="64" y="322" fill="#3b4470" font-size="22">An AI worker that holds a real job for many companies,</text>
+    <text x="64" y="352" fill="#3b4470" font-size="22">learns every week, and is sold by the work it does.</text>
+    <g font-size="18" font-weight="700" text-anchor="middle">
+      <rect x="64" y="378" width="168" height="40" rx="20" fill="#f38020" fill-opacity="0.16" stroke="#f38020"/>
+      <text x="148" y="404" fill="#9a3412">CCDV-F prep</text>
+      <rect x="244" y="378" width="168" height="40" rx="20" fill="#7c5cff" fill-opacity="0.14" stroke="#7c5cff"/>
+      <text x="328" y="404" fill="#4c32c2">PCDV-F prep</text>
+      <rect x="424" y="378" width="124" height="40" rx="20" fill="#00a896" fill-opacity="0.14" stroke="#00a896"/>
+      <text x="486" y="404" fill="#047857">25 steps</text>
+    </g>
+    <rect x="64" y="436" width="484" height="44" rx="12" fill="#fff7e6" stroke="#f59e0b" stroke-width="2"/>
+    <rect x="64" y="436" width="484" height="44" rx="12" fill="url(#stripes)"/>
+    <text x="306" y="465" fill="#92400e" font-size="18" font-weight="800" letter-spacing="2" text-anchor="middle">UNDER DEVELOPMENT</text>
+    <text x="64" y="520" fill="#5b6488" font-size="17">Agent loop · Agent SDK · Managed Agents · Evals · Guardrails</text>
+    <text x="64" y="546" fill="#5b6488" font-size="17">Action layer · Memory · Dreaming · The promotion gate</text>
+    <text x="64" y="572" fill="#5b6488" font-size="17">Review desk · Service levels · Pricing by outcome · Capstone</text>
+    <text x="64" y="610" fill="#7a83a6" font-size="15">Learn by building · Claude first · Sell the work, not the software</text>
+
+    <!-- events -->
+    <g font-size="14" font-weight="700" text-anchor="middle">
+      <rect x="680" y="52" width="168" height="40" rx="20" fill="#ffffff" fill-opacity="1" stroke="#c3cae8"/>
+      <text x="764" y="77" fill="#1f2a52">Supplier invoices</text>
+      <rect x="864" y="52" width="168" height="40" rx="20" fill="#ffffff" fill-opacity="1" stroke="#c3cae8"/>
+      <text x="948" y="77" fill="#1f2a52">Clerk answers</text>
+      <rect x="1048" y="52" width="168" height="40" rx="20" fill="#ffffff" fill-opacity="1" stroke="#c3cae8"/>
+      <text x="1132" y="77" fill="#1f2a52">Follow-up timers</text>
+    </g>
+    <path d="M764 94 V128" stroke="#5b6cff" stroke-width="2.5" marker-end="url(#arrow)"/>
+    <path d="M948 94 V128" stroke="#5b6cff" stroke-width="2.5" marker-end="url(#arrow)"/>
+    <path d="M1132 94 V128" stroke="#5b6cff" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+    <!-- worker -->
+    <rect x="680" y="136" width="536" height="196" rx="20" fill="url(#panel)" stroke="#d97757" stroke-width="2"/>
+    <text x="704" y="168" fill="#d97757" font-size="15" font-weight="700" letter-spacing="2">YOUR AI WORKER · CLAUDE MANAGED AGENTS</text>
+    <rect x="704" y="184" width="250" height="132" rx="12" fill="#f3f5ff" stroke="#c9d0ee"/>
+    <text x="720" y="208" fill="#0f1530" font-size="15" font-weight="700">Today's invoices</text>
+    <g font-size="13">
+      <text x="720" y="236" fill="#5b6488">INV-1042</text>
+      <rect x="800" y="222" width="138" height="22" rx="11" fill="#00a896" fill-opacity="0.16"/>
+      <text x="869" y="238" fill="#047857" font-weight="700" text-anchor="middle">matched, closed</text>
+      <text x="720" y="268" fill="#5b6488">INV-1043</text>
+      <rect x="800" y="254" width="138" height="22" rx="11" fill="#7c5cff" fill-opacity="0.16"/>
+      <text x="869" y="270" fill="#4c32c2" font-weight="700" text-anchor="middle">asked the clerk</text>
+      <text x="720" y="300" fill="#5b6488">INV-1044</text>
+      <rect x="800" y="286" width="138" height="22" rx="11" fill="#f59e0b" fill-opacity="0.18"/>
+      <text x="869" y="302" fill="#92400e" font-weight="700" text-anchor="middle">duplicate, held</text>
+    </g>
+    <g font-size="14" font-weight="600">
+      <rect x="966" y="184" width="226" height="30" rx="10" fill="#ffffff" fill-opacity="1" stroke="#c3cae8"/>
+      <text x="980" y="204" fill="#1f2a52">Event inbox per company</text>
+      <rect x="966" y="218" width="226" height="30" rx="10" fill="#ffffff" fill-opacity="1" stroke="#c3cae8"/>
+      <text x="980" y="238" fill="#1f2a52">One writer per case</text>
+      <rect x="966" y="252" width="226" height="30" rx="10" fill="#7c5cff" fill-opacity="0.12" stroke="#7c5cff"/>
+      <text x="980" y="272" fill="#4c32c2">Memory v12, read-only</text>
+      <rect x="966" y="286" width="226" height="30" rx="10" fill="#00a896" fill-opacity="0.10" stroke="#00a896"/>
+      <text x="980" y="306" fill="#047857">One person, one company</text>
+    </g>
+    <path d="M948 334 V364" stroke="#5b6cff" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+    <!-- governed records -->
+    <g font-size="15" font-weight="700" text-anchor="middle">
+      <rect x="680" y="372" width="170" height="54" rx="12" fill="#f38020" fill-opacity="0.12" stroke="#f38020"/>
+      <text x="765" y="395" fill="#9a3412">Action layer</text>
+      <text x="765" y="415" fill="#9a3412" font-size="12" font-weight="500">approvals · exactly once</text>
+      <rect x="863" y="372" width="170" height="54" rx="12" fill="#00a896" fill-opacity="0.10" stroke="#00a896"/>
+      <text x="948" y="395" fill="#047857">Case record</text>
+      <text x="948" y="415" fill="#047857" font-size="12" font-weight="500">every step, append-only</text>
+      <rect x="1046" y="372" width="170" height="54" rx="12" fill="#00a896" fill-opacity="0.10" stroke="#00a896"/>
+      <text x="1131" y="395" fill="#047857">Knowledge record</text>
+      <text x="1131" y="415" fill="#047857" font-size="12" font-weight="500">policy per company</text>
+    </g>
+
+    <!-- dream loop -->
+    <rect x="680" y="452" width="536" height="148" rx="20" fill="#7c5cff" fill-opacity="0.06" stroke="#7c5cff" stroke-width="2" stroke-dasharray="7 6"/>
+    <text x="704" y="484" fill="#4c32c2" font-size="15" font-weight="700" letter-spacing="2">THE SECOND LOOP · DREAMING, WEEKLY</text>
+    <g font-size="13" font-weight="700" text-anchor="middle">
+      <rect x="704" y="504" width="108" height="64" rx="12" fill="#ffffff" fill-opacity="1" stroke="#c3cae8"/>
+      <text x="758" y="532" fill="#1f2a52">Read past</text><text x="758" y="550" fill="#1f2a52">runs</text>
+      <rect x="834" y="504" width="108" height="64" rx="12" fill="#ffffff" fill-opacity="1" stroke="#c3cae8"/>
+      <text x="888" y="532" fill="#1f2a52">Propose</text><text x="888" y="550" fill="#1f2a52">a lesson</text>
+      <rect x="964" y="504" width="108" height="64" rx="12" fill="#ffffff" fill-opacity="1" stroke="#c3cae8"/>
+      <text x="1018" y="532" fill="#1f2a52">Regression</text><text x="1018" y="550" fill="#1f2a52">run</text>
+      <rect x="1094" y="504" width="98" height="64" rx="12" fill="#7c5cff" fill-opacity="0.14" stroke="#7c5cff"/>
+      <text x="1143" y="532" fill="#4c32c2">Approve,</text><text x="1143" y="550" fill="#4c32c2">publish v13</text>
+    </g>
+    <path d="M813 536 H830" stroke="#7c5cff" stroke-width="2.5" marker-end="url(#arrowv)"/>
+    <path d="M943 536 H960" stroke="#7c5cff" stroke-width="2.5" marker-end="url(#arrowv)"/>
+    <path d="M1073 536 H1090" stroke="#7c5cff" stroke-width="2.5" marker-end="url(#arrowv)"/>
+    <path d="M1216 560 C1262 560 1262 267 1196 267" fill="none" stroke="#7c5cff" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#arrowv)"/>
+  </g>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYToxZDZmNmUzYS00OGYwLTQ1ZmYtYWI1Ni1kZDZmZDdiNTYxOGEAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaHN7tDYSaZK9bWAKoyPvaF0AAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpiYzRjYWI4NS1kZTNhLTQ3MGEtYjRkMy1kYmY4NmE0MGJhOGRscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoP3E0ypT64C+DTiYXbTb72AAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggbfxUnYyubfxjZQ8zIanFOhpqOzBQShv21Owae/kY0z6kZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaNwRU50WUHsrdehkomJxcXIAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIPQuzW6ULhE/ScbJoAwIcEVdUW8Dgr+tqQ6bG9PRU+qOZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GSfBZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjFkNmY2ZTNhLTQ4ZjAtNDVmZi1hYjU2LWRkNmZkN2I1NjE4YS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjNjODU3OTJlLWU1MDEtNDcwMy1iZTMwLTgyZTIxZDI3ZTM4ZHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCBt/FSdjK5t/GNlDzMhqcU6Gmo7MFBKG/bU7Bp7+RjTPqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggBdaTOgDJLrvi8laOSotlonHvvWo/9OWbaYSRDqzwTDCiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggs2nQXvPTZn1xTY3q6xDcdcd7A+hgFEFvYJzn8zE5kcp0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQISyvcc0QtUn6kiviYcYJFTxYUUWCyRVKGLRocfG8p5kG99EFmeqvAsmljaEiDsCbZtUAdPp7npBtU9K67/ybqQ=</c2pa:manifest></metadata></svg>

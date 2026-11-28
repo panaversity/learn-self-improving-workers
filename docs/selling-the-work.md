@@ -2,6 +2,8 @@
 
 This bootcamp ends by selling what the worker does, not the software it runs on. This page explains why that is a business worth starting, how it changes what you are responsible for, and how steps 21 to 25 practise it.
 
+For the whole argument, across many industries and with a plan for starting your own firm, read the book's [Sell the work, not the software](https://agentfactory.panaversity.org/from-skills-to-income/sell-the-work-not-the-software/), the required entrepreneurial reading of every Panaversity bootcamp. This page is the short version for this bootcamp's worker.
+
 ## Software sold the tool. An AI-native service sells the result.
 
 For decades, software companies sold tools: a seat in an accounting package, a licence for a CRM. The customer's own staff did the work with the tool. Services firms, such as accountants, brokers and outsourced back offices, sold the finished work, but needed people for every hour of it, so their margins stayed low.

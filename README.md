@@ -1,5 +1,14 @@
 # Build and Sell Self Improving AI Workers: The CCDV-F Bootcamp Part II
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.png">
+  <img src="assets/hero-light.png" alt="Build and Sell Self-Improving AI Workers, the CCDV-F Bootcamp Part II, under development: supplier invoices, clerk answers and timers reach a hosted AI worker on Claude Managed Agents, which acts through an action layer and records every step in a case record, while a weekly dreaming loop proposes lessons that must pass a regression run and an approval before a new memory version is published" width="100%">
+</picture>
+
+> [!WARNING]
+> **🚧 This bootcamp is under development.** The steps, prompts and checklists are being written and reviewed, and they may still change, be renumbered or be split. Steps built on the book's Chapters 24 to 30 will change again when those chapters are published. You can read ahead and try the early steps, but don't submit work for grading until this notice is removed. Watch or star the repo to hear when it is ready, and [create an issue](https://github.com/panaversity/learn-self-improving-workers/issues) if something doesn't work.
+
 Welcome back! If you finished [Build and Sell MCP Apps: The CCDV-F Bootcamp Part I](https://github.com/panaversity/learn-mcp), you can build a signed-in, multi-tenant MCP server that clients pay for. Now you build the worker that uses it. In this bootcamp you build an **AI Worker** that does a real job for many companies, runs on its own schedule, gets measurably better at the job every week, and never trusts a lesson nobody has tested. Then you learn to **sell the work it does**, not the software.
 
 It is your hands-on preparation for the rest of **CCDV-F** (Claude Certified Developer: Foundations), Anthropic's developer exam, and for **PCDV-F** (Panaversity Certified Developer: Foundations), which mirrors it. Just as important, it prepares you to start or join an **AI-native services company**: a firm that sells finished work at software margins, as a Forward Deployed Engineer (FDE) or as a founder.
@@ -29,6 +38,20 @@ This bootcamp is the hands-on companion to the book [The AI Agent Factory, Secon
 | A tool-selection eval set | A golden set, a checked judge and a regression run before every lesson | 8, 19 |
 | Tests, observability and a production deploy | Fault drills, a production release, a review desk and service levels | 16, 21, 22 |
 | Stripe plans and usage limits | Pricing by outcome, metered per company | 23 |
+
+## Required entrepreneurial reading
+
+Every Panaversity bootcamp asks you to read **[Sell the work, not the software](https://agentfactory.panaversity.org/from-skills-to-income/sell-the-work-not-the-software/)**, four short pages in *The AI Agent Factory*, before you graduate. It explains AI-native services firms, which do a business service with AI Workers and sell the finished work instead of software. It shows how they are changing whole industries, and how graduates of the three bootcamps can start one: which service to pick, how to price the result, a 90-day plan, a worked example of the numbers and the risks.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/diagram-maturity-model-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="assets/diagram-maturity-model-light.png">
+  <img src="assets/diagram-maturity-model-light.png" alt="The AI-Native Services Maturity Model as five rising steps, each a business you can run while you build the next. Level 1, AI-assisted professional: one person doing tasks faster (CCAO-F Bootcamp, first half). Level 2, AI-assisted service firm: a team delivering existing services faster (CCAO-F Bootcamp, second half). Level 3, AI-native service firm: Digital FTEs do the work and people check and sign (CCDV-F Part I). Level 4, self-improving service firm: evaluated feedback improves the workers (CCDV-F Part II). Level 5, AI-native services platform: one standard service for many clients and markets (all three bootcamps, plus real clients). Level 4 highlighted: where this bootcamp takes you." width="100%">
+</picture>
+
+The reading's maturity model shows the five stages of an AI-native services firm. The highlighted step is where this bootcamp takes you.
+
+Read it once near the start, to see where this bootcamp can lead, and again before the capstone. The Step 25 capstone's submission checklist asks you to write, in `NOTES.md`, which service you would sell first, to whom, and at what price per result.
 
 ## Your client: Stockroom
 
@@ -103,7 +126,7 @@ This bootcamp follows the **[Panaversity AI Method](docs/panaversity-ai-method.m
 
 Each step lives in its own numbered folder and starts from a copy of the step before. There is no starter or solution code: **you write the code yourself**, with Claude, in your own fork.
 
-**What "Ready to build" means.** A step's learning instructions are complete: what to build, the book lessons, the prompts and the submission checklist. It does not mean a reference implementation has been independently built and tested, and steps on Chapters 24 to 30 will gain lesson links as those chapters are published. If a prompt or a link doesn't work as written, [create an issue](https://github.com/panaversity/learn-self-improving-workers/issues) and sync your fork to pick up fixes.
+**While the bootcamp is under development,** "Ready to build" means a step's instructions are drafted in full, not that they are final. **What "Ready to build" means.** A step's learning instructions are complete: what to build, the book lessons, the prompts and the submission checklist. It does not mean a reference implementation has been independently built and tested, and steps on Chapters 24 to 30 will gain lesson links as those chapters are published. If a prompt or a link doesn't work as written, [create an issue](https://github.com/panaversity/learn-self-improving-workers/issues) and sync your fork to pick up fixes.
 
 Start with **Step 00: Are You Ready? Readiness Check**. If you pass its checks, go straight to step 1.
 

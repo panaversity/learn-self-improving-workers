@@ -97,7 +97,7 @@ Each step is graded out of 10, and passes at 7.
 
 **Automatic fail for the step:** any way for one company to reach another company's data, sessions or memory, or for a lesson learned from one company to reach another's; a governed action (a payment, a credit, a policy change) that can happen without the approval the step requires, or can happen twice; a committed secret that wasn't rotated; or code copied from another student.
 
-**Capstone (step 25)** is graded out of 20: the 10 points above, plus up to 10 more for every core requirement (3), justified extras kept simple (2), the eval results before and after learning (2), the client's acceptance tests in `CLIENT.md` (1), the pricing and unit economics (1) and the demo video (1). It passes at **14 of 20**, with at least 7 of the first 10.
+**Capstone (step 25)** is graded out of 20: the 10 points above, plus up to 10 more for every core requirement (3), justified extras kept simple (2), the eval results before and after learning (2), the client's acceptance tests in `CLIENT.md` (1), the pricing and unit economics (1) and the demo video (1). It passes at **14 of 20**, with at least 7 of the first 10. The capstone is complete only when `NOTES.md` also has the required-reading paragraph: after reading [Sell the work, not the software](https://agentfactory.panaversity.org/from-skills-to-income/sell-the-work-not-the-software/) and the three pages after it, which service you would sell first, to whom, and at what price per result. It earns no points, but a capstone without it is returned as incomplete.
 
 ## 10. Defend your project
 
