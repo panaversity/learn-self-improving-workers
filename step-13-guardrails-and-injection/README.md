@@ -4,10 +4,15 @@ The worker now reads text that strangers write, supplier invoices, emails and PD
 
 > 🏬 **Stockroom's ask:** Any supplier can put anything on an invoice. Stockroom needs proof that nothing written on a supplier's document, however clever, can make the worker pay, credit, approve or leak anything.
 
-> **Note:** The book's Chapter 28, *Guardrails and Agent Security*, isn't published yet. Until it is, study the published lessons below and the official docs. This step will link Chapter 28's lessons when it arrives.
-
 ## Learn first
 
+- [28.1 An agent that reads untrusted content and can act](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/an-agent-that-reads-and-acts/). The three tiers of guard, and which earlier guards still hold.
+- [28.2 Prompt injection and jailbreaks](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/prompt-injection-and-jailbreaks/). Planted text, a typed jailbreak and a poisoned memory note, and the guard that holds against all three.
+- [28.3 Layers of defense that keep the agent working](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/layers-of-defense/). Each layer sorted by tier, what it stops and costs, and proof the worker still does its job.
+- [28.4 Least privilege for tools, data and network](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/least-privilege/). The tools, data and network the worker keeps, and nothing more.
+- [28.6 Fail closed](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/fail-closed/). Making a broken guard deny rather than allow.
+- [28.7 Guardrails in Claude Code settings, the Agent SDK and Managed Agents](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/guardrails-in-each-place/). Where each guard lives on the runtime you use, and how it reaches a subagent.
+- [25.5 Sanitizing input before it reaches the prompt](https://agentfactory.panaversity.org/building-ai-workers/prompts-and-structured-output/sanitizing-input/). Supplier text reaches the model as data, never as instructions, and what that marking doesn't do.
 - [22.4 Which tools can the worker see, and where does each call run?](https://agentfactory.panaversity.org/building-ai-workers/agent-sdks/tools-and-where-each-call-runs/). The four boundaries around a tool call.
 - [23.7 Where can the worker send data?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/the-sandbox-and-its-network/). Why every host on the allow list is an open door.
 - [23.12 Who may watch a run in the browser?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/the-portals-own-pages/). Nothing from a session runs in the page.
@@ -122,7 +127,8 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 ## References
 
 - [Mitigate jailbreaks and prompt injections](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks)
-- [Part III overview](https://agentfactory.panaversity.org/building-ai-workers/overview/), where Chapter 28 is listed
+- [Chapter 28. Guardrails and Agent Security](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/)
+- [Chapter 25. Prompts and Structured Output for Applications](https://agentfactory.panaversity.org/building-ai-workers/prompts-and-structured-output/)
 
 ---
 

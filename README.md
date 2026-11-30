@@ -7,7 +7,7 @@
 </picture>
 
 > [!WARNING]
-> **🚧 This bootcamp is under development.** The steps, prompts and checklists are being written and reviewed, and they may still change, be renumbered or be split. Steps built on the book's Chapters 24 to 30 will change again when those chapters are published. You can read ahead and try the early steps, but don't submit work for grading until this notice is removed. Watch or star the repo to hear when it is ready, and [create an issue](https://github.com/panaversity/learn-self-improving-workers/issues) if something doesn't work.
+> **🚧 This bootcamp is under development.** The steps, prompts and checklists are being written and reviewed, and they may still change, be renumbered or be split. You can read ahead and try the early steps, but don't submit work for grading until this notice is removed. Watch or star the repo to hear when it is ready, and [create an issue](https://github.com/panaversity/learn-self-improving-workers/issues) if something doesn't work.
 
 Welcome back! If you finished [Build and Sell MCP Apps: The CCDV-F Bootcamp Part I](https://github.com/panaversity/learn-mcp), you can build a signed-in, multi-tenant MCP server that clients pay for. Now you build the worker that uses it. In this bootcamp you build an **AI Worker** that does a real job for many companies, runs on its own schedule, gets measurably better at the job every week, and never trusts a lesson nobody has tested. Then you learn to **sell the work it does**, not the software.
 
@@ -16,7 +16,7 @@ It is your hands-on preparation for the rest of **CCDV-F** (Claude Certified Dev
 > **Every AI worker makes mistakes. A good one does not make the same mistake twice.**
 > *The AI Agent Factory, [Chapter 31](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/)*
 
-This bootcamp is the hands-on companion to the book [The AI Agent Factory, Second Edition](https://agentfactory.panaversity.org/). **You learn by building.** The book teaches the concepts, and this bootcamp is where you practise them: every step ends with something you build, run and test yourself. Each step's README starts with a **Learn first** section that links the book lessons to study first. Those lessons come from **Chapters 21 to 31** of the book, the second half of [Part III, Building AI Workers](https://agentfactory.panaversity.org/building-ai-workers/overview/). Chapters 21, 22, 23 and 31 are published now. Where a chapter isn't published yet (Chapters 24 to 30), the step says so and links the official docs instead, and the step is updated when the chapter arrives.
+This bootcamp is the hands-on companion to the book [The AI Agent Factory, Second Edition](https://agentfactory.panaversity.org/). **You learn by building.** The book teaches the concepts, and this bootcamp is where you practise them: every step ends with something you build, run and test yourself. Each step's README starts with a **Learn first** section that links the book lessons to study first. Those lessons come from **Chapters 21 to 31** of the book, the second half of [Part III, Building AI Workers](https://agentfactory.panaversity.org/building-ai-workers/overview/). All of these chapters are published, and each step also links the official docs it needs.
 
 ## Why this bootcamp
 
@@ -126,7 +126,7 @@ This bootcamp follows the **[Panaversity AI Method](docs/panaversity-ai-method.m
 
 Each step lives in its own numbered folder and starts from a copy of the step before. There is no starter or solution code: **you write the code yourself**, with Claude, in your own fork.
 
-**While the bootcamp is under development,** "Ready to build" means a step's instructions are drafted in full, not that they are final. **What "Ready to build" means.** A step's learning instructions are complete: what to build, the book lessons, the prompts and the submission checklist. It does not mean a reference implementation has been independently built and tested, and steps on Chapters 24 to 30 will gain lesson links as those chapters are published. If a prompt or a link doesn't work as written, [create an issue](https://github.com/panaversity/learn-self-improving-workers/issues) and sync your fork to pick up fixes.
+**While the bootcamp is under development,** "Ready to build" means a step's instructions are drafted in full, not that they are final. **What "Ready to build" means.** A step's learning instructions are complete: what to build, the book lessons, the prompts and the submission checklist. It does not mean a reference implementation has been independently built and tested. If a prompt or a link doesn't work as written, [create an issue](https://github.com/panaversity/learn-self-improving-workers/issues) and sync your fork to pick up fixes.
 
 Start with **Step 00: Are You Ready? Readiness Check**. If you pass its checks, go straight to step 1.
 
@@ -191,6 +191,19 @@ At the end of each milestone (steps 4, 7, 11, 16, 20 and 25) you record a short 
 - [Define success criteria and build evaluations](https://platform.claude.com/docs/en/test-and-evaluate/develop-tests) and [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)
 
 **Cloudflare, Neon and Better Auth**: as in Part I, [Cloudflare docs](https://developers.cloudflare.com/), [Neon docs](https://neon.com/docs) and [Better Auth docs](https://better-auth.com/docs).
+
+## The Panaversity programs
+
+Four hands-on programs follow *[The AI Agent Factory](https://agentfactory.panaversity.org/)*, each built in your own GitHub fork. Together they take you from managing AI Workers, to building them, to making them improve, to founding a company on them.
+
+| Program | For | What you learn to do | Prepares for |
+| --- | --- | --- | --- |
+| [Put AI Workers to Work: The CCAO-F Bootcamp](https://github.com/panaversity/learn-ai-at-work) | Anyone, with no AI, coding or GitHub experience | Manage AI Workers: brief them, check their work, and sign before anything leaves the company | PCAO-F, then CCAO-F |
+| [Build and Sell MCP Apps: The CCDV-F Bootcamp Part I](https://github.com/panaversity/learn-mcp) | Builders, after PCAO-F | Build multi-tenant remote MCP servers and apps for Claude and ChatGPT | PCDV-F, then CCDV-F |
+| **Build and Sell Self Improving AI Workers: The CCDV-F Bootcamp Part II** (you are here) | Builders, after Part I | Build AI Workers that hold a role, improve from feedback and are sold by the work they do | PCDV-F, then CCDV-F |
+| [The AI-Native Founders Academy: Build a One-Person Unicorn with Claude and ChatGPT](https://github.com/panaversity/learn-ai-native-startup) | Founders, alone or as a founding pair; needs no other program first | A structured venture-building academy for the AI Worker economy: take your own startup from idea to a company that runs without you | PCSF-F |
+
+The book's [Practise in a bootcamp](https://agentfactory.panaversity.org/how-to-use-this-book/#practise-in-a-bootcamp) says which one fits you. All four ask you to read [Sell the work, not the software](https://agentfactory.panaversity.org/from-skills-to-income/sell-the-work-not-the-software/).
 
 ## License
 

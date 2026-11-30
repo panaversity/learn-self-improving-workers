@@ -4,10 +4,12 @@ Production is where every retry, timeout and partial failure from the earlier st
 
 > 🏬 **Stockroom's ask:** Stockroom's first paying customers go live this month. When something breaks, and something will, the worker must slow down or stop cleanly, never lose an invoice, never pay one twice, and pick up where it left off.
 
-> **Note:** The book's Chapter 30, *Shipping Claude Applications: Files, Surfaces and Resilience*, isn't published yet. Until it is, study the published lessons below and the official docs. This step will link Chapter 30's lessons when it arrives.
-
 ## Learn first
 
+- [30.4 Errors by class: retry, fall back or fix](https://agentfactory.panaversity.org/building-ai-workers/shipping-claude-applications/errors-by-class/). What the SDK already retried, and the one move for each error class.
+- [30.5 Configuration that travels](https://agentfactory.panaversity.org/building-ai-workers/shipping-claude-applications/configuration-that-travels/). Which settings a run reads in each environment, and which one wins.
+- [30.6 One change, three environments](https://agentfactory.panaversity.org/building-ai-workers/shipping-claude-applications/one-change-three-environments/). One change carried from development through staging to production, and how to go back.
+- [30.7 Claude in CI and the release pipeline](https://agentfactory.panaversity.org/building-ai-workers/shipping-claude-applications/claude-in-ci/). The checks that must pass before a change reaches staging.
 - [21.9 A call failed. Do I fix it, or try again?](https://agentfactory.panaversity.org/building-ai-workers/agent-loop-by-hand/when-the-loop-goes-wrong/). Sorting failures, and retrying with backoff.
 - [21.11 How do I read an answer that arrives in pieces?](https://agentfactory.panaversity.org/building-ai-workers/agent-loop-by-hand/streaming/). Streaming, and what to do when a stream breaks.
 - [23.3 Why did the session go quiet?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/reading-a-session/). Reading a session that stopped.
@@ -124,7 +126,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 ## References
 
 - [Errors](https://platform.claude.com/docs/en/api/errors)
-- [Part III overview](https://agentfactory.panaversity.org/building-ai-workers/overview/), where Chapter 30 is listed
+- [Chapter 30. Shipping Claude Applications: Files, Surfaces and Resilience](https://agentfactory.panaversity.org/building-ai-workers/shipping-claude-applications/)
 
 ---
 

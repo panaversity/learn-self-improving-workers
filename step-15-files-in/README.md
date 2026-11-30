@@ -4,10 +4,10 @@ Real supplier invoices arrive as PDFs, photos and scans, not as tidy rows. In th
 
 > 🏬 **Stockroom's ask:** Customers forward supplier invoices as PDFs, and some are poor scans. The worker must read them reliably, never guess a total it can't read, and keep the original as evidence for every decision.
 
-> **Note:** The book's Chapter 30, *Shipping Claude Applications: Files, Surfaces and Resilience*, isn't published yet. Until it is, study the published lessons below and the official docs. This step will link Chapter 30's lessons when it arrives.
-
 ## Learn first
 
+- [30.3 Images, documents and the Files API](https://agentfactory.panaversity.org/building-ai-workers/shipping-claude-applications/images-documents-and-files/). How Claude reads an image or a PDF, uploading once and reusing an id, and which faults come from the file.
+- [30.2 What crosses the application boundary](https://agentfactory.panaversity.org/building-ai-workers/shipping-claude-applications/what-crosses-the-boundary/). What leaves your systems in a request, what comes back and must be checked, and what is kept.
 - [21.2 How do I describe a tool to the model?](https://agentfactory.panaversity.org/building-ai-workers/agent-loop-by-hand/a-tool-is-a-name-a-description-and-a-schema/). What a schema can and can't guarantee, now for extracted fields.
 - [21.12 What does each call cost, and how do I pay less?](https://agentfactory.panaversity.org/building-ai-workers/agent-loop-by-hand/tokens-caching-and-what-a-call-costs/). Why a PDF's pages cost tokens, and how to keep that down.
 - [31.8 Memory never overrides policy](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/memory-never-overrides-policy/). Memory is not evidence; the original document and the business system are.
@@ -112,7 +112,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 ## References
 
 - [PDF support](https://platform.claude.com/docs/en/build-with-claude/pdf-support)
-- [Part III overview](https://agentfactory.panaversity.org/building-ai-workers/overview/), where Chapter 30 is listed
+- [Chapter 30. Shipping Claude Applications: Files, Surfaces and Resilience](https://agentfactory.panaversity.org/building-ai-workers/shipping-claude-applications/)
 
 ---
 

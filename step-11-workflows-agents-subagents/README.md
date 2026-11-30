@@ -4,10 +4,14 @@ Not every part of accounts payable needs an agent. Matching an invoice that agre
 
 > 🏬 **Stockroom's ask:** Most invoices match. Stockroom doesn't want to pay a model to confirm what a rule can, or to explain why a simple match took a minute. Use the agent where judgement is needed, and nowhere else.
 
-> **Note:** The book's Chapter 27, *Agent Architecture: Workflows, Agents and Subagents*, isn't published yet. Until it is, study the published lessons below and the official docs. This step will link Chapter 27's lessons when it arrives.
-
 ## Learn first
 
+- [27.1 Workflow or agent](https://agentfactory.panaversity.org/building-ai-workers/agent-architecture/workflow-or-agent/). Who decides what happens next, your code or the model, for each step of the job.
+- [27.2 Workflow patterns](https://agentfactory.panaversity.org/building-ai-workers/agent-architecture/workflow-patterns/). Chaining, routing, running side by side and a loop that checks its own work.
+- [27.3 An orchestrator and its subagents](https://agentfactory.panaversity.org/building-ai-workers/agent-architecture/an-orchestrator-and-its-subagents/). What the orchestrator decides at run time, and the limits your code still sets.
+- [27.4 What a subagent gets, and what it hands back](https://agentfactory.panaversity.org/building-ai-workers/agent-architecture/what-a-subagent-gets/). The narrow brief, tools and limits, and what is lost at each handoff.
+- [27.5 Where it runs](https://agentfactory.panaversity.org/building-ai-workers/agent-architecture/where-it-runs/). Which decisions you can hold in your own code on each runtime.
+- [27.6 Diagnosing a misbehaving agent](https://agentfactory.panaversity.org/building-ai-workers/agent-architecture/diagnosing-a-misbehaving-agent/). Reading a trace for the step nobody decided, and choosing the fix.
 - [23.17 Which extras are worth their cost, and where should the worker run?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/patterns-and-when-to-host-it-yourself/). Patterns inside a session, and what each costs.
 - [23.18 What is still mine to design?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/designing-a-hosted-worker/). Context, harness, graph and loop design.
 - [31.10 Build it in order, and count the cost](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/build-it-in-order-and-count-the-cost/). Why one worker with two loops beats a fleet.
@@ -125,7 +129,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 ## References
 
 - [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)
-- [Part III overview](https://agentfactory.panaversity.org/building-ai-workers/overview/), where Chapter 27 is listed
+- [Chapter 27. Agent Architecture: Workflows, Agents and Subagents](https://agentfactory.panaversity.org/building-ai-workers/agent-architecture/)
 
 ---
 

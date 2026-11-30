@@ -4,10 +4,17 @@ Stockroom will charge per invoice closed, so it needs to know what an invoice co
 
 > 🏬 **Stockroom's ask:** Stockroom's price per invoice must leave a healthy margin. Find the cheapest set-up that still meets the accuracy target, cap what any one customer can cost in a month, and never ship a "cheaper" change that quietly makes the worker worse.
 
-> **Note:** The book's Chapter 29, *Model Selection, Cost and Release Planning*, isn't published yet. Until it is, study the published lessons below and the official docs. This step will link Chapter 29's lessons when it arrives.
-
 ## Learn first
 
+- [29.1 Tokens, context windows and why output varies](https://agentfactory.panaversity.org/building-ai-workers/model-selection-and-cost/tokens-and-why-output-varies/). Why acceptance is a rate over several runs, not one result.
+- [29.2 Thinking and effort](https://agentfactory.panaversity.org/building-ai-workers/model-selection-and-cost/thinking-and-effort/). What effort costs, and how a lower effort is proved a saving on the golden set.
+- [29.3 Tiers: quality, latency and cost](https://agentfactory.panaversity.org/building-ai-workers/model-selection-and-cost/tiers/). Comparing two models on one step by cost per accepted result.
+- [29.4 The binding constraint, and writing the justification](https://agentfactory.panaversity.org/building-ai-workers/model-selection-and-cost/the-binding-constraint/). The one requirement a cheaper choice must still meet, recorded per step.
+- [29.5 Release planning](https://agentfactory.panaversity.org/building-ai-workers/model-selection-and-cost/release-planning/). Pinned model ids, migrations, and switching models one step at a time.
+- [29.6 Reading a usage report](https://agentfactory.panaversity.org/building-ai-workers/model-selection-and-cost/reading-a-usage-report/). Grouping usage by step and finding the cost that dominates.
+- [29.7 Caching by how often content changes](https://agentfactory.panaversity.org/building-ai-workers/model-selection-and-cost/caching-by-how-often-content-changes/). Where cache breakpoints go, and what breaks the cache.
+- [29.8 Realtime or batch](https://agentfactory.panaversity.org/building-ai-workers/model-selection-and-cost/realtime-or-batch/). When a batch is cheaper and still on time.
+- [29.9 Token budgets, and quantifying a saving](https://agentfactory.panaversity.org/building-ai-workers/model-selection-and-cost/token-budgets-and-a-saving/). Budgets per accepted result, and how a saving is written down.
 - [21.12 What does each call cost, and how do I pay less?](https://agentfactory.panaversity.org/building-ai-workers/agent-loop-by-hand/tokens-caching-and-what-a-call-costs/). Tokens, caching and the cost of a call.
 - [21.13 How do I keep the loop working next month?](https://agentfactory.panaversity.org/building-ai-workers/agent-loop-by-hand/versions-models-and-keys/). Pinning the model, the prompt and the prices.
 - [23.5 What stops a run from spending too much?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/a-budget-on-every-run/). A dollar cap on every session.
@@ -123,7 +130,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 ## References
 
 - [Pricing](https://platform.claude.com/docs/en/about-claude/pricing)
-- [Part III overview](https://agentfactory.panaversity.org/building-ai-workers/overview/), where Chapter 29 is listed
+- [Chapter 29. Model Selection, Cost and Release Planning](https://agentfactory.panaversity.org/building-ai-workers/model-selection-and-cost/)
 
 ---
 

@@ -4,10 +4,11 @@ Until now the worker could only read and propose. In this step it gets real acti
 
 > 🏬 **Stockroom's ask:** Stockroom will now be responsible for money moving. No invoice may be marked ready to pay without the approval its policy requires, no action may happen twice, and for every invoice Stockroom must be able to show who decided what, and when.
 
-> **Note:** The book's Chapter 28, *Guardrails and Agent Security*, isn't published yet. Until it is, study the published lessons below and the official docs. This step will link Chapter 28's lessons when it arrives.
-
 ## Learn first
 
+- [28.1 An agent that reads untrusted content and can act](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/an-agent-that-reads-and-acts/). What changes when the worker that reads supplier text can also pay.
+- [28.4 Least privilege for tools, data and network](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/least-privilege/). Who may propose a payment, why approving is never a scope, and how one approval pays once.
+- [28.5 Hooks as deterministic enforcement](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/hooks-as-deterministic-enforcement/). A check in code that every payment must pass, and the route it can miss.
 - [22.5 Who decides whether a tool may run?](https://agentfactory.panaversity.org/building-ai-workers/agent-sdks/who-may-run-a-tool/). Authorization in layers, and approvals that hand the call back.
 - [23.8 Which tools may run without asking?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/permission-policies/). Why only "ask" puts a person behind the call.
 - [31.8 Memory never overrides policy](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/memory-never-overrides-policy/). The four kinds of state, and who is the authority for each.
@@ -125,7 +126,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 ## References
 
 - [Chapter 31 reference](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/reference/)
-- [Part III overview](https://agentfactory.panaversity.org/building-ai-workers/overview/), where Chapter 28 is listed
+- [Chapter 28. Guardrails and Agent Security](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/)
 
 ---
 

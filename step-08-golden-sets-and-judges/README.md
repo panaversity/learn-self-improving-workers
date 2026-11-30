@@ -4,10 +4,17 @@
 
 > 🏬 **Stockroom's ask:** Stockroom will sell closed invoices and stand behind each one. Before it signs a customer, it needs a number for how often the worker is right, which mistakes it makes, and proof that a change doesn't make it worse.
 
-> **Note:** The book's Chapter 24, *Evaluating AI Workers: Golden Sets, Judges and Failure Modes*, isn't published yet. Until it is, study the published lessons below, which use a golden set and checks, and the official docs. This step will link Chapter 24's lessons when it arrives.
-
 ## Learn first
 
+- [24.1 From a quality goal to a measure](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/from-a-quality-goal-to-a-measure/). Turning what the AP expert says about quality into a check, a set of cases and a number.
+- [24.2 Golden sets, written with the expert](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/golden-sets/). Which cases belong in the set, who may write one, and where the set lives.
+- [24.3 Behavioral checks and regression tests in CI](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/checks-and-regression-tests-in-ci/). What code can check on every pull request, and why code stays the gate.
+- [24.4 LLM-as-judge: a rubric and a separate model](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/llm-as-judge/). A second model for what code can't check, and why its mark is never the gate.
+- [24.5 Calibrating the judge against human labels](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/calibrating-the-judge/). Measuring the judge against a person's marks before its marks count.
+- [24.6 Metrics you can defend](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/metrics-you-can-defend/). What the eval's number must carry before anyone can trust it.
+- [24.7 Naming the failure](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/naming-the-failure/). Six names for a failed answer, read from its trace.
+- [24.8 Integration layer or model output](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/integration-layer-or-model-output/). Telling a fault in your code from a fault in what the model wrote.
+- [24.9 Recovering by cause, not symptom](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/recovering-by-cause/). Fixing the cause, rerunning the whole set, and keeping the failure as a new case.
 - [22.6 What ends a run, and is its answer good enough?](https://agentfactory.panaversity.org/building-ai-workers/agent-sdks/what-counts-as-done/). An acceptance check is a different thing from a limit.
 - [23.16 Who checks the work when nobody is watching?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/loops-check-feedback-and-stop/). A check by code, before a person.
 - [31.6 From proposal to trusted lesson](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/from-proposal-to-trusted-lesson/). The golden set as the regression run every lesson must pass, which you build in step 19.
@@ -120,7 +127,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 ## References
 
 - [Define success criteria and build evaluations](https://platform.claude.com/docs/en/test-and-evaluate/develop-tests)
-- [Part III overview](https://agentfactory.panaversity.org/building-ai-workers/overview/), where Chapter 24 is listed
+- [Chapter 24. Evaluating AI Workers: Golden Sets, Judges and Failure Modes](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/)
 
 ---
 

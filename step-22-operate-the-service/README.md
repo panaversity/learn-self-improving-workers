@@ -4,10 +4,12 @@ A worker in production is a service someone has to run. In this step you put Sto
 
 > 🏬 **Stockroom's ask:** Customers ask what Stockroom promises and what happens when it breaks. Stockroom needs written service levels, someone who hears about a problem before the customer does, and a clear, honest status for each customer while it is being fixed.
 
-> **Note:** The book's Chapter 30, *Shipping Claude Applications: Files, Surfaces and Resilience*, isn't published yet. Until it is, study the published lessons below and the official docs. This step will link Chapter 30's lessons when it arrives.
-
 ## Learn first
 
+- [30.4 Errors by class: retry, fall back or fix](https://agentfactory.panaversity.org/building-ai-workers/shipping-claude-applications/errors-by-class/). Which faults to retry, fall back on or fix while you are on duty.
+- [30.6 One change, three environments](https://agentfactory.panaversity.org/building-ai-workers/shipping-claude-applications/one-change-three-environments/). Knowing what changed where, and how to roll it back during an incident.
+- [24.6 Metrics you can defend](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/metrics-you-can-defend/). What a service level number must carry before a customer can trust it.
+- [24.9 Recovering by cause, not symptom](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/recovering-by-cause/). The fix that removes an incident's cause, and the case you keep afterwards.
 - [22.8 Where do traces go?](https://agentfactory.panaversity.org/building-ai-workers/agent-sdks/where-traces-go/). Traces as the raw material for measuring a service.
 - [23.3 Why did the session go quiet?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/reading-a-session/). Reading a stalled session when you are on duty.
 - [23.16 Who checks the work when nobody is watching?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/loops-check-feedback-and-stop/). Stopping cleanly, and reporting when nobody is there.
@@ -125,7 +127,8 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 ## References
 
 - [Workers observability](https://developers.cloudflare.com/workers/observability/)
-- [Part III overview](https://agentfactory.panaversity.org/building-ai-workers/overview/), where Chapter 30 is listed
+- [Chapter 30. Shipping Claude Applications: Files, Surfaces and Resilience](https://agentfactory.panaversity.org/building-ai-workers/shipping-claude-applications/)
+- [Chapter 24. Evaluating AI Workers: Golden Sets, Judges and Failure Modes](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/)
 
 ---
 

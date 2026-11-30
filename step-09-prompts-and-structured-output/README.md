@@ -4,10 +4,16 @@ The worker's triage is still prose that the outer loop has to pick apart. In thi
 
 > 🏬 **Stockroom's ask:** Stockroom's systems, not people, will read the worker's results from now on: to settle invoices, bill customers and report. Every result must have the same shape every time, and every change to the worker's instructions must be proven before it ships.
 
-> **Note:** The book's Chapter 25, *Prompts and Structured Output for Applications*, isn't published yet. Until it is, study the published lessons below and the official docs. This step will link Chapter 25's lessons when it arrives.
-
 ## Learn first
 
+- [25.1 A prompt is code: versioned, reviewed and tested](https://agentfactory.panaversity.org/building-ai-workers/prompts-and-structured-output/a-prompt-is-code/). One versioned file, reviewed in a diff, with the golden set run on every change.
+- [25.2 System or user: where an instruction goes](https://agentfactory.panaversity.org/building-ai-workers/prompts-and-structured-output/system-or-user/). Where each instruction belongs when code writes every turn, and where the invoice goes.
+- [25.3 Clear instructions and output constraints](https://agentfactory.panaversity.org/building-ai-workers/prompts-and-structured-output/clear-instructions-and-output-constraints/). What a clear instruction says, and why the check in code stays.
+- [25.6 Revising from a failing regression case, and keeping it closed](https://agentfactory.panaversity.org/building-ai-workers/prompts-and-structured-output/revising-from-a-failing-case/). From one red case to one change, with the whole set run before the merge.
+- [25.7 Structured outputs: a schema on the response](https://agentfactory.panaversity.org/building-ai-workers/prompts-and-structured-output/structured-outputs/). A schema the API holds, and how the model says a value isn't on the invoice.
+- [25.8 Strict tool use or structured output](https://agentfactory.panaversity.org/building-ai-workers/prompts-and-structured-output/strict-tool-use-or-structured-output/). A strict tool for an action, a structured output for data.
+- [25.9 Validate before downstream code uses it](https://agentfactory.panaversity.org/building-ai-workers/prompts-and-structured-output/validate-before-use/). The value checks code runs after the schema, and where an answer goes when a retry can't help.
+- [25.10 Defensive parsing: refusals, truncation and free text](https://agentfactory.panaversity.org/building-ai-workers/prompts-and-structured-output/defensive-parsing/). Reading the stop reason first, and handling a refusal or a cut answer.
 - [21.2 How do I describe a tool to the model?](https://agentfactory.panaversity.org/building-ai-workers/agent-loop-by-hand/a-tool-is-a-name-a-description-and-a-schema/). What strict schemas guarantee, and what they never can.
 - [21.13 How do I keep the loop working next month?](https://agentfactory.panaversity.org/building-ai-workers/agent-loop-by-hand/versions-models-and-keys/). Pinning the prompt along with the model.
 - [22.6 What ends a run, and is its answer good enough?](https://agentfactory.panaversity.org/building-ai-workers/agent-sdks/what-counts-as-done/). Checking the answer before it is handed over.
@@ -120,7 +126,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 ## References
 
 - [Structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs)
-- [Part III overview](https://agentfactory.panaversity.org/building-ai-workers/overview/), where Chapter 25 is listed
+- [Chapter 25. Prompts and Structured Output for Applications](https://agentfactory.panaversity.org/building-ai-workers/prompts-and-structured-output/)
 
 ---
 

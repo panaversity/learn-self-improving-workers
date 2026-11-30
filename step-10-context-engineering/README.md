@@ -4,10 +4,15 @@ Month-end is a long run: hundreds of invoices for one company, far more tool res
 
 > 🏬 **Stockroom's ask:** Its biggest customer sends 600 supplier invoices at month-end. The worker must close them in one job, without forgetting early decisions, without slowing to a crawl, and without the cost growing with the square of the pile.
 
-> **Note:** The book's Chapter 26, *Context Engineering for Long-Running Agents*, isn't published yet. Until it is, study the published lessons below and the official docs. This step will link Chapter 26's lessons when it arrives.
-
 ## Learn first
 
+- [26.1 Why long sessions drift and bloat](https://agentfactory.panaversity.org/building-ai-workers/context-engineering/why-long-sessions-drift-and-bloat/). Why a long run loses its rules, and why a bigger window cures neither problem.
+- [26.2 Reading context use in a trace](https://agentfactory.panaversity.org/building-ai-workers/context-engineering/reading-context-use-in-a-trace/). Seeing what fills the window, and what was cut and when.
+- [26.3 Tool-output pruning and context editing](https://agentfactory.panaversity.org/building-ai-workers/context-engineering/tool-output-pruning-and-context-editing/). Why old tool results are the safe thing to clear, and how the API clears them.
+- [26.4 Compaction: by threshold and on demand](https://agentfactory.panaversity.org/building-ai-workers/context-engineering/compaction/). What a summary replaces and can lose, and how to check it.
+- [26.5 Isolation with subagents](https://agentfactory.panaversity.org/building-ai-workers/context-engineering/isolation-with-subagents/). Keeping a side task's tokens out of the main run, and what that costs.
+- [26.6 Memory outside the window, scoped per person and company](https://agentfactory.panaversity.org/building-ai-workers/context-engineering/memory-outside-the-window/). The progress file, and why a note is never a rule.
+- [26.7 When to start a fresh session](https://agentfactory.panaversity.org/building-ai-workers/context-engineering/when-to-start-a-fresh-session/). When a fresh session beats clearing or a summary, and what makes it safe.
 - [21.5 Who remembers the conversation?](https://agentfactory.panaversity.org/building-ai-workers/agent-loop-by-hand/the-conversation-is-an-array-you-own/). Everything you send, every turn, is the context.
 - [21.12 What does each call cost, and how do I pay less?](https://agentfactory.panaversity.org/building-ai-workers/agent-loop-by-hand/tokens-caching-and-what-a-call-costs/). Why a growing context grows the cost of every later call.
 - [22.7 Where does the conversation live?](https://agentfactory.panaversity.org/building-ai-workers/agent-sdks/where-the-conversation-lives/). What is left after a restart.
@@ -121,7 +126,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 ## References
 
 - [Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
-- [Part III overview](https://agentfactory.panaversity.org/building-ai-workers/overview/), where Chapter 26 is listed
+- [Chapter 26. Context Engineering for Long-Running Agents](https://agentfactory.panaversity.org/building-ai-workers/context-engineering/)
 
 ---
 
