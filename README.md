@@ -69,7 +69,8 @@ The stack is Part I's **Agent Factory Stack** (TypeScript, Cloudflare, Better Au
 
 | Area | Choice |
 | --- | --- |
-| Language | TypeScript |
+| Language | TypeScript, the default everywhere: an AI Worker is harness engineering (the loop, tools, memory, approvals), not model engineering, and TypeScript is the language the leading harnesses are built in ([why](https://agentfactory.panaversity.org/building-ai-workers/overview/#why-typescript-is-the-default-language)) |
+| Schemas and validation | [Zod 4](https://zod.dev/): one schema for every tool input, model output and structured result, so nothing a model returns is used unchecked |
 | Development | Claude in a Claude project (threads), working on your local clone; GitHub Desktop for every commit |
 | The loop, then the SDK | The [Claude Messages API](https://platform.claude.com/docs/en/api/messages) by hand (steps 1 to 3), then the [Claude Agent SDK](https://code.claude.com/docs/en/agent-sdk/overview) (step 4), run on your computer |
 | Hosted worker | [Claude Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview), from step 5 |

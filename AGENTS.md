@@ -29,7 +29,8 @@ The stack is the Agent Factory Stack from Part I, plus the book's Chapter 31 ref
 
 | Area | Choice |
 | --- | --- |
-| Language | TypeScript (strict mode), type-checked with TypeScript 7 (`noEmit`) as in Part I |
+| Language | TypeScript (strict mode), type-checked with TypeScript 7 (`noEmit`) as in Part I. TypeScript is the default everywhere, because this bootcamp is harness engineering, not model engineering; don't add Python code to a step |
+| Schemas and validation | Zod 4 for every tool input, model output and structured result (the type, the runtime check and the JSON Schema from one schema), as in Part I |
 | Development | Claude in a Claude project (threads) on the learner's local clone; the Code tab of Claude Desktop as a fallback |
 | Git and GitHub | GitHub Desktop for the learner's own Git work. Claude may read status and diffs, but never commits or pushes |
 | The loop by hand | Claude Messages API through the official TypeScript SDK, run locally with Node.js (steps 1 to 3) |
