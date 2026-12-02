@@ -62,6 +62,7 @@ A worker that can act is only as safe as the place its actions pass through. If 
 5. Approvals as rows
 6. The case record
 7. Authority at the moment of the write
+8. The action layer as a boundary a check enforces
 
 ## Prerequisites
 
@@ -102,6 +103,14 @@ Add an approvals page to the portal for the AP manager role only: pending action
 Add the append-only case_events table and write an event at every step of every invoice, from the Workflow, the agent's tools, the action layer and the portal. Add a case page in the portal that shows one invoice's full history. Make updates and deletes on case_events impossible for the connector role. Then run a payment run, approve one action and reject one, and write eval-report.md and run.md for the approved one.
 ```
 
+**6. Make the action layer a boundary a check enforces.**
+
+```text
+Add rules to ARCHITECTURE.md (create it if this repository has none): only actions/ writes ledger, outbox or approvals rows; only the dispatcher calls the accounting API; no file outside actions/ imports its database or accounting client; nothing the worker can call writes an approvals row; case_events is only ever inserted into. I decide each rule. Then write scripts/check-architecture.sh, which searches the source for each rule a search can check and fails, naming the rule, file and line, when it finds the thing outside the files the rule allows. It must fail, not pass, if a folder is missing or a search fails, and its top comment must say what it cannot catch. Run it in CI with the tests. Then, on purpose, add a direct call to the accounting API in one of the worker's tools without committing it, run the check to show it fails, and undo that edit.
+```
+
+Coding agents will write most of the changes to this worker from here on, and a policy check inside the action layer protects only the calls that go through it. The architecture check protects the route around it: it blocks any change that lets money move without passing the action layer. Write the failure it printed in `NOTES.md`. `ARCHITECTURE.md` and the check are yours: an agent may propose a change to a rule, but never change a rule and the code it governs in one commit.
+
 ## Testing targets
 
 - Idempotency: the same action sent three times runs once
@@ -118,6 +127,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] Every governed action goes through the action layer, with an idempotency key, a ledger row and an outbox row
 - [ ] An action that policy requires approval for never runs without an approvals row made by a signed-in manager
 - [ ] The case record holds every step of every invoice and can't be changed
+- [ ] `ARCHITECTURE.md` makes the action layer a boundary, the architecture check runs in CI, and `NOTES.md` shows the failure it printed for your deliberate call around it
 - [ ] Tenant isolation: actions, approvals, outbox rows and case events are per company under forced row-level security, and a manager can't approve for another company
 - [ ] Authority at run time: a demoted manager's approval is refused at the moment of the write
 - [ ] `eval-report.md`, `run.md`, `trace.png` and `portal.png` show one approved action and its case history

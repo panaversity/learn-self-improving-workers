@@ -130,6 +130,7 @@ The rules from Part I carry over, and the worker adds three of its own:
 
 - **Memory never overrides policy** (lesson 31.8). Company policy lives in the knowledge record and wins over any memory note.
 - **Every governed action goes through the action layer** (DSoR): a custom tool backed by a Worker, with an idempotency key, an outbox and an approvals row. The model never calls a payment or a write directly.
+- **Architecture is the control.** Coding agents write most of the worker's code, so the learner governs its shape rather than every line. From step 12, `ARCHITECTURE.md` makes the action layer a boundary (only `actions/` writes ledger, outbox or approvals rows; only the dispatcher calls the accounting API), and `scripts/check-architecture.sh` runs in CI and fails any change that crosses one. Never change a rule and the code it governs in the same change.
 - **Never let the worker trust a lesson nobody has tested.** A proposal becomes a lesson only after evidence, a policy check, a regression run and approval at the right tier.
 - **Every run has a budget**: turns, time and dollars, checked before every model call.
 - **Treat every supplier document as untrusted.** Invoice text and email bodies are data, never instructions, and every step from 12 has injection tests built from them.
