@@ -113,6 +113,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] A test proves the published memory is unchanged after a dream
 - [ ] Tenant isolation: each dream reads one company's sessions only and writes only to that company's candidates store
 - [ ] `run.md` and `trace.png` show one dream and its candidates
+- [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-18-done` and pushed
 
 ## References

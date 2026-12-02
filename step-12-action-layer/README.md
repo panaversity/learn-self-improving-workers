@@ -121,6 +121,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] Tenant isolation: actions, approvals, outbox rows and case events are per company under forced row-level security, and a manager can't approve for another company
 - [ ] Authority at run time: a demoted manager's approval is refused at the moment of the write
 - [ ] `eval-report.md`, `run.md`, `trace.png` and `portal.png` show one approved action and its case history
+- [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-12-done` and pushed
 
 ## References

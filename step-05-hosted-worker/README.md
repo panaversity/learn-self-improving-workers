@@ -116,6 +116,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] Every session has a budget, and the sandbox allows exactly one host
 - [ ] `run.md` and `trace.png` show a finished session, and NOTES.md explains a budget stop from its events
 - [ ] NOTES.md lists the agent and environment ids for this step
+- [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-05-done` and pushed
 
 ## References

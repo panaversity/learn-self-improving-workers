@@ -39,6 +39,16 @@ This bootcamp is the hands-on companion to the book [The AI Agent Factory, Secon
 | Tests, observability and a production deploy | Fault drills, a production release, a review desk and service levels | 16, 21, 22 |
 | Stripe plans and usage limits | Pricing by outcome, metered per company | 23 |
 
+## Desired outcomes
+
+The book and all four Panaversity programs share four [desired outcomes](docs/desired-outcomes.md), modelled on Singapore's [Desired Outcomes of Education](https://www.moe.gov.sg/education-in-sg/desired-outcomes). You should finish as **a self-directed learner**, **a confident AI-native professional**, **a builder who contributes** and **a responsible steward of AI**. In this bootcamp, that means you can: build an AI Worker that does a job end to end, measures itself, improves safely and is sold per result. [Desired outcomes](docs/desired-outcomes.md) shows how this bootcamp builds each one, and where this bootcamp sits among the others.
+
+## Take charge of your own learning
+
+The first desired outcome is the one the others rest on: becoming a **self-directed learner**, someone who takes responsibility for their own learning, and who is curious, reflective and persevering in the lifelong pursuit of learning, driven by passion and purpose. AI tools change every few months, so the skill that lasts is teaching yourself the next one.
+
+In every step you set your own goal, make the AI explain its work instead of just doing it, find answers yourself when you are stuck, and end with three reflection lines in `NOTES.md`: what you learned, what was hard and how you got past it, and what you will learn next on your own. **[Take charge of your own learning](docs/take-charge-of-your-own-learning.md)** shows how, with a prompt for each. Hold yourself to one rule: if you can't explain what you submit, you haven't learned it yet.
+
 ## Required entrepreneurial reading
 
 Every Panaversity bootcamp asks you to read **[Sell the work, not the software](https://agentfactory.panaversity.org/from-skills-to-income/sell-the-work-not-the-software/)**, four short pages in *The AI Agent Factory*, before you graduate. It explains AI-native services firms, which do a business service with AI Workers and sell the finished work instead of software. It shows how they are changing whole industries, and how graduates of the three bootcamps can start one: which service to pick, how to price the result, a 90-day plan, a worked example of the numbers and the risks.

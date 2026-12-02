@@ -116,6 +116,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] Authority at run time: a removed clerk's next run stops before any tool call, with a recorded reason
 - [ ] `run.md`, `trace.png` and `portal.png` show a webhook-started run checked by the outer loop
 - [ ] **Project defence** recorded and linked in NOTES.md (milestone 2)
+- [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-07-done` and pushed
 
 ## References

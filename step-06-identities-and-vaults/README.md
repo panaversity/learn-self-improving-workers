@@ -115,6 +115,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] Tenant isolation: the session matrix passes, each session has exactly one vault, chosen on the server from the signed-in person, and no request can name a vault or a company
 - [ ] The model never sees a person's token, as the session's events show
 - [ ] `portal.png`, `run.md` and `trace.png` show a run started by a signed-in clerk
+- [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-06-done` and pushed
 
 ## References

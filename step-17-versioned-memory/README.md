@@ -117,6 +117,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] `flag_gap` records a flag with evidence and changes nothing else
 - [ ] Tenant isolation: each company has its own store, the shared layer is read-only, and the memory-safety suite proves no run can read or write another company's memory
 - [ ] `eval-report.md`, `run.md` and `trace.png` are committed
+- [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-17-done` and pushed
 
 ## References

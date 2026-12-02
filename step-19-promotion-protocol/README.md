@@ -121,6 +121,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] Rollback restores the previous version in one step
 - [ ] Tenant isolation: a lesson learned from one company can't reach another company's memory, and only Stockroom's owner can publish to the shared layer
 - [ ] `eval-report.md` shows the golden set before and after one published lesson, and `run.md` and `trace.png` show its promotion
+- [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-19-done` and pushed
 
 ## References

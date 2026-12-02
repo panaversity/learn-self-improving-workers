@@ -121,6 +121,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] A restarted month-end job reads its progress file and decides no invoice twice
 - [ ] Tenant isolation: progress files are per company and per job, and a job for one company can't read another's progress file
 - [ ] `run.md` and `trace.png` show one month-end job
+- [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-10-done` and pushed
 
 ## References

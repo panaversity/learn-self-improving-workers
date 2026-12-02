@@ -122,6 +122,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] The CI workflow runs the eval and fails below your target
 - [ ] Tenant isolation: each case runs for one company only, and a case that asks about the other company's invoice is refused
 - [ ] `run.md` and `trace.png` show one eval case end to end
+- [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-08-done` and pushed
 
 ## References

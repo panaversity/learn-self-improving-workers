@@ -117,6 +117,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] NOTES.md states the margin per company for the simulated month
 - [ ] Tenant isolation: outcomes, invoices, disputes and credits are per company, and one company can never be billed for, or see, another's outcomes
 - [ ] `run.md`, `trace.png` and `portal.png` show the billing run and the weekly report
+- [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-23-done` and pushed
 
 ## References

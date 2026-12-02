@@ -115,6 +115,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] Tenant isolation: the cross-tenant tests pass, the worker's token names one company, and no tool takes a company id
 - [ ] The worker can see only the four read-only tools
 - [ ] `run.md` and `trace.png` show a real run through the MCP connector
+- [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-03-done` and pushed
 
 ## References

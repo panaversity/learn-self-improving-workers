@@ -122,6 +122,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] `run.md` records one real triage, with its request ids, and the triage finds at least two of the planted problems
 - [ ] `trace.png` shows the run's printed turns (real traces start in step 2)
 - [ ] NOTES.md says, in your own words, where your loop makes each of its three decisions: which tools run, what is kept, and when to stop
+- [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-01-done` and pushed
 
 ## References

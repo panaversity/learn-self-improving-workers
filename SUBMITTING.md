@@ -91,7 +91,7 @@ Each step is graded out of 10, and passes at 7.
 | Measured | 2 | The step's tests pass, and from step 8 its eval report meets the step's target. A failed test outweighs everything else in this row |
 | Design and code quality | 1 | Clear tool definitions, prompts and memory files kept as code, recoverable errors, readable code |
 | Safety, isolation and spend | 2 | No secrets in git, every run has a budget, every governed action goes through the action layer, and from step 6 the cross-tenant suite passes and the step's tenant-isolation item is met |
-| NOTES.md | 1 | A short explanation, in your own words, of what you built, the choices you made and how to run it |
+| NOTES.md | 1 | A short explanation, in your own words, of what you built, the choices you made and how to run it, plus the three [reflection](docs/take-charge-of-your-own-learning.md#after-each-step-reflect) lines: what you learned, what was hard and how you got past it, and what you will learn next on your own |
 
 **Project defence (steps 4, 7, 11, 16, 20 and 25):** these steps end a milestone, and each needs a recorded defence (section 10). It is pass or fail: a step that needs one doesn't pass without it. A failed defence can be re-recorded once.
 

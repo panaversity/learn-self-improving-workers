@@ -125,6 +125,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] The release script refuses a set-up below target, releases to a canary first, and rolls back in one step
 - [ ] Tenant isolation: budgets and costs are per company, and one company's spend can never be billed to another
 - [ ] `run.md` and `trace.png` show a run on the released set-up
+- [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-14-done` and pushed
 
 ## References

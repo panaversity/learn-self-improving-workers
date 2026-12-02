@@ -115,6 +115,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] The quality report gives an error rate with its range per company, and judge agreement
 - [ ] Tenant isolation: the review queue, findings and corrections are per company, a company's users can't see the queue, and the cross-tenant suite passes
 - [ ] `eval-report.md`, `run.md`, `trace.png` and `portal.png` show one wrong finding from review to lesson
+- [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-21-done` and pushed
 
 ## References

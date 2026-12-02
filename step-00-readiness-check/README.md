@@ -114,6 +114,7 @@ Step 00 isn't graded, but your later steps build on it.
 - [ ] Your Part I fork has `step-07-done` or later, and its cross-tenant tests pass
 - [ ] Your Console workspace for the bootcamp has a spending limit, and no key is committed
 - [ ] `NOTES.md` records a result for each of the six checks
+- [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-00-done` and pushed
 
 ## References

@@ -122,6 +122,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] `INCIDENT.md` holds the incident process and a blameless review of your game day
 - [ ] Tenant isolation: service levels, alerts, pauses and status are per company, a company's users see only their own status, and the cross-tenant suite passes
 - [ ] `eval-report.md`, `run.md`, `trace.png` and `portal.png` show the game day and the status page
+- [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-22-done` and pushed
 
 ## References

@@ -121,6 +121,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] Tenant isolation: a fault at one company pauses only that company, and the cross-tenant suite passes
 - [ ] `eval-report.md`, `run.md` and `trace.png` show a run that recovered from a fault
 - [ ] **Project defence** recorded and linked in NOTES.md (milestone 4)
+- [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-16-done` and pushed
 
 ## References

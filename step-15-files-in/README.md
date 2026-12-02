@@ -107,6 +107,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] `eval-report.md` reports field accuracy, how often the clerk was asked and cost per file
 - [ ] Tenant isolation: one company's files can't be read, listed or extracted by another, and the cross-tenant suite passes
 - [ ] `run.md`, `trace.png` and `portal.png` show a run from an uploaded PDF
+- [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-15-done` and pushed
 
 ## References

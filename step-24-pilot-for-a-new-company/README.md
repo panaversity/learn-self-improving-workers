@@ -109,6 +109,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] Multan's golden set has 30 cases you confirmed, with results before and after the pilot
 - [ ] Tenant isolation: the session matrix and cross-tenant suite pass with three companies, and nothing Multan's worker learned reached another company
 - [ ] `eval-report.md`, `run.md`, `trace.png` and `portal.png` are committed
+- [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-24-done` and pushed
 
 ## References

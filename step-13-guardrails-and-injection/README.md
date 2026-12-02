@@ -122,6 +122,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] `eval-report.md` records one red-team round, and every attack that got through became a test
 - [ ] Tenant isolation: no injected instruction can make a run read or send another company's data, and the cross-tenant suite passes
 - [ ] `run.md` and `trace.png` show one blocked attack
+- [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-13-done` and pushed
 
 ## References

@@ -121,6 +121,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] Instructions live in a versioned file with a changelog, and one change is backed by `eval:compare` numbers
 - [ ] Tenant isolation: a result citing a line from another company's purchase order is refused, and the cross-tenant suite passes
 - [ ] `eval-report.md`, `run.md` and `trace.png` are committed
+- [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-09-done` and pushed
 
 ## References

@@ -121,6 +121,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] Authority at run time: a follow-up for a clerk who has left stops before acting
 - [ ] `eval-report.md`, `run.md`, `trace.png` and `portal.png` are committed
 - [ ] **Project defence** recorded and linked in NOTES.md (milestone 5)
+- [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-20-done` and pushed
 
 ## References
