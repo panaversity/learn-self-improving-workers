@@ -37,6 +37,7 @@ Everything since step 1 has been a part. This step is the whole that a client bu
 - Keep timers in their own store and put due timers in the inbox, never start a run from a timer
 - Turn a person's answer into a new inbox event that wakes the worker
 - Count the cost per invoice closed, including dreams, and compare it with weeks before learning
+- Make your own design call (the job definition), defend it against Claude's challenge, and record who decided what
 
 ## What you will build
 
@@ -75,10 +76,10 @@ Everything since step 1 has been a part. This step is the whole that a client bu
 Copy my step-19 code into step-20-always-on-worker/, skipping README.md, NOTES.md, run.md, eval-report.md, the screenshots, node_modules/, .wrangler/, dist/, traces/, .env and .dev.vars. Rename the Workers, the R2 bucket and the hosted resources to step 20, create a Neon branch step-20 from step-19, and point everything at it. Run all tests and the eval.
 ```
 
-**2. Write the job definition.**
+**2. Your design call: the job definition.** Write `JOB.md` yourself first: what the worker owns, what it may never do, when it escalates, who it reports to at each company, its goals measured over weeks, and its budgets per run, per company per month and for dreams, and commit it in GitHub Desktop (`step-20: design call`) before you ask Claude ([how](../docs/design-calls.md)). Then let Claude check it.
 
 ```text
-From book lesson 31.11, help me write JOB.md for Stockroom's AP worker: what it owns, what it may never do, when it escalates, who it reports to at each company, its goals measured over weeks, and its budget per run, per company per month and for dreams. For each line, name the code, policy or table that enforces it, and list any line nothing enforces yet. Wait for my approval.
+From book lesson 31.11, read my JOB.md. Don't rewrite it. Challenge any line that is vague, can't be measured or contradicts a rail in AGENTS.md, one question at a time; I decide every change, and you record the main ones in the Decisions table in NOTES.md. Then, for each line, name the code, policy or table that enforces it, and list any line nothing enforces yet. Wait for my approval.
 ```
 
 **3. One writer per case.**
@@ -121,6 +122,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] Authority at run time: a follow-up for a clerk who has left stops before acting
 - [ ] `eval-report.md`, `run.md`, `trace.png` and `portal.png` are committed
 - [ ] **Project defence** recorded and linked in NOTES.md (milestone 5)
+- [ ] **[Decisions](../docs/design-calls.md):** the Decisions table in `NOTES.md` has this step's design call, marked Me, with the options you weighed and why, committed before the code that builds it, and every other choice that matters, with who decided it
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-20-done` and pushed
 

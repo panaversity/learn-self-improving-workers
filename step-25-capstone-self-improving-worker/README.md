@@ -78,10 +78,10 @@ Your capstone folder also holds:
 I'm starting my capstone in step-25-capstone-self-improving-worker/. Read AGENTS.md and this step's README. Interview me, as a cautious client would, about the job I chose: who does it today, what one finished outcome is, what a mistake costs, what the worker may never do, and how the client will judge the pilot. Then draft CLIENT.md with at least five pass-or-fail acceptance tests, and JOB.md. Don't write code yet. Never commit or push.
 ```
 
-**2. Choose the parts, and justify the extras.**
+**2. Choose the parts, and justify the extras.** Choose your extras yourself first, in the Decisions table of `NOTES.md`, with the reason your client needs each, and commit them in GitHub Desktop before you ask Claude ([how](../docs/design-calls.md)).
 
 ```text
-From the capstone requirements table, plan the core for my job and propose the extras my client really needs, with the reason and the cost of each, and anything I should leave out. Draft ARCHITECTURE.md with a diagram. Wait for my approval.
+From the capstone requirements table, plan the core for my job. Then read the extras I chose in the Decisions table of NOTES.md. Don't propose your own: challenge mine, tell me what each costs, and name anything I should leave out. I decide. Draft ARCHITECTURE.md with a diagram. Wait for my approval.
 ```
 
 **3. Build in the book's order.** Write your own briefs, one per part, in `briefs/`, in the order of lesson 31.10: the verified loop, the instructions file, the trigger, memory with its guardrails, then dreaming last. For each brief, ask Claude to plan before it writes code, and to run the tests, the golden set and the cross-tenant suite after each part.
@@ -117,6 +117,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] `run.md`, `trace.png` and `portal.png` show one run end to end
 - [ ] Demo video (up to three minutes) and **project defence** (up to ten minutes) linked in NOTES.md
 - [ ] **Required reading:** you read [Sell the work, not the software](https://agentfactory.panaversity.org/from-skills-to-income/sell-the-work-not-the-software/) and the three pages after it, and `NOTES.md` says in a short paragraph which service you would sell first, to whom, and at what price per result
+- [ ] **[Decisions](../docs/design-calls.md):** the Decisions table in `NOTES.md` covers your capstone's main choices, each with the options you weighed, who decided it and why
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-25-done` and pushed, and the submission form updated
 

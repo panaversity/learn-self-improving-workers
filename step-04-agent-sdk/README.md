@@ -38,6 +38,7 @@ Every SDK chooses defaults for you: which built-in tools are on, where sessions 
 - Map each line of your loop to the SDK in a table
 - Gate a tool with a permission callback, and with an approval that pauses and resumes a run
 - Add an acceptance check that decides whether a run's answer may be handed over
+- Make your own design call (what counts as done), defend it against Claude's challenge, and record who decided what
 
 ## What you will build
 
@@ -93,15 +94,21 @@ Rewrite the worker on the Claude Agent SDK. Turn off every built-in tool, allow 
 Add a local tool, propose_ready_to_pay, that appends a proposal row (invoice, company, reason, run id, time) to approvals.csv and never pays anything. Gate it two ways: a permission callback that denies it unless the invoice is a full three-way match, and, for allowed calls, an approval that pauses the run, shows me the proposal on the command line, and resumes with my answer. Add tests for allow, deny, approve and reject.
 ```
 
-**5. Decide what counts as done.**
+**5. Your design call: what counts as done.** The rail: no triage reaches a person until your own code has checked it. Yours: what the check demands. Nothing skipped and nothing listed twice is the minimum. Decide what else (a reason on every mismatch? amounts that add up? a cost ceiling?) and what happens to a triage that fails. Think it through yourself first: in the Decisions table of `NOTES.md`, write at least two ways to do it, the one you choose and why, and commit it in GitHub Desktop (`step-04: design call`) before you ask Claude, so your history shows you decided first ([how](../docs/design-calls.md)). Then let Claude challenge you.
 
 ```text
-Add an acceptance check that refuses to hand over a triage that skips an open invoice or lists one twice, and records why. Then run the whole flow once for each company, approve one proposal and reject one, and write run.md for the Karachi Foods run.
+Read my design call on what counts as done in NOTES.md. Don't give me your answer. Tell me which sound options I missed, what each option costs and how it could fail for Stockroom, then ask me what happens to a triage my check rejects at 2 a.m., when nobody is watching, and the one question most likely to change my mind. When I have decided, record my final choice in the Decisions table, marked "Me", update ARCHITECTURE.md if it changes the shape I drew, and build that choice in the prompts that follow.
 ```
 
-**6. Optional: port to OpenAI.** Ask Claude to run the same worker on the OpenAI Agents SDK, with the same tools and the same approval, and to add a column for it to your map.
+**6. Build the acceptance check.**
 
-**7. Record your project defence** for milestone 1 ([SUBMITTING.md](../SUBMITTING.md#10-defend-your-project)).
+```text
+Add the acceptance check from my design call. At least, it refuses to hand over a triage that skips an open invoice or lists one twice, and records why. Then run the whole flow once for each company, approve one proposal and reject one, and write run.md for the Karachi Foods run.
+```
+
+**7. Optional: port to OpenAI.** Ask Claude to run the same worker on the OpenAI Agents SDK, with the same tools and the same approval, and to add a column for it to your map.
+
+**8. Record your project defence** for milestone 1 ([SUBMITTING.md](../SUBMITTING.md#10-defend-your-project)).
 
 ## Testing targets
 
@@ -120,6 +127,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] `propose_ready_to_pay` is denied for any invoice that isn't a full match, and allowed calls wait for your approval
 - [ ] `run.md` and `trace.png` show one run with one approval and one rejection
 - [ ] **Project defence** recorded and linked in NOTES.md (milestone 1)
+- [ ] **[Decisions](../docs/design-calls.md):** the Decisions table in `NOTES.md` has this step's design call, marked Me, with the options you weighed and why, committed before the code that builds it, and every other choice that matters, with who decided it
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-04-done` and pushed
 

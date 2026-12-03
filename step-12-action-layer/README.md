@@ -39,6 +39,7 @@ A worker that can act is only as safe as the place its actions pass through. If 
 - Record every approval as a row made by a signed-in person, never by the worker
 - Keep an append-only case record of every step of every invoice
 - Re-check the person's authority at the moment of each write
+- Make your own design call (which actions need a person's approval), defend it against Claude's challenge, and record who decided what
 
 ## What you will build
 
@@ -85,28 +86,34 @@ Copy my step-11 code into step-12-action-layer/, skipping README.md, NOTES.md, r
 Read the Chapter 31 reference sections "What does a complete stack look like?" and "How does one action stay safe?", book lesson 31.11, and the Managed Agents custom tools docs. Plan an action layer Worker for two actions, mark_ready_to_pay and apply_supplier_credit: the lifecycle of one action, the idempotency key, the ledger, outbox and approvals tables, an ap_policies table as the knowledge record and an append-only case_events table as the case record, all with org_id and forced row-level security. Explain why policy must live here and not in the prompt. Wait for my approval.
 ```
 
-**3. Build the action layer.**
+**3. Your design call: which actions need a person's approval.** The rails: every governed action goes through the action layer with an idempotency key, an outbox and an approvals row, and the worker can never approve. Yours: what needs a person. Every action? Payments over a threshold you set? Every credit, however small? A second approver above some amount? Write the answer as rows in ap_policies, so each company can differ. Think it through yourself first: in the Decisions table of `NOTES.md`, write at least two ways to do it, the one you choose and why, and commit it in GitHub Desktop (`step-12: design call`) before you ask Claude, so your history shows you decided first ([how](../docs/design-calls.md)). Then let Claude challenge you.
+
+```text
+Read my design call on which actions need a person's approval in NOTES.md. Don't give me your answer. Tell me which sound options I missed, what each option costs and how it could fail for Stockroom, then ask me what stops someone splitting one large payment into several below my threshold, and the one question most likely to change my mind. When I have decided, record my final choice in the Decisions table, marked "Me", update ARCHITECTURE.md if it changes the shape I drew, and build that choice in the prompts that follow.
+```
+
+**4. Build the action layer.**
 
 ```text
 Build actions/ as lsiw-step-12-actions, offered to the hosted worker as custom tools. Each call: derive an idempotency key, check the company's ap_policies, create a pending action, wait for an approval row when policy requires one, re-check the person behind the run, then write the action and its outbox row in one transaction. Add a dispatcher that delivers the outbox to a mocked accounting API, records its confirmation, and is safe on retry. Remove propose_ready_to_pay. Add tests: the same action sent three times runs once, and a crash between the ledger and the dispatcher loses nothing.
 ```
 
-**4. Approvals in the portal.**
+**5. Approvals in the portal.**
 
 ```text
 Add an approvals page to the portal for the AP manager role only: pending actions for their company, with the evidence from the TriageResult, and approve or reject buttons that write an approvals row as that signed-in person. The worker must have no way to write an approval. Add tests: a clerk can't approve, a manager can't approve for another company, an action over the threshold never runs without an approval, and a manager demoted after approving is refused at the moment of the write.
 ```
 
-**5. The case record.**
+**6. The case record.**
 
 ```text
 Add the append-only case_events table and write an event at every step of every invoice, from the Workflow, the agent's tools, the action layer and the portal. Add a case page in the portal that shows one invoice's full history. Make updates and deletes on case_events impossible for the connector role. Then run a payment run, approve one action and reject one, and write eval-report.md and run.md for the approved one.
 ```
 
-**6. Make the action layer a boundary a check enforces.**
+**7. Make the action layer a boundary a check enforces.** First add the action layer's boundaries to your `ARCHITECTURE.md` yourself, in plain words.
 
 ```text
-Add rules to ARCHITECTURE.md (create it if this repository has none): only actions/ writes ledger, outbox or approvals rows; only the dispatcher calls the accounting API; no file outside actions/ imports its database or accounting client; nothing the worker can call writes an approvals row; case_events is only ever inserted into. I decide each rule. Then write scripts/check-architecture.sh, which searches the source for each rule a search can check and fails, naming the rule, file and line, when it finds the thing outside the files the rule allows. It must fail, not pass, if a folder is missing or a search fails, and its top comment must say what it cannot catch. Run it in CI with the tests. Then, on purpose, add a direct call to the accounting API in one of the worker's tools without committing it, run the check to show it fails, and undo that edit.
+Read the rules I added to my ARCHITECTURE.md. Don't add rules yourself: compare mine with this list and tell me what I missed, then I'll decide. The list: only actions/ writes ledger, outbox or approvals rows; only the dispatcher calls the accounting API; no file outside actions/ imports its database or accounting client; nothing the worker can call writes an approvals row; case_events is only ever inserted into. I decide each rule. Then write scripts/check-architecture.sh, which searches the source for each rule a search can check and fails, naming the rule, file and line, when it finds the thing outside the files the rule allows. It must fail, not pass, if a folder is missing or a search fails, and its top comment must say what it cannot catch. Run it in CI with the tests. Then, on purpose, add a direct call to the accounting API in one of the worker's tools without committing it, run the check to show it fails, and undo that edit.
 ```
 
 Coding agents will write most of the changes to this worker from here on, and a policy check inside the action layer protects only the calls that go through it. The architecture check protects the route around it: it blocks any change that lets money move without passing the action layer. Write the failure it printed in `NOTES.md`. `ARCHITECTURE.md` and the check are yours: an agent may propose a change to a rule, but never change a rule and the code it governs in one commit.
@@ -131,6 +138,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] Tenant isolation: actions, approvals, outbox rows and case events are per company under forced row-level security, and a manager can't approve for another company
 - [ ] Authority at run time: a demoted manager's approval is refused at the moment of the write
 - [ ] `eval-report.md`, `run.md`, `trace.png` and `portal.png` show one approved action and its case history
+- [ ] **[Decisions](../docs/design-calls.md):** the Decisions table in `NOTES.md` has this step's design call, marked Me, with the options you weighed and why, committed before the code that builds it, and every other choice that matters, with who decided it
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-12-done` and pushed
 

@@ -34,10 +34,11 @@ This is the step that makes the bootcamp's title honest. A worker that rewrites 
 - Run the golden set with the candidate on a fresh Neon branch, and require its target cases to pass and every passing case to stay passing
 - Decide the tier from five factors, the most restrictive one winning, and keep the two fixed rules
 - Publish a new read-only version, monitor it, and roll back in one step
+- Make your own design call (the tier table), defend it against Claude's challenge, and record who decided what
 
 ## What you will build
 
-A `promote` pipeline in the portal Worker that takes each candidate through the stages and records each result in a `promotions` table (org_id, candidate, stage, result, evidence, time) under forced row-level security. Validation reads `ap_policies` and refuses any candidate that contradicts policy or widens what the worker may do. The regression stage creates a Neon branch per candidate, runs the golden set with the candidate memory mounted, and deletes the branch afterwards. Low-tier candidates that pass are published automatically and one in five is sampled for a person; medium and high go to an approvals page for the company's AP manager (or Stockroom's owner for the shared layer). Publishing writes the next version; a monitor compares the next week's runs with the last; `rollback` restores the previous version in one step and starts a new dream.
+A `promote` pipeline in the portal Worker that takes each candidate through the stages and records each result in a `promotions` table (org_id, candidate, stage, result, evidence, time) under forced row-level security. Validation reads `ap_policies` and refuses any candidate that contradicts policy or widens what the worker may do. The regression stage creates a Neon branch per candidate, runs the golden set with the candidate memory mounted, and deletes the branch afterwards. Low-tier candidates that pass are published automatically and a share you choose is sampled for a person; medium and high go to an approvals page for the company's AP manager (or Stockroom's owner for the shared layer). Publishing writes the next version; a monitor compares the next week's runs with the last; `rollback` restores the previous version in one step and starts a new dream.
 
 ## Key concepts
 
@@ -75,28 +76,34 @@ Copy my step-18 code into step-19-promotion-protocol/, skipping README.md, NOTES
 **2. Plan the pipeline.**
 
 ```text
-Read book lessons 31.6 to 31.8. Plan a promote pipeline with the seven stages for Stockroom's AP worker: how each stage decides pass or fail, what it records in a promotions table, and what happens on fail. Include how a candidate that is really a company rule goes to the AP manager as a proposed policy change instead of into memory, and the tier table for our candidates using the five factors and the two fixed rules. Wait for my approval.
+Read book lessons 31.6 to 31.8. Plan a promote pipeline with the seven stages for Stockroom's AP worker: how each stage decides pass or fail, what it records in a promotions table, and what happens on fail. Include how a candidate that is really a company rule goes to the AP manager as a proposed policy change instead of into memory, Leave the tier table to me: it is my design call. Wait for my approval.
 ```
 
-**3. Evidence and validation.**
+**3. Your design call: the tier table.** The rails: the book's two fixed rules always hold, and the worker can never approve. Yours: using the five factors of book lesson 31.7, which of Stockroom's kinds of candidate are low, medium and high tier, and how often a person samples the low tier. Think it through yourself first: in the Decisions table of `NOTES.md`, write at least two ways to do it, the one you choose and why, and commit it in GitHub Desktop (`step-19: design call`) before you ask Claude, so your history shows you decided first ([how](../docs/design-calls.md)). Then let Claude challenge you.
+
+```text
+Read my design call on the tier table in NOTES.md. Don't give me your answer. Tell me which sound options I missed, what each option costs and how it could fail for Stockroom, then ask me which kind of candidate in my low tier could still move money wrongly, and the one question most likely to change my mind. When I have decided, record my final choice in the Decisions table, marked "Me", update ARCHITECTURE.md if it changes the shape I drew, and build that choice in the prompts that follow.
+```
+
+**4. Evidence and validation.**
 
 ```text
 Build the evidence and validation stages. Evidence re-counts independent sessions from the session records using docs/promotion-rules.md, never the dream's count. Validation checks the candidate against ap_policies and refuses any candidate that contradicts policy, comes only from outside text, or would widen what the worker may do, recording the reason.
 ```
 
-**4. The regression run.**
+**5. The regression run.**
 
 ```text
 Build the regression stage: create a Neon branch for the candidate, mount the candidate memory, run the golden set and injection set with mocked outside services and test credentials, and require that the candidate's target cases now pass and every case that passed before still passes. Record the results, delete the branch, and refuse on any regression.
 ```
 
-**5. Tiers, approval and publishing.**
+**6. Tiers, approval and publishing.**
 
 ```text
-Build the tier and approval stages: low tier publishes automatically and samples one in five for a person; medium and high go to a page for the company's AP manager, or for Stockroom's owner for the shared layer, and are approved as a row by that signed-in person. The worker can never approve. Publishing writes the next version and updates the versions table. Add a monitor that compares the next week's runs with the last, and a rollback command that restores the previous version in one step and schedules a dream.
+Build the tier and approval stages: low tier publishes automatically and is sampled for a person at the rate from my design call; medium and high go to a page for the company's AP manager, or for Stockroom's owner for the shared layer, and are approved as a row by that signed-in person. The worker can never approve. Publishing writes the next version and updates the versions table. Add a monitor that compares the next week's runs with the last, and a rollback command that restores the previous version in one step and schedules a dream.
 ```
 
-**6. One lesson, end to end.**
+**7. One lesson, end to end.**
 
 ```text
 Take the Lahore Traders supplier-credit candidate through every stage: show me the evidence, the validation, the regression results and the tier, let me approve it as the AP manager, and publish it. Then run a week, plant a case the lesson gets wrong, let the monitor catch it, roll back, and show the next dream's candidate. Write eval-report.md with the golden set before and after the lesson, and run.md for the promotion.
@@ -121,6 +128,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] Rollback restores the previous version in one step
 - [ ] Tenant isolation: a lesson learned from one company can't reach another company's memory, and only Stockroom's owner can publish to the shared layer
 - [ ] `eval-report.md` shows the golden set before and after one published lesson, and `run.md` and `trace.png` show its promotion
+- [ ] **[Decisions](../docs/design-calls.md):** the Decisions table in `NOTES.md` has this step's design call, marked Me, with the options you weighed and why, committed before the code that builds it, and every other choice that matters, with who decided it
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-19-done` and pushed
 

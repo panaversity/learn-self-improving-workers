@@ -42,6 +42,7 @@ The most common architecture mistake is making everything an agent. The second i
 - Hand only exceptions to the agent, with the tenant envelope
 - Give the agent one subagent for hard exceptions, with a narrow brief and its own context
 - Compare cost, time and accuracy of the old and new shapes on the golden set
+- Make your own design call (the shape of the job), defend it against Claude's challenge, and record who decided what
 
 ## What you will build
 
@@ -80,16 +81,16 @@ A `PaymentRun` Workflow in the portal Worker: gather the company's open invoices
 Copy my step-10 code into step-11-workflows-agents-subagents/, skipping README.md, NOTES.md, run.md, eval-report.md, the screenshots, node_modules/, .wrangler/, dist/, traces/, .env and .dev.vars. Rename the Workers and hosted resources to step 11, create a Neon branch step-11 from step-10, and point everything at it. Run all tests and the eval.
 ```
 
-**2. Decide the shape.**
+**2. Your design call: the shape of the job.** First, without Claude, write the table yourself in the Decisions table of `NOTES.md`: each part of the AP job as a rule, a Workflow step, the agent's judgement or a subagent's narrow task, with your reason, and commit it in GitHub Desktop (`step-11: design call`) before you ask Claude ([how](../docs/design-calls.md)). Then let Claude challenge it.
 
 ```text
-Read Anthropic's "Building effective agents" and the Chapter 31 reference section on the complete stack. Go through the AP job part by part and decide for each whether it is a rule, a Workflow step, the agent's judgement or a subagent's narrow task, with the reason. Write the table in NOTES.md and wait for my approval.
+Read Anthropic's "Building effective agents" and the Chapter 31 reference section on the complete stack. Then read my table in NOTES.md. Don't redo it. For each row, say whether you would put that part somewhere else and why, name any part I missed, and ask me about the row you disagree with most, one question at a time. I decide. Record my final table, marked "Me", and wait for my approval.
 ```
 
 **3. The payment run.**
 
 ```text
-Build a PaymentRun Cloudflare Workflow in the portal Worker, started from the morning trigger and the portal: gather open invoices for one company, settle exact three-way matches by code and record the rule, start one agent session for the rest with the tenant envelope, wait for its TriageResult, and prepare a payment-run proposal for the AP manager. It never pays. Every step is idempotent and re-checks the person or service identity behind the run before it writes.
+Build a PaymentRun Cloudflare Workflow in the portal Worker, in the shape of my table (where my table differs from this prompt, my table wins, and you tell me what changes), started from the morning trigger and the portal: gather open invoices for one company, settle exact three-way matches by code and record the rule, start one agent session for the rest with the tenant envelope, wait for its TriageResult, and prepare a payment-run proposal for the AP manager. It never pays. Every step is idempotent and re-checks the person or service identity behind the run before it writes.
 ```
 
 **4. A subagent for hard exceptions.**
@@ -124,6 +125,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] Tenant isolation: every Workflow run and subagent call carries the tenant envelope, and the cross-tenant suite passes
 - [ ] `run.md` and `trace.png` show one payment run, with the Workflow's steps and the agent's session
 - [ ] **Project defence** recorded and linked in NOTES.md (milestone 3)
+- [ ] **[Decisions](../docs/design-calls.md):** the Decisions table in `NOTES.md` has this step's design call, marked Me, with the options you weighed and why, committed before the code that builds it, and every other choice that matters, with who decided it
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-11-done` and pushed
 

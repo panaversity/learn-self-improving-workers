@@ -45,6 +45,7 @@ An AI-native service earns its margin in this step. The same job can cost ten ti
 - Cut cost with caching, batching and the step 11 rules, and measure each saving
 - Add a monthly budget per company, and a clear message when it is reached
 - Plan a release: an eval gate, a canary company, a rollback in one step
+- Make your own design call (a model for each part), defend it against Claude's challenge, and record who decided what
 
 ## What you will build
 
@@ -88,10 +89,10 @@ Copy my step-13 code into step-14-cost-and-release-planning/, skipping README.md
 Write npm run cost: from the traces and the runs table, compute the cost per invoice closed for each company, split by the Workflow, the agent, the subagent and the judge, with tokens, cache reads and request counts. Use the prices in my versioned prices file. Run it on a week of runs and tell me which part costs most and why.
 ```
 
-**3. Choose a model for each part.**
+**3. Your design call: a model for each part.** Claude measures the candidates; you choose. Write your choice in the Decisions table and commit it in GitHub Desktop (`step-14: design call`) before you ask Claude to challenge it ([how](../docs/design-calls.md)).
 
 ```text
-Read Anthropic's choosing-a-model page. Put the model for each part in models.yaml. Then write npm run eval:models, which runs the golden set and the injection set with each candidate model for one part at a time and writes a table of accuracy, failures by cause and cost per invoice. Recommend a set-up that meets the target at the lowest cost, and show me the evidence. Don't change models.yaml until I agree.
+Read Anthropic's choosing-a-model page. Put the model for each part in models.yaml. Then write npm run eval:models, which runs the golden set and the injection set with each candidate model for one part at a time and writes a table of accuracy, failures by cause and cost per invoice. Don't recommend a set-up. I'll choose from the table and record my choice and why in the Decisions table in NOTES.md, marked "Me". Then tell me how my choice could fail, and only then change models.yaml.
 ```
 
 **4. Budgets per company.**
@@ -103,7 +104,7 @@ Add a company_budgets table (monthly dollars, with org_id and forced row-level s
 **5. The release plan.**
 
 ```text
-Write RELEASE.md and a release script: run the golden set, injection set and cross-tenant suite, refuse below target, apply the new lock file to a canary company first, compare a week of its cost and accuracy with the rest, then release to all. Add a rollback command that restores the previous lock file in one step. Do a real release of the cheaper set-up to the Karachi Foods canary, then write eval-report.md and run.md.
+Write RELEASE.md and a release script: run the golden set, injection set and cross-tenant suite, refuse below target, apply the new lock file to a canary company first, compare a week of its cost and accuracy with the rest, then release to all. Add a rollback command that restores the previous lock file in one step. Do a real release of the set-up I chose to the Karachi Foods canary, then write eval-report.md and run.md.
 ```
 
 ## Testing targets
@@ -125,6 +126,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] The release script refuses a set-up below target, releases to a canary first, and rolls back in one step
 - [ ] Tenant isolation: budgets and costs are per company, and one company's spend can never be billed to another
 - [ ] `run.md` and `trace.png` show a run on the released set-up
+- [ ] **[Decisions](../docs/design-calls.md):** the Decisions table in `NOTES.md` has this step's design call, marked Me, with the options you weighed and why, committed before the code that builds it, and every other choice that matters, with who decided it
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-14-done` and pushed
 

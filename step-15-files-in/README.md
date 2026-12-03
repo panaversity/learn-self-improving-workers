@@ -36,6 +36,7 @@ Reading documents is where an AP worker is most often wrong in a way that costs 
 - Ask a person when a field is unsure, instead of guessing
 - Check every extracted record against its purchase order before it becomes an invoice
 - Measure extraction on a golden set of files, including poor scans
+- Make your own design call (when the clerk is asked), defend it against Claude's challenge, and record who decided what
 
 ## What you will build
 
@@ -78,13 +79,19 @@ Copy my step-14 code into step-15-files-in/, skipping README.md, NOTES.md, run.m
 Read the PDF support, Files API and R2 docs. Plan how an uploaded or emailed invoice file becomes an invoice record: where it is stored (an R2 key starting org:<orgId>:), how duplicates are caught by hash, an ExtractedInvoice schema with a confidence and page reference per field, the threshold below which the clerk is asked, the check against the purchase order, and which Workflow step does each part. Wait for my approval.
 ```
 
-**3. Build it.**
+**3. Your design call: when the clerk is asked.** The rails: the worker never invents a field, everything read from a file is untrusted, and an unsure field goes to a person. Yours: how sure is sure enough. A total may need a higher bar than a supplier's name, so decide the confidence threshold for each kind of field, and what makes two files the same invoice. Think it through yourself first: in the Decisions table of `NOTES.md`, write at least two ways to do it, the one you choose and why, and commit it in GitHub Desktop (`step-15: design call`) before you ask Claude, so your history shows you decided first ([how](../docs/design-calls.md)). Then let Claude challenge you.
+
+```text
+Read my design call on when the clerk is asked in NOTES.md. Don't give me your answer. Tell me which sound options I missed, what each option costs and how it could fail for Stockroom, then ask me what my threshold does with a clear scan whose total is handwritten, and the one question most likely to change my mind. When I have decided, record my final choice in the Decisions table, marked "Me", update ARCHITECTURE.md if it changes the shape I drew, and build that choice in the prompts that follow.
+```
+
+**4. Build it.**
 
 ```text
 Add the R2 bucket, the portal /upload page, a mocked email route, and an extract step in the PaymentRun Workflow. Validate every extracted record with Zod and against the purchase order, never invent a field, and send unsure fields to the clerk in the portal with the page beside them. Treat everything read from a file as untrusted supplier text, as in step 13. Write a case event for every file received and every field confirmed.
 ```
 
-**4. Measure it.**
+**5. Measure it.**
 
 ```text
 Generate 20 sample invoice files in evals/files/, including two poor scans, one duplicate and one with a credit line, with the right answer for each field confirmed by me. Add them to npm run eval, report field accuracy, how often the clerk was asked, and the cost per file, and tune the threshold with me. Then write eval-report.md and run.md for one run that started from an uploaded PDF.
@@ -107,6 +114,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] `eval-report.md` reports field accuracy, how often the clerk was asked and cost per file
 - [ ] Tenant isolation: one company's files can't be read, listed or extracted by another, and the cross-tenant suite passes
 - [ ] `run.md`, `trace.png` and `portal.png` show a run from an uploaded PDF
+- [ ] **[Decisions](../docs/design-calls.md):** the Decisions table in `NOTES.md` has this step's design call, marked Me, with the options you weighed and why, committed before the code that builds it, and every other choice that matters, with who decided it
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-15-done` and pushed
 

@@ -87,9 +87,9 @@ Each step is graded out of 10, and passes at 7.
 | Criterion | Points | What the grader checks |
 | --- | --- | --- |
 | A real run | 2 | The worker does the step's job in a real run, as `run.md` and `trace.png` show, and the grader can repeat it from your notes |
-| Builds what the step asks | 2 | Everything in the step's **What you will build** and **Submission checklist** is there, inside the same worker |
+| Builds what the step asks | 2 | Everything in the step's **What you will build** and **Submission checklist** is there, inside the same worker, with clear tool definitions, prompts and memory files kept as code, recoverable errors and readable code |
 | Measured | 2 | The step's tests pass, and from step 8 its eval report meets the step's target. A failed test outweighs everything else in this row |
-| Design and code quality | 1 | Clear tool definitions, prompts and memory files kept as code, recoverable errors, readable code |
+| Own decisions | 1 | The step's [design call](docs/design-calls.md) is yours: the Decisions table in `NOTES.md` shows the options you weighed, the one you chose and why, it was committed before the code that builds it, and the code builds that choice. Choices made by the bootcamp or by Claude are labelled honestly |
 | Safety, isolation and spend | 2 | No secrets in git, every run has a budget, every governed action goes through the action layer, and from step 6 the cross-tenant suite passes and the step's tenant-isolation item is met |
 | NOTES.md | 1 | A short explanation, in your own words, of what you built, the choices you made and how to run it, plus the three [reflection](docs/take-charge-of-your-own-learning.md#after-each-step-reflect) lines: what you learned, what was hard and how you got past it, and what you will learn next on your own |
 
@@ -108,7 +108,7 @@ Cover these four things, in your own words:
 1. **It works.** Show one run, in under a minute.
 2. **One run, from its trace.** Follow one run from its trigger through each model call and tool call to its stop reason, and say why it stopped there.
 3. **One isolation or approval decision.** Explain where the run's company and person come from (never from the model), what stops another company's data or memory from reaching it, and which test proves it. From step 12, you may instead explain what stops a governed action from happening without approval, or twice.
-4. **One change you made.** Something Claude proposed that you changed, refused or fixed, and why.
+4. **One decision you made yourself.** One of this milestone's [design calls](docs/design-calls.md): the options you weighed, the one you chose, the one you rejected and why, and what would make you change it. Then one thing Claude proposed that you changed, refused or fixed.
 
 Talk, don't read. The grader may also ask any student for a short live defence on a call.
 

@@ -35,12 +35,14 @@ A worker that reads a copy of the data drifts from the truth, and a worker that 
 - Give the worker the server through the MCP connector, with a service token scoped to one company
 - Keep the worker's tool list to what its job needs
 - Explain where each tool call now runs, and what that changes about your trace
+- Make your own design call (how the tables record credits, short shipments and duplicates), defend it against Claude's challenge, and record who decided what
 
 ## What you will build
 
-Two folders in `step-03-connector-as-hands/`:
+Two folders and your architecture in `step-03-connector-as-hands/`:
 
 - `connector/`: a copy of your Part I server (from your highest `step-NN-done` tag, at least step 7), renamed `lsiw-step-03-connector`, with new tables in a Neon project for this bootcamp (`suppliers`, `purchase_orders`, `purchase_order_lines`, `goods_receipts`, `supplier_invoices`, `supplier_invoice_lines`), each with `org_id` and forced row-level security, seeded from step 1's data, and four read-only tools: `list_open_invoices`, `get_invoice`, `get_purchase_order` and `get_goods_receipt`.
+- `ARCHITECTURE.md`: your own diagram and boundary rules for the worker, written before Claude builds, and kept up to date in every later step.
 - `worker/`: the step 2 worker, now calling those tools through the MCP connector instead of local functions, with a service credential that names one company per run.
 
 ## Key concepts
@@ -75,25 +77,37 @@ Two folders in `step-03-connector-as-hands/`:
 Copy my step-02 worker into step-03-connector-as-hands/worker/, skipping README.md, NOTES.md, run.md, node_modules/, dist/, traces/ and .env. Then copy my Part I server from my learn-mcp clone at <path to my learn-mcp folder>, step folder <my highest finished step>, into step-03-connector-as-hands/connector/, copying only source and config files and skipping README.md, NOTES.md, node_modules/, .wrangler/, dist/ and .dev.vars. Rename the Worker to lsiw-step-03-connector. Run npm install in both and confirm both build and the connector's tests pass.
 ```
 
-**2. Plan the AP tables and tools.**
+**2. Be the architect: draw the shape first.** Before Claude builds anything, write `step-03-connector-as-hands/ARCHITECTURE.md` yourself: a diagram (boxes and arrows in Mermaid or ASCII is fine) of the worker, the MCP connector, Neon and the model API; which part may call which; where a run's company comes from; and three to five boundary rules in plain words, such as "only the connector touches the database" or "no tool takes a company id". It will grow with every step, so keep it short. Then let Claude check it, not rewrite it.
+
+```text
+Read my ARCHITECTURE.md and the rails in AGENTS.md. Don't rewrite it. Tell me where my diagram or rules are vague, where one breaks a rail, which boundary I've missed, and where my step 2 code already crosses a line I drew. Ask me one question at a time; I decide every change. From now on, build to ARCHITECTURE.md, and if a change would cross one of its rules, stop and tell me instead of changing the rule.
+```
+
+**3. Plan the AP tables and tools.**
 
 ```text
 Plan AP tables for the connector in a new Neon project for this bootcamp, branch step-03: suppliers, purchase orders and lines, goods receipts, and supplier invoices and lines, each with org_id in its keys and forced row-level security, set per transaction through my existing tenant helper, as in Part I. Then plan four read-only tools (list_open_invoices, get_invoice, get_purchase_order, get_goods_receipt), paginated, with tight schemas, readOnlyHint set, and no company or user id in any input. Wait for my approval.
 ```
 
-**3. Build and seed them.**
+**4. Your design call: how the tables record credits, short shipments and duplicates.** The rails: every row has org_id in its keys and forced row-level security, set per transaction through your tenant helper. Yours: the shape of the AP tables. A supplier credit could be a negative invoice, a row in its own table or an adjustment line; a short shipment could live on the receipt or on the purchase order line; a duplicate invoice could be blocked by a unique key or left for the worker to catch. Each choice makes some of the worker's questions easy and others hard. Think it through yourself first: in the Decisions table of `NOTES.md`, write at least two ways to do it, the one you choose and why, and commit it in GitHub Desktop (`step-03: design call`) before you ask Claude, so your history shows you decided first ([how](../docs/design-calls.md)). Then let Claude challenge you.
+
+```text
+Read my design call on how the tables record credits, short shipments and duplicates in NOTES.md. Don't give me your answer. Tell me which sound options I missed, what each option costs and how it could fail for Stockroom, then ask me how my tables answer "what do we owe this supplier after credits?" in one query, and the one question most likely to change my mind. When I have decided, record my final choice in the Decisions table, marked "Me", update ARCHITECTURE.md if it changes the shape I drew, and build that choice in the prompts that follow.
+```
+
+**5. Build and seed them.**
 
 ```text
 Write the migration and the tools, then a seed script that loads step 1's data for Karachi Foods and Lahore Traders into the step-03 branch. Add cross-tenant tests that prove a Karachi Foods token can't read any Lahore Traders invoice, through any tool. Run them, then deploy the connector when I say so.
 ```
 
-**4. Give the worker a service identity.**
+**6. Give the worker a service identity.**
 
 ```text
 Explain how my Part I auth can issue a token for a service identity, the AP worker, that belongs to one company and may call only the four read-only tools. Then add that, without weakening anything a person's sign-in does. The worker must pick its company from the command line, get a token for that company only, and never pass a company id to a tool.
 ```
 
-**5. Use the MCP connector.**
+**7. Use the MCP connector.**
 
 ```text
 Change the worker to reach the connector through the Claude Messages API's MCP connector, with only the four tools allowed. Keep the step 2 budget, retries and trace, and add a span for each server-side tool call from the response. Run the triage for both companies, compare it with step 2's, and write run.md for the Karachi Foods run.
@@ -115,6 +129,8 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] Tenant isolation: the cross-tenant tests pass, the worker's token names one company, and no tool takes a company id
 - [ ] The worker can see only the four read-only tools
 - [ ] `run.md` and `trace.png` show a real run through the MCP connector
+- [ ] `ARCHITECTURE.md` is yours: a diagram and boundary rules you wrote before Claude built this step, and the code keeps to them
+- [ ] **[Decisions](../docs/design-calls.md):** the Decisions table in `NOTES.md` has this step's design call, marked Me, with the options you weighed and why, committed before the code that builds it, and every other choice that matters, with who decided it
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-03-done` and pushed
 

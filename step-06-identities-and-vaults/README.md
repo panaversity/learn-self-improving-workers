@@ -37,6 +37,7 @@ Most multi-tenant leaks in agent products come from one shortcut: a single power
 - Start one session per person per company from the portal, and let only its owner watch it
 - Build a session matrix that tries every person against every company and every session
 - Give every stored key an end date
+- Make your own design call (how long a stored credential lives), defend it against Claude's challenge, and record who decided what
 
 ## What you will build
 
@@ -79,25 +80,31 @@ Copy my step-05 code into step-06-identities-and-vaults/, skipping README.md, NO
 From book lessons 23.9 to 23.11, plan the three identities for Stockroom: the product (the portal's own credentials), the worker (its service identity) and each person (their own token for the connector, in a vault). For each, list exactly what it can reach and what it can never reach, and where its credential is stored. Explain how the server chooses a session's vault from the signed-in person, so no input from the browser or the model can choose it. Wait for my approval.
 ```
 
-**3. Build the portal.**
+**3. Your design call: how long a stored credential lives.** The rails: one session, one person, one company, and the server, never the browser or the model, chooses the vault. Yours: how long each stored credential lives, how it is renewed, and what a run does when a credential runs out halfway. Think it through yourself first: in the Decisions table of `NOTES.md`, write at least two ways to do it, the one you choose and why, and commit it in GitHub Desktop (`step-06: design call`) before you ask Claude, so your history shows you decided first ([how](../docs/design-calls.md)). Then let Claude challenge you.
+
+```text
+Read my design call on how long a stored credential lives in NOTES.md. Don't give me your answer. Tell me which sound options I missed, what each option costs and how it could fail for Stockroom, then ask me what a clerk sees when their credential runs out in the middle of a run, and the one question most likely to change my mind. When I have decided, record my final choice in the Decisions table, marked "Me", update ARCHITECTURE.md if it changes the shape I drew, and build that choice in the prompts that follow.
+```
+
+**4. Build the portal.**
 
 ```text
 Create portal/ as a Cloudflare Worker named lsiw-step-06-portal, with Better Auth and the organization plugin copied from my Part I auth, and seed two people per company: an AP clerk and an AP manager. Add a runs table in Neon with org_id and user_id under forced row-level security. A signed-in person can start a triage for their own company, list only their own runs, and open a run's record. Nothing from a session's output is rendered as HTML.
 ```
 
-**4. Vaults and sessions.**
+**5. Vaults and sessions.**
 
 ```text
-When a person starts a run, create or reuse a vault for that person and company holding their connector token, then start a Managed Agents session with exactly that one vault. Store the vault id against the person and company, never in the browser. Give every stored credential an end date. Show me in the session's events that the model never saw the token.
+When a person starts a run, create or reuse a vault for that person and company holding their connector token, then start a Managed Agents session with exactly that one vault. Store the vault id against the person and company, never in the browser. Give every stored credential the end date and renewal from my design call. Show me in the session's events that the model never saw the token.
 ```
 
-**5. The session matrix.**
+**6. The session matrix.**
 
 ```text
 Write a session-matrix test suite: every person against every company and every session, with the expected result for each, as in book lesson 23.11. It must include a clerk trying to start a run for another company, to open another person's run, and to pass a vault id or company id in the request. Run it, and add the suite to the cross-tenant tests every later step must keep passing.
 ```
 
-**6. Deploy and run.** When the tests pass, deploy the portal, sign in as the Karachi Foods clerk, start a triage, and save `portal.png`, `run.md` and `trace.png`.
+**7. Deploy and run.** When the tests pass, deploy the portal, sign in as the Karachi Foods clerk, start a triage, and save `portal.png`, `run.md` and `trace.png`.
 
 ## Testing targets
 
@@ -115,6 +122,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] Tenant isolation: the session matrix passes, each session has exactly one vault, chosen on the server from the signed-in person, and no request can name a vault or a company
 - [ ] The model never sees a person's token, as the session's events show
 - [ ] `portal.png`, `run.md` and `trace.png` show a run started by a signed-in clerk
+- [ ] **[Decisions](../docs/design-calls.md):** the Decisions table in `NOTES.md` has this step's design call, marked Me, with the options you weighed and why, committed before the code that builds it, and every other choice that matters, with who decided it
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-06-done` and pushed
 

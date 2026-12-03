@@ -37,6 +37,7 @@ A worker sold by the outcome must know what each outcome costs, and must never r
 - Record a span for every model call and tool call, with tokens, cost and request id
 - Compute what a run cost from its usage, and cut it with prompt caching
 - Write a run record a person can read
+- Make your own design call (the run's limits and retries), defend it against Claude's challenge, and record who decided what
 
 ## What you will build
 
@@ -80,19 +81,25 @@ Copy my step-01 code into step-02-stops-failures-and-traces/ so I can build on i
 From book lessons 21.8 and 21.9 and the Anthropic errors and rate-limits docs, list every way my loop can fail or run forever, and sort each into: my bug (fix it), the service's problem (retry with backoff), or the model declining (show its answer). Then plan a RunBudget with a turn limit, a dollar cap computed from the pricing page and the response's usage, and a time limit, all checked before every model call, plus a per-request deadline. Wait for my approval.
 ```
 
-**3. Build them.**
+**3. Your design call: the run's limits and retries.** The rail: every run has a turn limit, a dollar cap and a time limit, checked before every model call. Yours: the numbers and the retry policy: which errors you retry, how many times, how long you wait, and what a run that hits a limit hands back. Base the numbers on your own step 1 runs, not a guess. Think it through yourself first: in the Decisions table of `NOTES.md`, write at least two ways to do it, the one you choose and why, and commit it in GitHub Desktop (`step-02: design call`) before you ask Claude, so your history shows you decided first ([how](../docs/design-calls.md)). Then let Claude challenge you.
 
 ```text
-Implement the plan. Each run must end with one of these stop reasons of my own: finished, turn_limit, cost_cap, time_limit, model_declined or failed, and must record every request id. Keep prices in one versioned config file with the date I checked them. Add tests with the fake client for each stop reason and for a retry that succeeds on the third attempt.
+Read my design call on the run's limits and retries in NOTES.md. Don't give me your answer. Tell me which sound options I missed, what each option costs and how it could fail for Stockroom, then ask me what a run that hits my dollar cap halfway through a 600-invoice month-end hands back, and the one question most likely to change my mind. When I have decided, record my final choice in the Decisions table, marked "Me", and build that choice in the prompts that follow.
 ```
 
-**4. Trace every run.**
+**4. Build them.**
+
+```text
+Implement the plan, with the limits and retry policy from my design call. Each run must end with one of these stop reasons of my own: finished, turn_limit, cost_cap, time_limit, model_declined or failed, and must record every request id. Keep prices in one versioned config file with the date I checked them. Add tests with the fake client for each stop reason and for a retry that succeeds on the third attempt.
+```
+
+**5. Trace every run.**
 
 ```text
 Add OpenTelemetry tracing: one trace per run, a span for each model call (model, input and output tokens, cache reads, cost, request id, stop reason) and each tool call (tool name, a short summary of its input, success or error), following the OpenTelemetry generative AI conventions where they fit. Export to a JSON file per run in traces/ (git-ignored) and show me how to open it in a local trace viewer. Never put a key or a whole invoice in a span.
 ```
 
-**5. Cache and measure.**
+**6. Cache and measure.**
 
 ```text
 Mark the system prompt and tool definitions for prompt caching, run the triage twice for Karachi Foods, and compare the two runs' cost and cache reads. Then write step-02-stops-failures-and-traces/run.md for the second run: trigger, company, tools called, stop reason, cost and request ids. Tell me which numbers you couldn't verify.
@@ -113,6 +120,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] Tests cover all six stop reasons and a retry with backoff
 - [ ] Every run has a dollar cap checked before every model call
 - [ ] `run.md` and `trace.png` show one real run, its cost and its request ids, and NOTES.md compares the cost with and without caching
+- [ ] **[Decisions](../docs/design-calls.md):** the Decisions table in `NOTES.md` has this step's design call, marked Me, with the options you weighed and why, committed before the code that builds it, and every other choice that matters, with who decided it
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-02-done` and pushed
 

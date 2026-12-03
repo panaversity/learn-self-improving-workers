@@ -198,7 +198,7 @@ Here is step 19, the promotion protocol, through the five steps:
 | --- | --- |
 | **1. Define** | Read Stockroom's ask: the dream proposes lessons, but none may reach a company's memory untested. You write in `NOTES.md`: "Done when a proposed lesson is published only after evidence, a policy check, a passing regression run and approval at its tier, and a bad lesson can be rolled back in one step." |
 | **2. Set up** | Already done in Step 00. You start a new thread for step 19, inside `step-19-promotion-protocol/`, and check that Claude can't push. |
-| **3. Brief** | You read and paste the step's prompts: copy step 18's code, add the pipeline stages, run regressions on a Neon branch. Checks: the tests pass, including one that proves a lesson from company A never reaches company B's memory. |
+| **3. Brief** | You make the step's design call first (which kinds of lesson are low, medium or high tier), write it in the Decisions table and commit it, then let Claude challenge it. Then you paste the step's prompts: copy step 18's code, add the pipeline stages, run regressions on a Neon branch. Checks: the tests pass, including one that proves a lesson from company A never reaches company B's memory. |
 | **4. Improve** | Claude runs the tests and the eval and grades correctness, safety and isolation, and clarity, improving to 9.5. ChatGPT reviews the code and tests without Claude's grades. A failed regression or cross-tenant test sends it back, whatever the grade. |
 | **5. Check and commit** | You run the pipeline on a real proposal, save its run evidence, read the diff, commit, tag `step-19-done`, push to your fork, and note what you learned. |
 
@@ -230,6 +230,7 @@ For a milestone step, then ask a second AI to review it: open the same folder in
 - [ ] For a milestone step, a second AI reviewed the code without Claude's grades, and Claude weighed its findings.
 - [ ] You ran the worker for real and saved the run evidence.
 - [ ] You read the whole diff, committed it by hand, tagged `step-NN-done` and pushed it to your fork.
+- [ ] The step's design call is yours, and the Decisions table in `NOTES.md` says who decided each choice ([how](design-calls.md)).
 - [ ] Your three reflection lines are in `NOTES.md`: what you learned, what was hard and how you got past it, and what you will learn next on your own ([how](take-charge-of-your-own-learning.md#after-each-step-reflect)).
 
 ## References

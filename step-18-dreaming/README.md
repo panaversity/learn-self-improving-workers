@@ -35,6 +35,7 @@ Dreaming is where a worker starts to improve itself, and also where it can teach
 - Keep the observation apart from the guessed cause in every candidate
 - Attach evidence to each candidate: the sessions, the tool results and the flags
 - Count independent sessions, by a rule you write down before the first dream
+- Make your own design call (the promotion rules), defend it against Claude's challenge, and record who decided what
 
 ## What you will build
 
@@ -78,10 +79,10 @@ Copy my step-17 code into step-18-dreaming/, skipping README.md, NOTES.md, run.m
 Run two weeks of simulated work on the step-18 branch for both companies, with the planted patterns from step 1 (Lahore Traders' supplier credit form, a tool the worker keeps calling with a wrong date format, a supplier whose short shipments always need a second look), so the sessions and flags hold real patterns. Show me the flags it raised.
 ```
 
-**3. Write the rules first.**
+**3. Your design call: the promotion rules.** Write `docs/promotion-rules.md` yourself, before any dream runs, and commit it in GitHub Desktop (`step-18: design call`) before you ask Claude ([how](../docs/design-calls.md)). Then let Claude look for holes.
 
 ```text
-Before any dream runs, help me write docs/promotion-rules.md: what counts as one independent session (a retry counts once), the minimum number of independent sessions for each kind of candidate, which sources a candidate may never come from (supplier text alone), and the scopes a candidate can have (the worker, one company, or Stockroom's shared layer). Record the date. Don't change these rules after seeing a candidate.
+Read my docs/promotion-rules.md. It should say what counts as one independent session, the minimum number of independent sessions for each kind of candidate, which sources a candidate may never come from, and the scopes a candidate can have (the worker, one company, or Stockroom's shared layer). Two points are rails: a retry counts once, and supplier text alone is never enough. Don't rewrite my rules. Show me where a weak or planted lesson could slip past each one, name anything missing, and ask me one question at a time. I decide every change. Record the main rules in the Decisions table, marked "Me", with the date. Don't change these rules after seeing a candidate.
 ```
 
 **4. Build the dream.**
@@ -113,6 +114,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] A test proves the published memory is unchanged after a dream
 - [ ] Tenant isolation: each dream reads one company's sessions only and writes only to that company's candidates store
 - [ ] `run.md` and `trace.png` show one dream and its candidates
+- [ ] **[Decisions](../docs/design-calls.md):** the Decisions table in `NOTES.md` has this step's design call, marked Me, with the options you weighed and why, committed before the code that builds it, and every other choice that matters, with who decided it
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-18-done` and pushed
 

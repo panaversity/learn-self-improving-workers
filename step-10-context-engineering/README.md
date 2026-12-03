@@ -44,6 +44,7 @@ A worker that holds everything in context gets slower, dearer and less accurate 
 - Clear old tool results with context editing, and condense with compaction
 - Keep a progress file the worker writes as it goes and reads after a restart
 - Choose a strategy by its numbers on a long golden set
+- Make your own design call (which context strategy the worker uses), defend it against Claude's challenge, and record who decided what
 
 ## What you will build
 
@@ -99,10 +100,10 @@ Plan three changes: smaller tool results (summaries in pages, detail on demand),
 Make the connector's list tools return short summaries in pages and add get_invoice for detail. Turn on context editing for the hosted worker. Add the progress file to the worker's instructions: what to write, when, and to read it first. Then add a month-end job that can be restarted halfway, and a test that kills the session after 300 invoices and checks the restarted one doesn't decide any invoice twice.
 ```
 
-**5. Choose by the numbers.**
+**5. Your design call: choose by the numbers.** The numbers are Claude's to measure; the choice is yours. Write it in the Decisions table and commit it in GitHub Desktop (`step-10: design call`) before you ask Claude to challenge it ([how](../docs/design-calls.md)).
 
 ```text
-Run the long golden set three ways: everything in context, context editing, and context editing with the progress file and a forced restart. Write eval-report.md comparing accuracy, tokens and cost for each, and recommend one with reasons. Keep the normal golden set passing too. Then write run.md for one month-end job.
+Run the long golden set three ways: everything in context, context editing, and context editing with the progress file and a forced restart. Write eval-report.md comparing accuracy, tokens and cost for each, but don't recommend one. I'll choose, and record my choice and why in the Decisions table in NOTES.md, marked "Me". Then tell me how my choice could fail at month-end. Keep the normal golden set passing too. Then write run.md for one month-end job.
 ```
 
 ## Testing targets
@@ -121,6 +122,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] A restarted month-end job reads its progress file and decides no invoice twice
 - [ ] Tenant isolation: progress files are per company and per job, and a job for one company can't read another's progress file
 - [ ] `run.md` and `trace.png` show one month-end job
+- [ ] **[Decisions](../docs/design-calls.md):** the Decisions table in `NOTES.md` has this step's design call, marked Me, with the options you weighed and why, committed before the code that builds it, and every other choice that matters, with who decided it
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-10-done` and pushed
 

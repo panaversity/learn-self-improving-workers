@@ -39,10 +39,11 @@ A hosted runtime takes the loop off your hands, but not the responsibility. Ever
 - Set a dollar budget on every session and a network allow list on the sandbox
 - Set a permission policy for each tool
 - Read a session's events and say why it stopped
+- Make your own design call (what the hosted worker may do alone), defend it against Claude's challenge, and record who decided what
 
 ## What you will build
 
-`step-05-hosted-worker/agent/` holds the AP worker as files: `agent.yaml` (model, instructions and tools), `environment.yaml` (the sandbox, with a network allow list of exactly one host, your connector), `policies.yaml` (allow for the four read-only tools, ask for `propose_ready_to_pay`) and a lock file. A small `apply` script shows a plan and refuses to apply a change made outside the files. A `start-session` script starts a session for one company with a budget of a few cents, streams its events, and writes the run record. The connector is copied and renamed `lsiw-step-05-connector`.
+`step-05-hosted-worker/agent/` holds the AP worker as files: `agent.yaml` (model, instructions and tools), `environment.yaml` (the sandbox, with a network allow list of exactly one host, your connector), `policies.yaml` (allow, ask or deny for each tool, as you decide; at least, `propose_ready_to_pay` is never allowed without a person) and a lock file. A small `apply` script shows a plan and refuses to apply a change made outside the files. A `start-session` script starts a session for one company with a budget you set from your step 4 costs, streams its events, and writes the run record. The connector is copied and renamed `lsiw-step-05-connector`.
 
 ## Key concepts
 
@@ -76,25 +77,31 @@ A hosted runtime takes the loop off your hands, but not the responsibility. Ever
 Copy my step-04 code into step-05-hosted-worker/, skipping README.md, NOTES.md, run.md, node_modules/, .wrangler/, dist/, traces/, .env and .dev.vars. Rename the connector Worker to lsiw-step-05-connector, create a Neon branch step-05 from step-04 and point the connector at it. Keep the step 4 worker in worker/ for comparison, and create an empty agent/ folder.
 ```
 
-**2. Plan the hosted worker.**
+**2. Your design call: what the hosted worker may do alone.** The rails: your connector is its only MCP server, its network allow list holds only your connector's host, every session has a budget, and propose_ready_to_pay never runs without a person. Yours: for each tool, allow, ask or deny, and the size of a session's budget, worked out from your step 4 costs. Think it through yourself first: in the Decisions table of `NOTES.md`, write at least two ways to do it, the one you choose and why, and commit it in GitHub Desktop (`step-05: design call`) before you ask Claude, so your history shows you decided first ([how](../docs/design-calls.md)). Then let Claude challenge you.
 
 ```text
-Read the Managed Agents overview, agent setup, environments, sessions, budgets and permission policies docs, and book lessons 23.2 and 23.4. Explain the four resources and which are shared or per run. Then plan agent.yaml, environment.yaml and policies.yaml for my AP worker: my connector as its only MCP server, a network allow list of my connector's host only, allow for the four read-only tools and ask for propose_ready_to_pay. Name every resource with the step number. Wait for my approval.
+Read my design call on what the hosted worker may do alone in NOTES.md. Don't give me your answer. Tell me which sound options I missed, what each option costs and how it could fail for Stockroom, then ask me why each tool I set to allow shouldn't be ask instead, and the one question most likely to change my mind. When I have decided, record my final choice in the Decisions table, marked "Me", update ARCHITECTURE.md if it changes the shape I drew, and build that choice in the prompts that follow.
 ```
 
-**3. Resources as code.**
+**3. Plan the hosted worker.**
+
+```text
+Read the Managed Agents overview, agent setup, environments, sessions, budgets and permission policies docs, and book lessons 23.2 and 23.4. Explain the four resources and which are shared or per run. Then plan agent.yaml, environment.yaml and policies.yaml for my AP worker: my connector as its only MCP server, a network allow list of my connector's host only, the permission for each tool from my design call. Name every resource with the step number. Wait for my approval.
+```
+
+**4. Resources as code.**
 
 ```text
 Write the files and an apply script that prints a plan of what would change, applies it only when I confirm, records the resource ids and versions in a lock file, and refuses if the live resources differ from the lock file (a change made outside the files). Show me the plan before you apply anything.
 ```
 
-**4. A session with a budget.**
+**5. A session with a budget.**
 
 ```text
-Write start-session: it takes a company, gets the worker's service token for that company, starts a session with a budget of a few cents, streams its events into my OpenTelemetry trace, and writes run.md from the events: trigger, company, tools called, the stop reason, cost and ids. Run it for Karachi Foods. Then run it once with a budget too small to finish, and explain from the events alone why the session stopped.
+Write start-session: it takes a company, gets the worker's service token for that company, starts a session with the budget from my design call, streams its events into my OpenTelemetry trace, and writes run.md from the events: trigger, company, tools called, the stop reason, cost and ids. Run it for Karachi Foods. Then run it once with a budget too small to finish, and explain from the events alone why the session stopped.
 ```
 
-**5. Prove the open door.**
+**6. Prove the open door.**
 
 ```text
 Add a test session that asks the worker to fetch a page from a host not on the allow list, and show from the events that the sandbox refused it. Then explain in NOTES.md why every host I add to the allow list is a whole open door, using book lesson 23.7.
@@ -116,6 +123,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] Every session has a budget, and the sandbox allows exactly one host
 - [ ] `run.md` and `trace.png` show a finished session, and NOTES.md explains a budget stop from its events
 - [ ] NOTES.md lists the agent and environment ids for this step
+- [ ] **[Decisions](../docs/design-calls.md):** the Decisions table in `NOTES.md` has this step's design call, marked Me, with the options you weighed and why, committed before the code that builds it, and every other choice that matters, with who decided it
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-05-done` and pushed
 

@@ -36,6 +36,7 @@ Approvals stop a bad action before it happens, but most mistakes in AP are quiet
 - Record each finding with a reason, and correct the case through the action layer
 - Feed every correction to the next dream as an observation, never straight into memory
 - Measure the error rate per company with a confidence range, and check the judge against reviewers
+- Make your own design call (how much the review desk samples), defend it against Claude's challenge, and record who decided what
 
 ## What you will build
 
@@ -73,25 +74,31 @@ Approvals stop a bad action before it happens, but most mistakes in AP are quiet
 Copy my step-20 code into step-21-the-review-desk/, skipping README.md, NOTES.md, run.md, eval-report.md, the screenshots, node_modules/, .wrangler/, dist/, traces/, .env and .dev.vars. Rename the Workers, the R2 bucket and the hosted resources to step 21, create a Neon branch step-21 from step-20, and point everything at it. Run all tests and the eval.
 ```
 
-**2. Write the review contract.**
+**2. Your design call: how much the review desk samples.** The rails: a reviewer opens only queued cases, every open is recorded, and a correction goes through the action layer. Yours: the sampling rule per company: what share is sampled at random, which risk rules always pull an invoice in (a new supplier? a large amount? a lesson just promoted?), and how the sample grows or shrinks with the error rate. Think it through yourself first: in the Decisions table of `NOTES.md`, write at least two ways to do it, the one you choose and why, and commit it in GitHub Desktop (`step-21: design call`) before you ask Claude, so your history shows you decided first ([how](../docs/design-calls.md)). Then let Claude challenge you.
 
 ```text
-Read the book page "Agree the checks" and lessons 31.6 and 31.12. Help me write REVIEW.md for Stockroom's review desk: what a reviewer checks on a closed invoice, the error types (wrong amount, wrong supplier, missed credit, wrong action, should have been held), the sampling rule per company (a random share plus risk rules), how the sample grows or shrinks with the error rate, and what happens after a wrong finding. Then plan a reviewer role for Stockroom staff whose access to each company is granted per review item and recorded. Wait for my approval.
+Read my design call on how much the review desk samples in NOTES.md. Don't give me your answer. Tell me which sound options I missed, what each option costs and how it could fail for Stockroom, then ask me how many invoices a month my rule samples at the smallest company, and whether that is enough to measure an error rate, and the one question most likely to change my mind. When I have decided, record my final choice in the Decisions table, marked "Me", update ARCHITECTURE.md if it changes the shape I drew, and build that choice in the prompts that follow.
 ```
 
-**3. The sample and the queue.**
+**3. Write the review contract.**
+
+```text
+Read the book page "Agree the checks" and lessons 31.6 and 31.12. Help me write REVIEW.md for Stockroom's review desk: what a reviewer checks on a closed invoice, the error types (wrong amount, wrong supplier, missed credit, wrong action, should have been held), the sampling rule from my design call, and what happens after a wrong finding. Then plan a reviewer role for Stockroom staff whose access to each company is granted per review item and recorded. Wait for my approval.
+```
+
+**4. The sample and the queue.**
 
 ```text
 Add the reviewer role, a review_queue and a reviews table with org_id under forced row-level security, and a weekly ReviewSample Workflow that fills the queue per company by the rule in REVIEW.md. A reviewer can open a queued case only, and every open is written to the case record. Add tests: a reviewer can't open a case that isn't queued, a company's own users can't see the queue, and the sample for one company never includes another's invoices.
 ```
 
-**4. The review page and corrections.**
+**5. The review page and corrections.**
 
 ```text
 Add a review page: the original file, the TriageResult, the action and the case history side by side, and outcomes correct, minor error or wrong, each with a reason. A wrong finding opens a correction through the action layer (with the company's approval where policy requires it), tells the AP manager in the portal, and writes an observation for the next dream. The reviewer must have no way to change memory directly.
 ```
 
-**5. Measure quality.**
+**6. Measure quality.**
 
 ```text
 Seed a month of closed invoices on the step-21 branch with known errors I choose, run two weekly samples, and review them. Write a quality report per company: error rate with a confidence range, sample size, judge agreement with the reviewer, and how the next sample size changed. Then run a dream and show that a correction became a candidate lesson that went through the step 19 gate. Write eval-report.md and run.md for one wrong finding, from review to correction to lesson.
@@ -115,6 +122,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] The quality report gives an error rate with its range per company, and judge agreement
 - [ ] Tenant isolation: the review queue, findings and corrections are per company, a company's users can't see the queue, and the cross-tenant suite passes
 - [ ] `eval-report.md`, `run.md`, `trace.png` and `portal.png` show one wrong finding from review to lesson
+- [ ] **[Decisions](../docs/design-calls.md):** the Decisions table in `NOTES.md` has this step's design call, marked Me, with the options you weighed and why, committed before the code that builds it, and every other choice that matters, with who decided it
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-21-done` and pushed
 

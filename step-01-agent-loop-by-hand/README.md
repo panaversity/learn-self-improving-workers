@@ -40,6 +40,7 @@ Every later layer in this bootcamp, the SDK, the hosted runtime, the memory and 
 - Branch on the stop reason, and send back one `tool_result` per `tool_use`, matched by id
 - Keep the conversation as an array your program owns, and return the model's content unchanged
 - Pin the model and the SDK version
+- Make your own design call (what counts as a match), defend it against Claude's challenge, and record who decided what
 
 ## What you will build
 
@@ -86,25 +87,31 @@ Read AGENTS.md and this step's README. In step-01-agent-loop-by-hand/worker/, se
 Create seed data in worker/data/ as JSON for two companies, Karachi Foods and Lahore Traders: suppliers, purchase orders with lines, goods receipts and about 15 supplier invoices each. Plant these problems and list them in data/README-seed.md (not in the step README): a unit price that changed, a short shipment, an invoice sent twice under a new number, and one supplier that writes credits on its own form. Keep it small enough to read.
 ```
 
-**3. Plan the loop.**
+**3. Your design call: what counts as a match.** The rails: the worker reads only one company's data, and it never guesses; when it isn't sure, it says so. Yours: the match rule. Is a price a few rupees off still a match? A delivery one carton short? When does the worker hand an invoice to a person instead of calling it a mismatch? Think it through yourself first: in the Decisions table of `NOTES.md`, write at least two ways to do it, the one you choose and why, and commit it in GitHub Desktop (`step-01: design call`) before you ask Claude, so your history shows you decided first ([how](../docs/design-calls.md)). Then let Claude challenge you.
+
+```text
+Read my design call on what counts as a match in NOTES.md. Don't give me your answer. Tell me which sound options I missed, what each option costs and how it could fail for Stockroom, then ask me what my rule does with an invoice priced 0.4% above its purchase order, and the one question most likely to change my mind. When I have decided, record my final choice in the Decisions table, marked "Me", and build that choice in the prompts that follow.
+```
+
+**4. Plan the loop.**
 
 ```text
 Before writing the loop, explain in plain words the five parts of an agent loop from book lesson 21.1, the stop reasons I must handle from the stop-reasons docs, and how tool_use and tool_result blocks are matched by id. Then plan three read-only tools (list_open_invoices, get_purchase_order, get_goods_receipt) with tight, strict JSON Schemas and descriptions written for the model. Wait for my approval.
 ```
 
-**4. Write the loop.**
+**5. Write the loop.**
 
 ```text
-Write the loop in worker/src/loop.ts. Keep the conversation as an array this program owns, append the model's content unchanged, run every tool the model asked for, and send back exactly one tool_result per tool_use, with is_error set when a tool fails. Branch on every stop reason. Add the triage command that runs it for the company named on the command line, reading only that company's data, and prints match, mismatch with reason, or needs a person for each invoice.
+Write the loop in worker/src/loop.ts. Keep the conversation as an array this program owns, append the model's content unchanged, run every tool the model asked for, and send back exactly one tool_result per tool_use, with is_error set when a tool fails. Branch on every stop reason. Add the triage command that runs it for the company named on the command line, reading only that company's data, and prints match, mismatch with reason, or needs a person for each invoice, by the match rule from my design call.
 ```
 
-**5. Test it.**
+**6. Test it.**
 
 ```text
 Add tests with a fake model client (no API calls) that prove: a tool_result is sent for every tool_use, matched by id; a failing tool comes back as is_error, not as a crash; the loop stops on end_turn; and the triage for one company never reads the other company's files. Then run one real triage for Karachi Foods and save the output and the request ids in step-01-agent-loop-by-hand/run.md.
 ```
 
-**6. Optional: port to OpenAI.** If you want the comparison from lesson 21.6, ask Claude to add a second loop on OpenAI's Responses API, kept stateless, and to write in NOTES.md the four differences in how a tool call travels.
+**7. Optional: port to OpenAI.** If you want the comparison from lesson 21.6, ask Claude to add a second loop on OpenAI's Responses API, kept stateless, and to write in NOTES.md the four differences in how a tool call travels.
 
 ## Testing targets
 
@@ -122,6 +129,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] `run.md` records one real triage, with its request ids, and the triage finds at least two of the planted problems
 - [ ] `trace.png` shows the run's printed turns (real traces start in step 2)
 - [ ] NOTES.md says, in your own words, where your loop makes each of its three decisions: which tools run, what is kept, and when to stop
+- [ ] **[Decisions](../docs/design-calls.md):** the Decisions table in `NOTES.md` has this step's design call, marked Me, with the options you weighed and why, committed before the code that builds it, and every other choice that matters, with who decided it
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-01-done` and pushed
 

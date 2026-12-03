@@ -40,6 +40,7 @@ Retries, idempotency keys and outboxes only prove themselves when something fail
 - Recover by checking the case record and the ledger before acting again
 - Run a fault drill and prove nothing was lost, doubled or done without approval
 - Release to production with an eval gate, a canary, a drill and a rollback
+- Make your own design call (what the worker does on each fault), defend it against Claude's challenge, and record who decided what
 
 ## What you will build
 
@@ -80,28 +81,34 @@ Copy my step-15 code into step-16-resilience-and-production/, skipping README.md
 **2. Plan for each fault.**
 
 ```text
-List every dependency of a payment run (the model API, Managed Agents sessions, Neon through Hyperdrive, the connector, the queue, the Workflow, the action layer's dispatcher, R2) and, for each, the faults it can have. For each fault, say what the worker should do (retry with backoff, slow down, pause that company, or stop with a reason) and how it recovers by reading the case record and the ledger first. Wait for my approval.
+List every dependency of a payment run (the model API, Managed Agents sessions, Neon through Hyperdrive, the connector, the queue, the Workflow, the action layer's dispatcher, R2) and, for each, the faults it can have. For each fault, say what it would look like in a trace and in the portal, but leave what the worker should do blank: that is my design call. Wait for my approval.
 ```
 
-**3. Faults on purpose.**
+**3. Your design call: what the worker does on each fault.** The rails: every recovery reads the case record and the ledger before acting again, and nothing is settled twice or without its approval. Yours: for each fault in the plan, whether the worker retries with backoff, slows down, pauses that company or stops with a reason, and how long it tries before it gives up. Think it through yourself first: in the Decisions table of `NOTES.md`, write at least two ways to do it, the one you choose and why, and commit it in GitHub Desktop (`step-16: design call`) before you ask Claude, so your history shows you decided first ([how](../docs/design-calls.md)). Then let Claude challenge you.
+
+```text
+Read my design call on what the worker does on each fault in NOTES.md. Don't give me your answer. Tell me which sound options I missed, what each option costs and how it could fail for Stockroom, then ask me which fault my plan handles worst when two happen at once, and the one question most likely to change my mind. When I have decided, record my final choice in the Decisions table, marked "Me", update ARCHITECTURE.md if it changes the shape I drew, and build that choice in the prompts that follow.
+```
+
+**4. Faults on purpose.**
 
 ```text
 Add a FAULTS setting for local and test runs that injects: api_overload, rate_limited, db_slow, connector_timeout, step_crash and dispatcher_crash. Make each part behave as we planned, and make every recovery read the case record and the ledger before acting again. It must be impossible to turn FAULTS on in production.
 ```
 
-**4. The fault drill.**
+**5. The fault drill.**
 
 ```text
 Write a fault-drill script that runs a month-end payment run for one company under each fault, then checks from the case record, the ledger and the outbox that every invoice ended in exactly one known state, nothing was settled twice, and nothing was settled without its approval. Fix whatever the drill finds, and write RUNBOOK.md: what each fault looks like in the trace and the portal, and what the person on duty does.
 ```
 
-**5. Release to production.**
+**6. Release to production.**
 
 ```text
 Extend my step 14 release script with a fault drill on the canary company, then release this version: eval gate, canary, drill, a week's comparison, then all companies, with rollback ready. Write eval-report.md with the drill results and run.md for one run that recovered from a fault.
 ```
 
-**6. Record your project defence** for milestone 4 ([SUBMITTING.md](../SUBMITTING.md#10-defend-your-project)).
+**7. Record your project defence** for milestone 4 ([SUBMITTING.md](../SUBMITTING.md#10-defend-your-project)).
 
 ## Testing targets
 
@@ -121,6 +128,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] Tenant isolation: a fault at one company pauses only that company, and the cross-tenant suite passes
 - [ ] `eval-report.md`, `run.md` and `trace.png` show a run that recovered from a fault
 - [ ] **Project defence** recorded and linked in NOTES.md (milestone 4)
+- [ ] **[Decisions](../docs/design-calls.md):** the Decisions table in `NOTES.md` has this step's design call, marked Me, with the options you weighed and why, committed before the code that builds it, and every other choice that matters, with who decided it
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-16-done` and pushed
 

@@ -49,6 +49,10 @@ The first desired outcome is the one the others rest on: becoming a **self-direc
 
 In every step you set your own goal, make the AI explain its work instead of just doing it, find answers yourself when you are stuck, and end with three reflection lines in `NOTES.md`: what you learned, what was hard and how you got past it, and what you will learn next on your own. **[Take charge of your own learning](docs/take-charge-of-your-own-learning.md)** shows how, with a prompt for each. Hold yourself to one rule: if you can't explain what you submit, you haven't learned it yet.
 
+### Be the architect, not Claude's orchestrator
+
+In this bootcamp, Claude writes most of the code, but it doesn't make your decisions. From step 3 you draw the worker's shape yourself in `ARCHITECTURE.md`, and Claude follows it. Some rules are **rails**, fixed because breaking them hurts a client (the company always comes from the sign-in, money never moves without a person's approval). The stack and names are **defaults** you may change with a reason. And every step has at least one **design call** that is yours: you write your options and your choice first, then Claude challenges it, and you decide. Every step's `NOTES.md` keeps a Decisions table that says who decided what. **[Be the architect, not Claude's orchestrator](docs/design-calls.md)** explains how, and how it is graded.
+
 ## Required entrepreneurial reading
 
 Every Panaversity bootcamp asks you to read **[Sell the work, not the software](https://agentfactory.panaversity.org/from-skills-to-income/sell-the-work-not-the-software/)**, four short pages in *The AI Agent Factory*, before you graduate. It explains AI-native services firms, which do a business service with AI Workers and sell the finished work instead of software. It shows how they are changing whole industries, and how graduates of the three bootcamps can start one: which service to pick, how to price the result, a 90-day plan, a worked example of the numbers and the risks.

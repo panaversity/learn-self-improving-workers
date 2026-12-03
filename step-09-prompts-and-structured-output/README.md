@@ -43,6 +43,7 @@ A schema guarantees shape, not truth. A worker that returns a well-formed "match
 - Require evidence in every result, and check that evidence against the data
 - Keep instructions in versioned files, with a changelog
 - Accept a prompt change only when the golden set improves and nothing regresses
+- Make your own design call (the reason codes), defend it against Claude's challenge, and record who decided what
 
 ## What you will build
 
@@ -80,25 +81,31 @@ A `TriageResult` schema in `step-09-prompts-and-structured-output/shared/`: per 
 Copy my step-08 code into step-09-prompts-and-structured-output/, skipping README.md, NOTES.md, run.md, eval-report.md, the screenshots, node_modules/, .wrangler/, dist/, traces/, .env and .dev.vars. Rename the Workers and hosted resources to step 9, create a Neon branch step-09 from step-08, and point everything at it. Run all tests and the eval, and keep the eval report as my baseline.
 ```
 
-**2. Plan the result.**
+**2. Your design call: the reason codes.** The rail: the output is checked by a schema in code, never trusted because the model was asked nicely. Yours: the fixed list of reason codes, and exactly when the worker must say it needs a person instead of picking one. Too few codes hide the problem; too many, and neither the worker nor the clerk can tell them apart. Think it through yourself first: in the Decisions table of `NOTES.md`, write at least two ways to do it, the one you choose and why, and commit it in GitHub Desktop (`step-09: design call`) before you ask Claude, so your history shows you decided first ([how](../docs/design-calls.md)). Then let Claude challenge you.
 
 ```text
-Read the structured outputs docs. Plan a TriageResult schema in Zod for one company's triage: per invoice the decision, a reason code from a fixed list, the purchase order and receipt lines it compared, the amounts, and a message to the clerk, plus a needs_person case with the question to ask. Explain what the schema guarantees and what only my own checks can. Wait for my approval.
+Read my design call on the reason codes in NOTES.md. Don't give me your answer. Tell me which sound options I missed, what each option costs and how it could fail for Stockroom, then ask me which two of my reason codes a clerk would most easily confuse, and the one question most likely to change my mind. When I have decided, record my final choice in the Decisions table, marked "Me", update ARCHITECTURE.md if it changes the shape I drew, and build that choice in the prompts that follow.
 ```
 
-**3. Produce and validate it.**
+**3. Plan the result.**
+
+```text
+Read the structured outputs docs. Plan a TriageResult schema in Zod for one company's triage: per invoice the decision, a reason code from the fixed list in my design call, the purchase order and receipt lines it compared, the amounts, and a message to the clerk, plus a needs_person case with the question to ask. Explain what the schema guarantees and what only my own checks can. Wait for my approval.
+```
+
+**4. Produce and validate it.**
 
 ```text
 Add the schema in shared/, derive the JSON Schema from it, and give the hosted worker a strict submit_triage tool that takes it. In the outer loop, parse the result with the same Zod schema, then check every cited purchase order and receipt line against the connector, and send specific feedback for any that don't match. Store accepted results in the runs table as JSON.
 ```
 
-**4. Instructions as code.**
+**5. Instructions as code.**
 
 ```text
 Move the worker's instructions into agent/prompts/instructions.md, keep it under 40 lines, and start prompts/CHANGELOG.md. Make the apply script refuse instructions that differ from the committed file. Then add npm run eval:compare, which runs the golden set on two prompt versions and reports, case by case, what got better and what got worse.
 ```
 
-**5. Improve one thing, with proof.**
+**6. Improve one thing, with proof.**
 
 ```text
 Look at the failures in my baseline eval report and propose one change to the instructions. Run eval:compare on it. If nothing regresses and the target failures improve, keep it and record it in the changelog with the numbers; otherwise, discard it and say why. Then write eval-report.md and run.md for the new version.
@@ -121,6 +128,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] Instructions live in a versioned file with a changelog, and one change is backed by `eval:compare` numbers
 - [ ] Tenant isolation: a result citing a line from another company's purchase order is refused, and the cross-tenant suite passes
 - [ ] `eval-report.md`, `run.md` and `trace.png` are committed
+- [ ] **[Decisions](../docs/design-calls.md):** the Decisions table in `NOTES.md` has this step's design call, marked Me, with the options you weighed and why, committed before the code that builds it, and every other choice that matters, with who decided it
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-09-done` and pushed
 

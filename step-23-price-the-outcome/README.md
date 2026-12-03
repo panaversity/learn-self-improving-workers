@@ -37,6 +37,7 @@ Selling the work changes what you are responsible for. A software seat is paid f
 - Credit a disputed invoice that Stockroom got wrong, with the evidence
 - Compute the margin per company: price minus model, platform and human review cost
 - Send a weekly report each customer can check
+- Make your own design call (the price), defend it against Claude's challenge, and record who decided what
 
 ## What you will build
 
@@ -75,25 +76,31 @@ Selling the work changes what you are responsible for. A software seat is paid f
 Copy my step-22 code into step-23-price-the-outcome/, skipping README.md, NOTES.md, run.md, eval-report.md, the screenshots, node_modules/, .wrangler/, dist/, traces/, .env and .dev.vars. Rename the Workers, the R2 bucket and the hosted resources to step 23, create a Neon branch step-23 from step-22, and point everything at it. Run all tests and the eval.
 ```
 
-**2. Define the outcome and the price.**
+**2. Your design call: the price.** The rails: only an outcome the accounting system confirmed is billed, never twice, and never to the wrong company. Yours: the monthly minimum, the price per invoice closed, the credit when Stockroom gets one wrong, and the target margin, checked against your step 20 cost report. A price is a decision you will have to defend to a customer. Think it through yourself first: in the Decisions table of `NOTES.md`, write at least two ways to do it, the one you choose and why, and commit it in GitHub Desktop (`step-23: design call`) before you ask Claude, so your history shows you decided first ([how](../docs/design-calls.md)). Then let Claude challenge you.
 
 ```text
-Read the From Skills to Income pages linked in this step and docs/selling-the-work.md. Help me write PRICING.md: exactly what counts as one closed invoice and what never counts, a monthly minimum and a price per invoice, what Stockroom credits when it gets an invoice wrong, and a target margin. Use my step 20 cost report to check the price leaves that margin at each company's volume. Wait for my approval.
+Read my design call on the price in NOTES.md. Don't give me your answer. Tell me which sound options I missed, what each option costs and how it could fail for Stockroom, then ask me what my price earns at the smallest company's volume after model and review costs, and the one question most likely to change my mind. When I have decided, record my final choice in the Decisions table, marked "Me", update ARCHITECTURE.md if it changes the shape I drew, and build that choice in the prompts that follow.
 ```
 
-**3. Meter from the record.**
+**3. Define the outcome and the price.**
+
+```text
+Read the From Skills to Income pages linked in this step and docs/selling-the-work.md. Help me write PRICING.md: exactly what counts as one closed invoice and what never counts, and the minimum, price per invoice, credit and target margin from my design call. Use my step 20 cost report to check the price leaves that margin at each company's volume. Wait for my approval.
+```
+
+**4. Meter from the record.**
 
 ```text
 Add an outcomes table (org_id, invoice, idempotency key, confirmed time, under forced row-level security) filled only from outbox rows the mocked accounting system confirmed. Then a daily job that reports each company's new outcomes to a Stripe meter in test mode, safely on retry, with the monthly minimum on the subscription. Keep every Stripe key in secrets. Add tests: a re-run never bills twice, a held invoice never bills, and one company's outcomes can never be billed to another.
 ```
 
-**4. Disputes and credits.**
+**5. Disputes and credits.**
 
 ```text
 Add a disputes page for the AP manager: dispute a closed invoice with a reason. A review compares the TriageResult, the original file and the action with the reason, and when Stockroom was wrong it issues a Stripe credit and records it, and when it wasn't, explains why with the evidence. Every dispute feeds the next dream as an observation.
 ```
 
-**5. Report and margin.**
+**6. Report and margin.**
 
 ```text
 Add a weekly report per company in the portal and as an email draft (not sent): invoices closed, held with reasons, disputed and credited, and the bill so far. Then a margin report per company: price billed, minus model cost (from traces), platform cost (an estimate from my Cloudflare and Neon usage) and human review minutes at a rate I set. Run a simulated month with Stripe test clocks, and write run.md for the billing run.
@@ -117,6 +124,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] NOTES.md states the margin per company for the simulated month
 - [ ] Tenant isolation: outcomes, invoices, disputes and credits are per company, and one company can never be billed for, or see, another's outcomes
 - [ ] `run.md`, `trace.png` and `portal.png` show the billing run and the weekly report
+- [ ] **[Decisions](../docs/design-calls.md):** the Decisions table in `NOTES.md` has this step's design call, marked Me, with the options you weighed and why, committed before the code that builds it, and every other choice that matters, with who decided it
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-23-done` and pushed
 

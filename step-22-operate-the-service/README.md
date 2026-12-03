@@ -41,6 +41,7 @@ Selling the work means selling reliability. A customer forgives a slow day they 
 - Run an incident: declare it, tell customers, fix it, and write a blameless review
 - Show each customer an honest status for their own company only
 - Practise on duty with a game day
+- Make your own design call (the service levels Stockroom promises), defend it against Claude's challenge, and record who decided what
 
 ## What you will build
 
@@ -79,25 +80,31 @@ Selling the work means selling reliability. A customer forgives a slow day they 
 Copy my step-21 code into step-22-operate-the-service/, skipping README.md, NOTES.md, run.md, eval-report.md, the screenshots, node_modules/, .wrangler/, dist/, traces/, .env and .dev.vars. Rename the Workers, the R2 bucket and the hosted resources to step 22, create a Neon branch step-22 from step-21, and point everything at it. Run all tests and the eval.
 ```
 
-**2. Write the service levels.**
+**2. Your design call: the service levels Stockroom promises.** The rail: every service level is measured from the case record and the inbox, never estimated. Yours: which three or four service levels a customer would care about, the target for each plan, and the error budget. Promise too much and you break it every week; promise too little and nobody buys. Think it through yourself first: in the Decisions table of `NOTES.md`, write at least two ways to do it, the one you choose and why, and commit it in GitHub Desktop (`step-22: design call`) before you ask Claude, so your history shows you decided first ([how](../docs/design-calls.md)). Then let Claude challenge you.
 
 ```text
-Help me write SERVICE.md for Stockroom: three or four service levels per plan that a customer would understand (time to triage, time to act on a clerk's answer, first time right from the step 21 review), how each is measured from the case record and the inbox, the error budget, and what Stockroom does when one is missed. Then list the alerts we need, each tied to a symptom a customer would feel, with who is told and how fast. Wait for my approval.
+Read my design call on the service levels Stockroom promises in NOTES.md. Don't give me your answer. Tell me which sound options I missed, what each option costs and how it could fail for Stockroom, then ask me which of my service levels Stockroom would miss first in a bad week, and the one question most likely to change my mind. When I have decided, record my final choice in the Decisions table, marked "Me", update ARCHITECTURE.md if it changes the shape I drew, and build that choice in the prompts that follow.
 ```
 
-**3. Measure and alert.**
+**3. Write the service levels.**
+
+```text
+Help me write SERVICE.md for Stockroom: the service levels and targets from my design call, how each is measured from the case record and the inbox, the error budget, and what Stockroom does when one is missed. Then list the alerts we need, each tied to a symptom a customer would feel, with who is told and how fast. Wait for my approval.
+```
+
+**4. Measure and alert.**
 
 ```text
 Add an slo job that measures each service level per company from the case record and the inbox every five minutes and stores the result with org_id under forced row-level security. Add the alerts from SERVICE.md to a mocked pager channel, each with a link to the trace or case behind it and the RUNBOOK.md section to follow. Add tests: a stuck case alerts once, not every five minutes, and a problem at one company never alerts as another.
 ```
 
-**4. Pause, resume and status.**
+**5. Pause, resume and status.**
 
 ```text
 Add pause_company and resume_company for Stockroom staff only, written to the case record with who and why. A paused company's events keep arriving in its inbox but no run starts; on resume, the inbox drains in order, every recovery reads the case record and the ledger first, and no action repeats. Add an incidents table, an incident page for staff, and a status page in the portal where each company's users see only their own company's status and open incidents.
 ```
 
-**5. The game day.**
+**6. The game day.**
 
 ```text
 Write INCIDENT.md: how an incident is declared, who does what, what customers are told and when, and the template for a blameless review. Then run a game day on the step-22 branch: without telling me which, inject one of the step 16 faults at one company during a payment run. I'll be on duty and follow RUNBOOK.md and INCIDENT.md. Afterwards, write the review in INCIDENT.md, the service levels for that day in eval-report.md, and run.md for the run that recovered.
@@ -122,6 +129,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] `INCIDENT.md` holds the incident process and a blameless review of your game day
 - [ ] Tenant isolation: service levels, alerts, pauses and status are per company, a company's users see only their own status, and the cross-tenant suite passes
 - [ ] `eval-report.md`, `run.md`, `trace.png` and `portal.png` show the game day and the status page
+- [ ] **[Decisions](../docs/design-calls.md):** the Decisions table in `NOTES.md` has this step's design call, marked Me, with the options you weighed and why, committed before the code that builds it, and every other choice that matters, with who decided it
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-22-done` and pushed
 

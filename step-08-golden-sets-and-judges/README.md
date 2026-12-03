@@ -44,6 +44,7 @@ Everything after this step changes the worker: new prompts, new context, new arc
 - Use a model judge for the rest, and check it against a person's grades before trusting it
 - Name each failure by its cause, and count failures by name
 - Run the eval in CI and fail the build when it falls below its target
+- Make your own design call (the release target), defend it against Claude's challenge, and record who decided what
 
 ## What you will build
 
@@ -99,10 +100,16 @@ Write the cases in evals/golden/ with seed data, the expected decision, reason c
 Write npm run eval: it seeds each case on a fresh Neon branch, runs the worker, and scores the decision, reason code and amount by code. For the clarity of the message to the clerk, add a model judge with a written rubric. Then show me 20 of the clerk messages, take my own grades, and report the judge's agreement with me. If agreement is below 80 percent, improve the rubric with me and check again.
 ```
 
-**5. Name the failures and report.**
+**5. Your design call: the release target.** The rail: the eval runs in CI, and a release below target is refused. Yours: the targets. Paying a wrong invoice costs Stockroom far more than holding a right one for a person, so one accuracy number may not be enough. Set a target for each decision, and say which mistakes must never happen at all. Think it through yourself first: in the Decisions table of `NOTES.md`, write at least two ways to do it, the one you choose and why, and commit it in GitHub Desktop (`step-08: design call`) before you ask Claude, so your history shows you decided first ([how](../docs/design-calls.md)). Then let Claude challenge you.
 
 ```text
-Give every failure a named cause from a short list we agree on, and write eval-report.md: accuracy per decision, failures by cause with one example each, judge agreement, cost per case and total. Use the Batch API where it lowers the cost. Then add a CI workflow that runs the eval on push with a test key from repository secrets, and fails below the target in evals/target.json.
+Read my design call on the release target in NOTES.md. Don't give me your answer. Tell me which sound options I missed, what each option costs and how it could fail for Stockroom, then ask me how many wrongly paid invoices a month my targets allow at Karachi Foods' volume, and the one question most likely to change my mind. When I have decided, record my final choice in the Decisions table, marked "Me", update ARCHITECTURE.md if it changes the shape I drew, and build that choice in the prompts that follow.
+```
+
+**6. Name the failures and report.**
+
+```text
+Give every failure a named cause from a short list we agree on, and write eval-report.md: accuracy per decision, failures by cause with one example each, judge agreement, cost per case and total. Use the Batch API where it lowers the cost. Then add a CI workflow that runs the eval on push with a test key from repository secrets, and fails below the targets from my design call, kept in evals/target.json.
 ```
 
 ## Testing targets
@@ -122,6 +129,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] The CI workflow runs the eval and fails below your target
 - [ ] Tenant isolation: each case runs for one company only, and a case that asks about the other company's invoice is refused
 - [ ] `run.md` and `trace.png` show one eval case end to end
+- [ ] **[Decisions](../docs/design-calls.md):** the Decisions table in `NOTES.md` has this step's design call, marked Me, with the options you weighed and why, committed before the code that builds it, and every other choice that matters, with who decided it
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-08-done` and pushed
 
