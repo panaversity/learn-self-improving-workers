@@ -108,7 +108,7 @@ The stack is Part I's **Agent Factory Stack** (TypeScript, Cloudflare, Better Au
 - **Claude API and Managed Agents:** unlike Part I, the worker calls the model itself, so on Claude this bootcamp costs a little money (or nothing, if you run the worker on a free AI API; see below). Every run you build has a dollar cap from step 2, and [Costs and cleanup](docs/costs-and-cleanup.md) estimates each step. If you use Claude, set a spending limit on your Console workspace before step 1.
 - **Cloudflare and Neon:** the free plans are enough if you delete each step's Neon branch once it is graded (the bootcamp uses one per step from step 3).
 - **Stripe:** test mode (step 23) is free.
-- **On a budget?** [The Quratulain Zero-Cost AI Workflow](docs/quratulain-zero-cost-ai-workflow.md), named for the first learner to complete Part I for $0, shows how to run the whole bootcamp for $0, with the worker on a free AI API.
+- **On a budget?** [The Quratulain Zero-Cost AI Workflow](docs/quratulain-zero-cost-ai-workflow.md) shows how to run the whole bootcamp for $0, with the worker on a free AI API.
 
 ### How we work: local first, human in the loop
 

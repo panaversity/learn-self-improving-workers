@@ -66,7 +66,7 @@ Don't introduce another language, host, agent runtime or database without a main
 ├── LICENSE                   # MIT
 ├── .gitignore                # keeps node_modules, .wrangler, .dev.vars and .env out of forks
 ├── assets/                   # hero images and diagrams, light and dark PNGs rendered from assets/src/*.svg
-├── docs/                     # student guides: panaversity-ai-method.md (linked from the README and every step), desired-outcomes.md (the four shared outcomes and this program's stage), take-charge-of-your-own-learning.md (how to be a self-directed learner, linked from the README, the method page and every step's Reflection item), ccdv-f-skills-map.md, costs-and-cleanup.md, quratulain-zero-cost-ai-workflow.md (the Quratulain Zero-Cost AI Workflow, the same in all four programs apart from its last section, "In this bootcamp" or "In this academy"; change them together), selling-the-work.md
+├── docs/                     # student guides: panaversity-ai-method.md (linked from the README and every step), desired-outcomes.md (the four shared outcomes and this program's stage), take-charge-of-your-own-learning.md (how to be a self-directed learner, linked from the README, the method page and every step's Reflection item), ccdv-f-skills-map.md, costs-and-cleanup.md, quratulain-zero-cost-ai-workflow.md (the Quratulain Zero-Cost AI Workflow, written for this program only: it covers how to reach zero cost here and never mentions the other Panaversity programs), selling-the-work.md
 └── step-NN-<name>/           # one folder per step
     └── README.md             # what to build, prompts, references (no solution code)
 ```
