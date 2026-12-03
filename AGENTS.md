@@ -21,7 +21,7 @@ Guidance for AI coding agents (Claude Code, Codex, Cursor and others) working in
 
 ## Target platforms
 
-- **Claude first.** CCDV-F is a Claude exam, so every core task runs on Claude: the Claude Messages API (steps 1 to 3), the Claude Agent SDK (step 4) and Claude Managed Agents (step 5 on).
+- **Claude first, other models allowed.** CCDV-F is a Claude exam, so every core task is written for Claude: the Claude Messages API (steps 1 to 3), the Claude Agent SDK (step 4) and Claude Managed Agents (step 5 on). Learners may run the worker on another model (for example a free AI API on a budget, see `docs/quratulain-zero-cost-ai-workflow.md`) if the design, limits, records and tests stay the same and `NOTES.md` names the model; never write a step that only works on a non-Claude model.
 - **Ports are extras.** Where the book's lab ports a build to OpenAI (Responses API, Agents SDK, Agents API) or to an open model, the step offers that port as an optional task. Never make a port required, and never let a port change the core design.
 - **People reach the worker** through Stockroom's portal (step 6 on) and through the chat apps that already hold the Part I MCP server. The worker's own runs are not a chat client.
 
@@ -66,7 +66,7 @@ Don't introduce another language, host, agent runtime or database without a main
 ├── LICENSE                   # MIT
 ├── .gitignore                # keeps node_modules, .wrangler, .dev.vars and .env out of forks
 ├── assets/                   # hero images and diagrams, light and dark PNGs rendered from assets/src/*.svg
-├── docs/                     # student guides: panaversity-ai-method.md (linked from the README and every step), desired-outcomes.md (the four shared outcomes and this program's stage), take-charge-of-your-own-learning.md (how to be a self-directed learner, linked from the README, the method page and every step's Reflection item), ccdv-f-skills-map.md, costs-and-cleanup.md, selling-the-work.md
+├── docs/                     # student guides: panaversity-ai-method.md (linked from the README and every step), desired-outcomes.md (the four shared outcomes and this program's stage), take-charge-of-your-own-learning.md (how to be a self-directed learner, linked from the README, the method page and every step's Reflection item), ccdv-f-skills-map.md, costs-and-cleanup.md, quratulain-zero-cost-ai-workflow.md (the Quratulain Zero-Cost AI Workflow, the same in all four programs apart from its last section, "In this bootcamp" or "In this academy"; change them together), selling-the-work.md
 └── step-NN-<name>/           # one folder per step
     └── README.md             # what to build, prompts, references (no solution code)
 ```

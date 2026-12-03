@@ -40,7 +40,7 @@ Before you build a worker, check that you have the six things every later step a
 
 ### 3. A Console workspace with a spending limit
 
-**You're ready if** you have an Anthropic Console workspace made only for this bootcamp, with a monthly spending limit, and an API key in that workspace that lives in a git-ignored `.env` file and nowhere else.
+**You're ready if** you have an Anthropic Console workspace made only for this bootcamp, with a monthly spending limit, and an API key in that workspace that lives in a git-ignored `.env` file and nowhere else. On the [zero-cost route](../docs/quratulain-zero-cost-ai-workflow.md), with the worker on a free AI API, the same test applies to that provider's key: one key for the bootcamp, in `.env` only, and the provider's daily limit written in `NOTES.md` in place of a spending limit.
 
 **Test.** In the [Console](https://platform.claude.com/), open the workspace and show its spending limit. Then ask Claude, in your project, to check that `.env` is git-ignored and that `.env.example` holds only a placeholder. You pass if the limit is set, the key is in that workspace only, and no key appears in any committed file.
 

@@ -91,7 +91,7 @@ The stack is Part I's **Agent Factory Stack** (TypeScript, Cloudflare, Better Au
 | Memory | Versioned Markdown files, mounted read-only; the dream's proposals go to a separate store |
 | Payments | [Stripe](https://docs.stripe.com/) in test mode (step 23) |
 
-**Claude first, ports optional.** CCDV-F is a Claude exam, so every required task runs on Claude. Where the book's labs move the same build to OpenAI or an open model, the step offers that port as an optional extra.
+**Claude first, other models allowed.** CCDV-F is a Claude exam, so the steps are written for Claude, and Claude is the closer match to the exam. You may run the worker on another model, such as a free AI API when you are on a budget, as long as the step's design, limits, records and tests stay the same; say which model you used in `NOTES.md`. Where the book's labs move the same build to OpenAI or an open model, the step offers that port as an optional extra.
 
 ## Getting started
 
@@ -100,14 +100,15 @@ The stack is Part I's **Agent Factory Stack** (TypeScript, Cloudflare, Better Au
 - Part I finished, or the same skills shown in [Step 0](step-00-readiness-check/)
 - [Node.js](https://nodejs.org/) 24 or later and npm, [GitHub Desktop](https://desktop.github.com/download/) and [Git](https://git-scm.com/downloads)
 - [Claude Desktop](https://claude.com/download), signed in with a Pro plan or higher
-- An [Anthropic Console](https://platform.claude.com/) account, with a workspace made for the bootcamp and a monthly spending limit
+- An [Anthropic Console](https://platform.claude.com/) account, with a workspace made for the bootcamp and a monthly spending limit (or, on the [zero-cost route](docs/quratulain-zero-cost-ai-workflow.md), a key for a free AI API instead)
 - Your [Cloudflare](https://dash.cloudflare.com/sign-up) and [Neon](https://neon.com/) accounts from Part I
 
 #### What it costs
 
-- **Claude API and Managed Agents:** unlike Part I, the worker calls the model itself, so this bootcamp costs a little money. Every run you build has a dollar cap from step 2, and [Costs and cleanup](docs/costs-and-cleanup.md) estimates each step. Set a spending limit on your Console workspace before step 1.
+- **Claude API and Managed Agents:** unlike Part I, the worker calls the model itself, so on Claude this bootcamp costs a little money (or nothing, if you run the worker on a free AI API; see below). Every run you build has a dollar cap from step 2, and [Costs and cleanup](docs/costs-and-cleanup.md) estimates each step. If you use Claude, set a spending limit on your Console workspace before step 1.
 - **Cloudflare and Neon:** the free plans are enough if you delete each step's Neon branch once it is graded (the bootcamp uses one per step from step 3).
 - **Stripe:** test mode (step 23) is free.
+- **On a budget?** [The Quratulain Zero-Cost AI Workflow](docs/quratulain-zero-cost-ai-workflow.md), named for the first learner to complete Part I for $0, shows how to run the whole bootcamp for $0, with the worker on a free AI API.
 
 ### How we work: local first, human in the loop
 
