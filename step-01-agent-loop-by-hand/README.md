@@ -118,6 +118,107 @@ Add tests with a fake model client (no API calls) that prove: a tool_result is s
 - The loop's unit tests, with a fake client
 - One real run on the Claude Messages API
 
+## Practice questions
+
+> 📝 **Practice in the CCDV-F 1.1 style.** Ten scenario questions, written like the exam's: each shows a developer's system at the moment something goes wrong, and says how many answers to choose. Answer on your own, without AI, in about two minutes each, then check all ten against the answers at the end. They were written for this bootcamp, not taken from the exam, and they aren't graded. Record your score in `NOTES.md` ([step 26](../step-26-know-the-exam/) brings the scores together), and for every miss read the section the answer names. A question marked *PCDV-F only* tests a part of the book that CCDV-F doesn't cover; Panaversity's PCDV-F does.
+
+**1.** A clinic's intake worker runs its own loop on the Messages API. The loop ends as soon as a response contains a text block. Traces show the model often writes "Let me check the patient's coverage" together with a tool call, and the loop then ends without running the tool. Which change fixes the loop? *Choose one.*
+
+- **A.** Set `tool_choice` to `any` on every request, so each response is forced to hold a tool call that the loop can run before it checks for text.
+- **B.** Tell the model in the system prompt never to write text in a turn that also calls a tool, so each response holds one kind of block.
+- **C.** Read the stop reason first, keep looping whenever it is `tool_use`, and run every tool call in the content even when text comes with it.
+- **D.** Remove the text blocks from each response before checking it, and treat a response with no blocks left as the model's final answer.
+
+**2.** A freight broker's worker asks for two tools in one response. The code runs both, then sends two user messages back, each with one tool result. The next request fails with a 400. What is the fix? *Choose one.*
+
+- **A.** Retry the request with exponential backoff, since a 400 during busy hours often clears on a second attempt.
+- **B.** Send one user message that holds both tool results, each matched to its call's id, with the results first in that message.
+- **C.** Join the two outputs into one text block and send it as a plain user message, so there is only one message to send.
+- **D.** Run only the first tool call of each response, and let the model ask for the second one again on its next turn.
+
+**3.** A physiotherapy chain's booking worker has a tool, `book_slot`, that takes `clinic_id` and `slot_id`. Traces show calls that add an unlisted field, `urgent: true`, and calls that leave out `clinic_id`, which the handler then fills with a default clinic. Which TWO changes are right? *Choose two.*
+
+- **A.** Define the schema with every field required and no extra properties, and turn strict tool use on.
+- **B.** Add `urgent` to the schema as an optional field, so the model's extra input is accepted rather than ignored.
+- **C.** Keep the default `clinic_id` in the handler, so a call that leaves it out still books a slot at a sensible clinic.
+- **D.** Check in the handler that the slot exists and belongs to that clinic, and return an error that says what to fix if it doesn't.
+
+**4.** A property manager's tenant-support worker answers the third question of a conversation as if the first two never happened. Its code sends only the newest user message on each call, with the system prompt. What is the cause, and the fix? *Choose one.*
+
+- **A.** The earlier turns have dropped out of the model's cache, so turn prompt caching on to keep them alive between calls.
+- **B.** The model is too small to hold a session, so move the worker to a larger tier that keeps more of a conversation.
+- **C.** The output limit is too low, so raise `max_tokens` until the model has room to recall the earlier turns by itself.
+- **D.** The API keeps nothing between calls, so keep the whole conversation in an array and send all of it each time.
+
+**5.** You start a Code tab session to finish the step's agent loop, then must close your laptop for a three-hour flight while Claude runs the slow test suite and fixes what fails. Which setup lets the work carry on? *Choose one.*
+
+- **A.** Start a cloud session on your GitHub fork, then review the branch it pushes once you have landed.
+- **B.** Start a local session with a worktree, so the work runs in a separate checkout that keeps going.
+- **C.** Start a local session in Auto mode, so a classifier approves each action while you are away.
+- **D.** Start a local session in Bypass permissions mode, so nothing stops to ask while the lid is closed.
+
+**6.** An online retailer's returns worker has a tool, `issue_refund`. Policy caps an automatic refund at $500. In a trace, the model asks for a $5,000 refund on a customer's insistence, and the refund goes through. Where should the $500 cap be enforced? *Choose one.*
+
+- **A.** In a second model call that reviews each refund request and approves it before the tool runs.
+- **B.** In the code that runs the tool, which refuses any call over the cap and returns a result saying why.
+- **C.** In the tool's description, so the model sees the cap at the moment it chooses the refund tool.
+- **D.** In the system prompt, stated firmly, with an example of a large request the worker must refuse.
+
+**7.** A logistics worker's `get_shipment` tool throws an exception when a tracking number doesn't exist, and the whole run ends. A single mistyped number ends a run of 300 shipments. What should the tool do instead? *Choose one.*
+
+- **A.** Return an empty result for that call, so the model sees no data for the shipment and simply moves on.
+- **B.** Drop the failed call from the conversation, and send back only the results of the calls that worked.
+- **C.** Catch the failure and return it as an error result for that call, saying what failed and what the model can try next.
+- **D.** Let the exception end the run, so a person sees the stack trace and corrects the tracking number by hand.
+
+**8.** A payroll bureau runs the same three steps for every client, always in the same order: read the timesheets, compute pay by fixed rules, and write a report. A developer proposes giving an agent the three steps as tools. What is the better design? *Choose one.*
+
+- **A.** Use one long prompt that asks the model to do all three steps and return the totals in its answer.
+- **B.** Use the agent, but with a high turn limit, so it always has enough turns to finish the three steps.
+- **C.** Give the agent all three tools, so the model can choose the best order for each client's data on each run.
+- **D.** Write the three steps as fixed code, and call the model only for a step that needs judgment, if any does.
+
+**9.** A legal team's contract worker sometimes gets a response whose stop reason is `refusal`. The loop treats it as an error and retries the same request three times, then fails the run. What should the loop do? *Choose one.*
+
+- **A.** Retry with exponential backoff, since a refusal is a passing fault that tends to clear once load drops.
+- **B.** Lower the temperature, so the model gives a steadier and more compliant answer on the next try.
+- **C.** Treat it as an answer: show it, or route it to another model or a person, and never retry it unchanged.
+- **D.** Add "You must answer this" to the user turn and send the same request again until it is answered.
+
+**10.** A wholesaler's worker has two tools: `search_orders`, which finds orders by customer and date, and `get_order`, which reads one order by its id. Traces show the model using `search_orders` even when the customer gives an exact order id. Both descriptions say only "Order tool". What is the best fix? *Choose one.*
+
+- **A.** Rewrite both descriptions to say what each tool does, when to use it, and when to use the other tool instead.
+- **B.** Add a line to the system prompt asking the model to prefer `get_order` whenever it seems possible.
+- **C.** Remove `search_orders`, so every lookup has to go through `get_order` and the model cannot pick wrongly.
+- **D.** Rename the tools `tool_1` and `tool_2`, so the model stops guessing from their names and reads their schemas.
+
+### Answers
+
+<details>
+<summary>Open the answers only after you have answered all ten</summary>
+
+**1. C.** The stop reason says why the model stopped; a response can hold text and tool calls together, and only "wants a tool" means loop again. (A) forces a tool call even when the work is finished, so the loop can never end on its own; (B) relies on the model to follow a rule the API doesn't require, and the loop still reads content instead of the stop reason; (D) throws away content that must go back unchanged, and still decides by content rather than by the stop reason. *Domain 2, Messages API Mechanics. Read:* [21.3 How does my code know why the model stopped?](https://agentfactory.panaversity.org/building-ai-workers/agent-loop-by-hand/one-turn-request-response-and-stop-reason/)
+
+**2. B.** Every tool call gets exactly one result, matched by its id, all together and first in the next user message. (A) a 400 is a fault in your own request, so a retry sends the same mistake again; (C) loses the ids that match each result to its call, so the model can't tell them apart; (D) wastes a turn and leaves a tool call with no result, which the API rejects. *Domain 2, Messages API Mechanics. Read:* [21.4 What do I send back after I run a tool?](https://agentfactory.panaversity.org/building-ai-workers/agent-loop-by-hand/running-the-tools-and-sending-back-the-results/)
+
+**3. A, D.** A strict, closed schema stops malformed calls before they run, and the handler checks what no schema can: whether the values are true. (B) widens the schema to fit the mistake instead of closing it; (C) guesses where the model left a gap, which is exactly how the wrong clinic was booked. *Domain 8, Tool Design and Response Shaping. Read:* [21.2 How do I describe a tool to the model?](https://agentfactory.panaversity.org/building-ai-workers/agent-loop-by-hand/a-tool-is-a-name-a-description-and-a-schema/)
+
+**4. D.** The conversation is an array your program owns; the model sees only what each request sends. (A) caching makes a repeated prefix cheaper; it never adds turns the request leaves out; (B) no tier keeps anything between calls, so a larger model fails the same way; (C) `max_tokens` limits the answer's length, and no limit lets a model recall turns it was never sent. *Domain 1, Agent Pattern Diagnosis. Read:* [21.5 Who remembers the conversation?](https://agentfactory.panaversity.org/building-ai-workers/agent-loop-by-hand/the-conversation-is-an-array-you-own/)
+
+**5. A.** Cloud sessions run on Anthropic's machines and continue after you close the app; a local session needs your computer awake. Checked against Anthropic's docs in December 2026. (B) a worktree is another checkout on the same computer, not another machine; (C) Auto mode settles approvals; it does not keep a sleeping computer running; (D) a local session runs on your computer, which is asleep during the flight. *Domain 3, Claude Code Operation. Read:* [12.2 The workspace: folder, session and where it runs](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/the-workspace/)
+
+**6. B.** Every tool call is a request your code may refuse, so a limit that must hold lives in the code that runs the tool. (A) another model's judgment is not a deterministic check, and it reads the same persuasive text; (C) helps the model choose well, but nothing stops a call that ignores it; (D) an instruction lowers the odds of a bad call, but the model only asks, and only code can refuse. *Domain 7, Deterministic Guardrails and Least Privilege. Read:* [21.1 What is an agent, in code?](https://agentfactory.panaversity.org/building-ai-workers/agent-loop-by-hand/what-an-agent-is-in-code/)
+
+**7. C.** A failure the model could work around goes back as a result that says what to do next; it is never dropped. (A) an empty answer looks like "nothing found" and invites the model to guess; (B) every tool call needs exactly one result, so the next request is rejected; (D) one bad record ends the whole task, and the model never gets the chance to recover. *Domain 8, Tool Design and Response Shaping. Read:* [21.4 What do I send back after I run a tool?](https://agentfactory.panaversity.org/building-ai-workers/agent-loop-by-hand/running-the-tools-and-sending-back-the-results/)
+
+**8. D.** An agent is a loop where the model decides the next step; when the steps never change, code should decide them. (A) puts fixed calculations in model output, where they vary and can't be checked line by line; (B) a turn limit stops a runaway loop; it doesn't make a fixed order dependable; (C) hands an order that never changes to a model that might change it, at extra cost. *Domain 1, Architecture and Runtime Selection. Read:* [27.1 Workflow or agent](https://agentfactory.panaversity.org/building-ai-workers/agent-architecture/workflow-or-agent/)
+
+**9. C.** A refusal comes back with status 200 and its own stop reason; it is an answer to handle, not a failure to retry. (A) a refusal is a normal response, not a fault, so the same request gets the same answer; (B) sampling settings don't turn a refusal into an answer when the request is unchanged; (D) pushes the model to override its own decision without changing what was asked. *Domain 2, Messages API Mechanics. Read:* [21.3 How does my code know why the model stopped?](https://agentfactory.panaversity.org/building-ai-workers/agent-loop-by-hand/one-turn-request-response-and-stop-reason/)
+
+**10. A.** The model picks a tool from its description, so the description says what it does, when to use it and when not to. (B) a general rule is weaker than guidance attached to the tool the model is choosing; (C) breaks the searches that really need it; (D) removes the one clue the model has, and adds no guidance. *Domain 8, Tool Design and Response Shaping. Read:* [21.2 How do I describe a tool to the model?](https://agentfactory.panaversity.org/building-ai-workers/agent-loop-by-hand/a-tool-is-a-name-a-description-and-a-schema/)
+
+</details>
+
 ## Submission checklist
 
 Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ Do not open a pull request to the bootcamp repo.
@@ -129,6 +230,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] `run.md` records one real triage, with its request ids, and the triage finds at least two of the planted problems
 - [ ] `trace.png` shows the run's printed turns (real traces start in step 2)
 - [ ] NOTES.md says, in your own words, where your loop makes each of its three decisions: which tools run, what is kept, and when to stop
+- [ ] **Practice questions:** you answered this step's ten practice questions on your own, without AI, and `NOTES.md` records your score and, for each miss, its domain and the book section you re-read
 - [ ] **[Decisions](../docs/design-calls.md):** the Decisions table in `NOTES.md` has this step's design call, marked Me, with the options you weighed and why, committed before the code that builds it, and every other choice that matters, with who decided it
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-01-done` and pushed

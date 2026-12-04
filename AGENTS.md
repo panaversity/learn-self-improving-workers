@@ -14,10 +14,10 @@ Guidance for AI coding agents (Claude Code, Codex, Cursor and others) working in
 - **Desired outcomes.** The book and all four programs share four desired outcomes, modelled on Singapore MOE's Desired Outcomes of Education: a self-directed learner, a confident AI-native professional, a builder who contributes, and a responsible steward of AI. They are in `docs/desired-outcomes.md` (with how this program builds each one and a stage table of all five stages) and, word for word, in the book's [The outcomes this book aims for](https://agentfactory.panaversity.org/how-to-use-this-book/#the-outcomes-this-book-aims-for); change them everywhere together. Every new step should serve at least one outcome, and its evidence should show it.
 - **North star:** *a worker that does not make the same mistake twice, sold as finished work.* The worker learns from its own runs through memory and a second loop (dreaming), and no lesson reaches it until it has evidence, a regression test and the right approval (the book's promotion protocol). Stockroom then sells what the worker produces (closed invoices), not seats of software.
 - **Why it exists:** hands-on preparation for the rest of CCDV-F (Claude Certified Developer: Foundations) and its Panaversity mirror, PCDV-F, and for starting or joining an AI-native services company. It is part of [The FDE 2027 Master Plan](https://agentfactory.panaversity.org/fde-2027-master-plan/). Part I covers MCP Apps; **this bootcamp covers AI Workers only**, so keep MCP Apps teaching (widgets, Skills over MCP, Tasks, Events) out except where the worker uses the Part I server as its connector.
-- **Book chapters:** the bootcamp draws on **Chapters 21 to 31** of the book (Part III, Building AI Workers), plus [From Skills to Income](https://agentfactory.panaversity.org/from-skills-to-income/overview/) and Case 4 of Claude and ChatGPT 2.0 (pricing) for the selling steps. Step 00 may also point to earlier lessons as remedial reading. `Learn first` links must come from those pages. As of 30 November 2026, all of Chapters 21 to 31 are published, and every step links its chapter's lessons. If a chapter is ever withdrawn or reworked, say so in a note on the affected steps and link the official docs until it returns.
+- **Book chapters:** the bootcamp draws on **Chapters 21 to 31** of the book (Part III, Building AI Workers), plus [From Skills to Income](https://agentfactory.panaversity.org/from-skills-to-income/overview/) and Case 4 of Claude and ChatGPT 2.0 (pricing) for the selling steps. Step 00 may also point to earlier lessons as remedial reading. `Learn first` links must come from those pages. As of 30 November 2026, all of Chapters 21 to 31 are published, and every step links its chapter's lessons. If a chapter is ever withdrawn or reworked, say so in a note on the affected steps and link the official docs until it returns. The exam steps (26 to 28), and the answers to practice questions and mocks, may also cite Chapters 12 to 20, because CCDV-F covers them (mostly Domains 3 and 8).
 - **Book edition:** link only to `agentfactory.panaversity.org`. **Never use or link `agentfactory1.panaversity.org`**, and never link a page that redirects there. Check that every book link loads directly before adding it. The book's source is the maintainers' local clone of `agentfactory-v2`; use it as the source of truth for book content.
 - **Audience:** learners who finished Part I (or can show the same skills in Step 00) and passed PCAO-F, now preparing for CCDV-F and PCDV-F. Write for the Claude project workflow (see **How learners work**), and mention the **Code** tab of Claude Desktop and the `claude` CLI only as fallbacks.
-- **Status:** a step is "Ready to build" when its learning instructions are complete. That never means a reference implementation has been independently built and tested, so never claim that. Each step folder has a README and **no starter or solution code**: learners write the code themselves, with Claude, in their own fork. Don't add solution code, and don't describe code as "coming soon". **This bootcamp is under development** (Zia, 28 November 2026): the root README carries a hero image that says so and a `[!WARNING]` notice under it. Keep both until a maintainer says the bootcamp is released, then remove them together, as Part I did.
+- **Status:** a step is "Ready to build" when its learning instructions are complete. That never means a reference implementation has been independently built and tested, so never claim that. Each step folder has a README and **no starter or solution code**: learners write the code themselves, with Claude, in their own fork. Don't add solution code, and don't describe code as "coming soon". **The bootcamp is released** (Zia, 4 December 2026): every step is ready to build, so steps and the README carry no under-development banner. If a step is ever withdrawn or reworked, say so in the roadmap's **Instructions** column.
 - **How learners work (workflow standard):** the same as Part I. The Panaversity AI Method, local first, with a human in the loop: learners clone their fork with GitHub Desktop, create a Claude project, add the local folder and their GitHub fork, and work in its threads. Claude edits files and runs commands locally and never commits or pushes. Learners give Claude least access, use bootcamp-only accounts (Anthropic Console workspace with a spend limit, Cloudflare, Neon, Stripe in test mode), keep production credentials off the build machine, improve each step in graded rounds (the Dr. Gilsdorf method, where a failed test always outweighs a grade) and commit by hand. The root README's "How we work" section and `docs/panaversity-ai-method.md` are the learner-facing versions; keep them in sync with Part I's and with the book's [How the Panaversity team works](https://agentfactory.panaversity.org/claude-and-chatgpt-2/new-way-of-working/how-the-panaversity-team-works/).
 
 ## Target platforms
@@ -50,7 +50,7 @@ The stack is the Agent Factory Stack from Part I, plus the book's Chapter 31 ref
 | Memory | Plain Markdown files in versions, mounted read-only at a published version; proposals from the dream go to a separate store (steps 17 to 19) |
 | Regression runs | Neon branches with mocked outside services and test credentials (step 19) |
 | Archive | Cloudflare R2: transcripts, audit events and retired memory versions |
-| Evals | A golden set, code checks and a judge checked against human labels, run in CI (step 8 on) |
+| Evals | A golden set, code checks and a judge checked against human labels, run in CI (step 8 on), plus a sealed holdout set that nothing is tuned on (the dream never reads it, and a lesson that lowers its score is refused) and repeated runs for high-risk cases |
 | Traces | OpenTelemetry spans for every model call and tool call (step 2 on) |
 | Payments | Stripe in test mode, metered per outcome (step 23) |
 
@@ -76,7 +76,7 @@ Don't introduce another language, host, agent runtime or database without a main
 
 - Name them `step-NN-<descriptive-name>`. Never rename an existing step folder without asking, because the README and the book link these paths.
 - The steps are:
-  0. `step-00-readiness-check`: a short self-check (Part I skills or equivalent: a deployed, signed-in, multi-tenant MCP server on Neon; an Anthropic Console workspace with a spend limit; reading a trace; TypeScript and async). Not graded, not counted in the "25 steps"
+  0. `step-00-readiness-check`: a short self-check (Part I skills or equivalent: a deployed, signed-in, multi-tenant MCP server on Neon; an Anthropic Console workspace with a spend limit; reading a trace; TypeScript and async). Not graded, not counted in the "28 steps"
   1. `step-01-agent-loop-by-hand`: the agent loop on the Claude Messages API (Ch 21)
   2. `step-02-stops-failures-and-traces`: turn, cost and time limits, retry or fix, one trace per run, tokens and caching (Ch 21)
   3. `step-03-connector-as-hands`: the worker reads through the Part I MCP server, with strict tool definitions (Ch 21, 17)
@@ -102,6 +102,9 @@ Don't introduce another language, host, agent runtime or database without a main
   23. `step-23-price-the-outcome`: metering per invoice closed, per company, Stripe test mode, disputes and credits, a weekly client report (From Skills to Income)
   24. `step-24-pilot-for-a-new-company`: onboard a new company, build its golden set, run a pilot and report accuracy, cost and margin
   25. `step-25-capstone-self-improving-worker`: a self-improving worker for a vertical the learner chooses, sold as work
+  26. `step-26-know-the-exam`: CCDV-F 1.1's facts, its 24 objectives mapped to evidence in the learner's Part I and Part II forks, practice scores gathered, and a timed baseline on the book's PCDV-F Connector sample exam (no code)
+  27. `step-27-revise-weak-domains`: a revision plan by objective (the learner's design call), a drill against the real API or tool per objective, a skeptical-examiner round, the learner's own practice questions with checked keys, a pace drill
+  28. `step-28-timed-practice`: an exam-day plan, the Connector sample re-sit, Mock A and Mock B (in `mock-a/` and `mock-b/`, 70 questions each), a readiness gate and the booking decision (the learner's design call)
 - **Every step builds on the same worker.** No standalone exercises: evals, guardrails, memory and pricing are all learned by building them into Stockroom's AP desk worker.
 - **Each step is self-contained and starts from a copy of the previous step's code.** Never import code across step folders. Each step has its own `package.json`, config, `tsconfig.json` and lockfile. No root workspace.
 - Each step's first prompt copies the previous step's code into the new folder, skipping `README.md`, `NOTES.md`, `node_modules/`, `.wrangler/`, `dist/`, `.dev.vars` and `.env`, and renames anything deployed. Keep that prompt when editing a step.
@@ -176,15 +179,29 @@ Use the same structure as Part I, so learners recognise it:
 12. `## Prerequisites`
 13. `## Build it with Claude Code` (a `> 🧭` note linking `docs/panaversity-ai-method.md`, then numbered instructions with prompts in ```` ```text ```` blocks, including at least one **Your design call** instruction in steps 1 to 24)
 14. `## Testing targets`
-15. `## Submission checklist`
-16. `## References`
-17. Footer navigation: previous step · Roadmap · next step
+15. `## Practice questions` (steps 1 to 25; see **Practice questions and mock exams** below)
+16. `## Submission checklist`
+17. `## References`
+18. Footer navigation: previous step · Roadmap · next step
 
-Step 00 follows Part I's Step 00 shape instead. Style rules are Part I's: plain, friendly English in full sentences; prompts written as the learner would type them, asking Claude to plan first; Git as GitHub Desktop actions; deep links to official docs, each checked.
+Step 00 follows Part I's Step 00 shape instead. The exam steps (26 to 28) leave out **Why this technology** and **Practice questions**, write no worker code (except step 27's drills), have no run evidence, eval report or defence, and still end with a design call, the Decisions item and the Reflection item. Style rules are Part I's: plain, friendly English in full sentences; prompts written as the learner would type them, asking Claude to plan first; Git as GitHub Desktop actions; deep links to official docs, each checked.
+
+## Practice questions and mock exams
+
+Every step from 1 to 25 ends with `## Practice questions`, placed after **Testing targets** and before **Submission checklist**, and its checklist has a **Practice questions** item before the **Decisions** item. Keep both when editing a step, and add them to any new building step.
+
+- **Ten questions per step, in the CCDV-F 1.1 style.** Each is a short scenario about another organization's system (never Stockroom), a question, four options **A** to **D**, and *Choose one.* or *Choose two.*; each step has exactly one choose-two. The questions test the step's own topic, at the level the exam guide's objective describes.
+- **Answers** sit under `### Answers`, inside a `<details>` block, after all ten questions. Each gives the letter(s), why the right answer is right, why each wrong option is wrong, the guide's domain and objective (for example *Domain 2, Integration Resilience*), and one book lesson to re-read, linked to `agentfactory.panaversity.org`. Questions on Chapter 31 or From Skills to Income are labelled *PCDV-F only*, because CCDV-F doesn't cover them.
+- **Fair options.** Right answers are spread evenly across A to D in each step and across the bootcamp, and the right option is never the longest by a clear margin: wrong options are about as long and as specific as the right one, each tempting for a reason the answer names.
+- **Don't copy.** Never reuse or reword the three sample questions in Anthropic's exam guide, and never reuse a step question in a mock.
+- **Mock exams.** `step-28-timed-practice/mock-a/` and `mock-b/` each hold `questions.md` and `answers.md`: 70 questions in the guide's domain weights (Domain 1: 12, 2: 14, 3: 6, 4: 7, 5: 8, 6: 10, 7: 6, 8: 7), covering all 24 objectives, about seven choose-two, no domain three times in a row, with a score-by-domain table, an answer key and an explanation per question. Neither mock covers Chapter 31. If the guide's weights change, rebalance both mocks.
+- **Honesty.** The questions and mocks were written by Claude and checked against the book, and have not yet been reviewed by an exam expert. Keep the notes that say so (the README, step 28 and each mock) until a maintainer confirms that review. Learners never paste a sample exam or mock question into an AI chat, and never save one in their fork; they record question numbers, domains and book sections only.
+- **Keep the book in step.** When a lesson moves or a key's reasoning changes in the book, fix the answers that cite it.
+- **Build on Part I's exam steps.** [Part I](https://github.com/panaversity/learn-mcp) (finished and published) ends with exam steps 22 to 24, which prepare for PCDV-F Exam 3: a blueprint and `practice-as-the-guide-asks.md` with rows left for Part II, a practice-question scorer, Connector sample exam sittings to a readiness gate (two in a row at 85 percent or better, no domain below 75), and its own Mock A and Mock B. Steps 26 and 28 here start from that work for learners who did it: they extend Part I's blueprint, skip the Connector sitting when Part I's gate was met, and keep this bootcamp's mocks unseen. Never reuse or reword a Part I step question or mock question here. Link Part I and [learn-ai-at-work](https://github.com/panaversity/learn-ai-at-work), both finished and published, by their GitHub URLs, and don't change them from this repo.
 
 ## Keeping things in sync
 
-When you add, rename or reorder a step, update together: the folder name, the roadmap table and milestones in `README.md`, the neighbouring footer links, the step list in this file, the capstone requirements table in step 25, the "25 steps" badge in `assets/src/hero-light.svg` and `hero-dark.svg` (then re-render both PNGs at 2560×1280), `docs/ccdv-f-skills-map.md`, `docs/costs-and-cleanup.md` and the defence list in `SUBMITTING.md`.
+When you add, rename or reorder a step, update together: the folder name, the roadmap table (with its Hours column and the total below it) and milestones in `README.md`, the neighbouring footer links, the step list in this file, the capstone requirements table in step 25, the "28 steps" badge in `assets/src/hero-light.svg` and `hero-dark.svg` (then re-render both PNGs at 2560×1280), `docs/ccdv-f-skills-map.md`, `docs/costs-and-cleanup.md` and the defence list in `SUBMITTING.md`.
 
 ## Students and submissions
 
@@ -195,7 +212,7 @@ The same rules as Part I:
 - When helping a student, don't commit or push; they do it in GitHub Desktop.
 - Each finished step is tagged `step-NN-done`. Students use their own accounts; never hard-code a maintainer's IDs or keys.
 - Students don't edit bootcamp-owned files. Their notes go in `NOTES.md`.
-- **Project defence** at the end of each milestone (steps 4, 7, 11, 16, 20 and 25): a short screen recording explaining one run end to end from its trace, one isolation or approval decision, and one design call they made themselves, in their own words. Pass-or-fail.
+- **Project defence** at the end of each building milestone (steps 4, 7, 11, 16, 20 and 25; milestone 7, the exam steps 26 to 28, has none): a short screen recording explaining one run end to end from its trace, one isolation or approval decision, and one design call they made themselves, in their own words. Pass-or-fail.
 
 ## Git
 

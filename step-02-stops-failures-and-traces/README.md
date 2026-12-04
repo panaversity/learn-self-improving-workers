@@ -110,6 +110,107 @@ Mark the system prompt and tool definitions for prompt caching, run the triage t
 - Unit tests for every stop reason and for retries
 - Two real runs, compared for cost
 
+## Practice questions
+
+> 📝 **Practice in the CCDV-F 1.1 style.** Ten scenario questions, written like the exam's: each shows a developer's system at the moment something goes wrong, and says how many answers to choose. Answer on your own, without AI, in about two minutes each, then check all ten against the answers at the end. They were written for this bootcamp, not taken from the exam, and they aren't graded. Record your score in `NOTES.md` ([step 26](../step-26-know-the-exam/) brings the scores together), and for every miss read the section the answer names. A question marked *PCDV-F only* tests a part of the book that CCDV-F doesn't cover; Panaversity's PCDV-F does.
+
+**1.** A travel agency's rebooking worker sometimes calls `search_flights` forty times in one run, each time with slightly different dates, and never gives an answer. Its loop has no limits. Which change addresses the cause? *Choose one.*
+
+- **A.** Add a line to the system prompt telling the model to stop searching after five attempts and answer with the best flight found.
+- **B.** Give the loop a turn limit, a cost cap and a time limit, checked in code before every model call, and end the run when one is reached.
+- **C.** Raise `max_tokens`, so the model has room to compare all the results in one answer instead of searching again.
+- **D.** Add a two-second pause between tool calls, so the flight search service has time to return fuller results.
+
+**2.** A bank's statement worker retries every failed API call five times with exponential backoff. The logs show one request that failed five times with a 400 `invalid_request_error`, costing six minutes. What should the code do with that error? *Choose one.*
+
+- **A.** Keep retrying the 400, but with a longer backoff, since the service may accept the same request once it is less busy.
+- **B.** Treat a 400 as the model refusing the task, and show the person the refusal message instead of an answer.
+- **C.** Switch to a different model on a 400, since another model may accept a request that this one rejected.
+- **D.** Fix the request, because a 400 is the caller's own fault; retry only the service's faults, with backoff, and record each request id.
+
+**3.** A hospital supplies worker logs four kinds of failed call over a week. Which TWO should its code retry after a wait? *Choose two.*
+
+- **A.** A 529 `overloaded_error` returned during a busy hour on a model the suite has run.
+- **B.** A 401 `authentication_error`, first seen right after the team rotated its keys.
+- **C.** A 429 `rate_limit_error` that comes back with a `retry-after` header on it.
+- **D.** A 400 that says usage has reached the spend limit the team set.
+
+**4.** An audit firm's sampling worker reports "I checked all 12 invoices in the sample and found no exceptions." The run's trace has one span per tool call, and shows seven calls to `get_invoice`. What should the reviewer conclude? *Choose one.*
+
+- **A.** Only seven invoices were read, so the answer overstates the work: treat it as under-acting and find out why.
+- **B.** The worker probably read some invoices from memory, so the answer is likely right and only the trace is incomplete.
+- **C.** The trace system dropped five spans, so the team should switch tracing tools before reviewing further runs.
+- **D.** The answer is fine, because the worker's summary says twelve and summaries come from the same model as the calls.
+
+**5.** A claims worker builds each request with today's date and the claim number at the top of the system prompt, followed by 6,000 tokens of fixed rules and the tool definitions. Prompt caching is on, but usage shows no cache reads. What is the most direct fix? *Choose one.*
+
+- **A.** Lengthen the cache lifetime to one hour, so entries survive between one claim and the next claim.
+- **B.** Move the fixed rules into the user turn, where caching applies to every message the request contains.
+- **C.** Shorten the fixed rules to under 1,024 tokens, so the cache has less text to match on each request.
+- **D.** Put the fixed rules and tools first, and move the date and claim number after the cached part of the request.
+
+**6.** A recruiter's screening worker reports its own cost per run by multiplying all input tokens by the normal input price. The finance team's bill is about 40 percent lower than the worker's reports. What is the likely reason? *Choose one.*
+
+- **A.** Batch discounts apply to every request automatically, so realtime calls are billed at half the list price.
+- **B.** The finance bill leaves out output tokens, which are priced lower than input tokens, so the two totals can never match.
+- **C.** The worker ignores the usage fields for cached tokens, which are billed at their own prices, so it counts cache reads at the full rate.
+- **D.** The model reports its token counts in characters, so every figure the worker multiplies is about four times too large.
+
+**7.** A pharmacy chain's worker passed every check in March. In April its answers changed shape overnight, though nobody touched the code. The configuration names the model by an alias that always points to the newest version. What should the team change? *Choose one.*
+
+- **A.** Keep the alias, and ask the model in the system prompt to keep the same answer format it used in March.
+- **B.** Pin the full model id, the SDK, the prompt and the prices, and move to a new model only after the suite has run on it.
+- **C.** Switch to the largest model tier, since larger models change less from one release to the next.
+- **D.** Lower the temperature to zero, so the newest model behaves the same way as the old one did.
+
+**8.** A start-up's developers share one Anthropic API key, kept in a file at the repository root. Someone notices the file was committed last month. Which response handles the key correctly? *Choose one.*
+
+- **A.** Revoke the key now, issue new keys per project in files git ignores, and set a spending limit on the workspace.
+- **B.** Keep the key, but move it to an environment variable that every developer sets the same way on their laptop.
+- **C.** Delete the file in a new commit, so the key no longer appears in the latest version of the repository.
+- **D.** Make the repository private, so only people inside the company can see the committed key from now on.
+
+**9.** A research worker has a $2 cost cap per run. Its code adds each call's cost after the call returns and stops when the total passes $2. One run ended at $5.40, after a final call with a very long context. What is the better design? *Choose one.*
+
+- **A.** Remove the cap and rely on the workspace's monthly spending limit to stop runaway runs instead.
+- **B.** Lower the cap to $1, so the run stops well before it can reach $2 even if a final call runs over.
+- **C.** Check the total only at the end of the run, then refund the overspend from the next day's budget.
+- **D.** Check the cap before every model call, from an estimate of that call's cost, and stop before sending it.
+
+**10.** An energy company's billing worker sometimes hangs for twenty minutes on one model call, holding up the whole overnight batch. The loop has a turn limit but nothing else. What should be added? *Choose one.*
+
+- **A.** A rule in the system prompt asking the model to answer quickly and keep every reply short and simple.
+- **B.** A deadline on every request and a time limit on the whole run, so a hanging call is cut off.
+- **C.** A smaller model for the whole batch, since smaller models always answer within a few seconds.
+- **D.** A higher turn limit, so the run has spare turns to make up for the time lost while a call is hanging.
+
+### Answers
+
+<details>
+<summary>Open the answers only after you have answered all ten</summary>
+
+**1. B.** Never rely on the model alone to stop: limits your code checks before every call are what end a runaway loop. (A) leaves the stop to the model, which is what failed; an instruction is not a limit; (C) `max_tokens` caps one response's length; it does nothing about how many turns the loop runs; (D) slows the runaway loop down without ever stopping it. *Domain 1, Agent Pattern Diagnosis. Read:* [21.8 What stops a loop that never finishes?](https://agentfactory.panaversity.org/building-ai-workers/agent-loop-by-hand/the-stops-you-add-yourself/)
+
+**2. D.** Sort every failure by whose fault it is before acting: fix your own, retry the service's. (A) a bad request stays bad, so every retry repeats the same mistake; (B) confuses a broken request with a refusal, which arrives as a normal 200 response; (C) a malformed request fails on any model; falling back hides a bug in your code. *Domain 2, Integration Resilience. Read:* [21.9 A call failed. Do I fix it, or try again?](https://agentfactory.panaversity.org/building-ai-workers/agent-loop-by-hand/when-the-loop-goes-wrong/)
+
+**3. A, C.** Overload and rate limits are the service's side and clear with time; a bad key or a spend limit doesn't. (B) a wrong or revoked key stays wrong, so it needs a person to fix the key file; (D) never retried: someone must raise the limit or wait for the period it names. *Domain 2, Integration Resilience. Read:* [21.9 A call failed. Do I fix it, or try again?](https://agentfactory.panaversity.org/building-ai-workers/agent-loop-by-hand/when-the-loop-goes-wrong/)
+
+**4. A.** Read the trace to see what ran, and check the answer separately; a confident report is not evidence. (B) the model has no memory of invoices it never fetched; the trace is the record of what ran; (C) assumes a tooling fault with no evidence, when a span is written for every call; (D) takes the model's report over the record of what really ran. *Domain 4, Failure-Mode Diagnosis. Read:* [21.10 How do I know which steps really ran?](https://agentfactory.panaversity.org/building-ai-workers/agent-loop-by-hand/reading-a-trace/)
+
+**5. D.** The cache matches an exact prefix, so whatever never changes must come first, and whatever changes per request after it. (A) a longer life can't help an entry whose prefix never matches twice; (B) moves text without fixing the order: what changes still sits before what doesn't; (C) too short a prefix can't be cached at all, and the changing date still comes first. *Domain 5, Cost Diagnosis and Optimization. Read:* [21.12 What does each call cost, and how do I pay less?](https://agentfactory.panaversity.org/building-ai-workers/agent-loop-by-hand/tokens-caching-and-what-a-call-costs/)
+
+**6. C.** Read the usage on every response, and count cached tokens at their own price. (A) batch pricing applies only to requests sent as a batch; (B) output tokens are billed, and at a higher rate than input, so this can't explain a lower bill; (D) usage is reported in tokens; the error is in which fields the code reads. *Domain 5, Cost Diagnosis and Optimization. Read:* [21.12 What does each call cost, and how do I pay less?](https://agentfactory.panaversity.org/building-ai-workers/agent-loop-by-hand/tokens-caching-and-what-a-call-costs/)
+
+**7. B.** Pin the model and everything around it, and change one pinned thing at a time behind the suite. (A) the alias still moves underneath the worker, and an instruction can't undo a model change; (C) any unpinned model can change; only a pin and a suite make the change visible; (D) sampling settings don't turn one model version into another. *Domain 2, Configuration and SDLC Integration. Read:* [21.13 How do I keep the loop working next month?](https://agentfactory.panaversity.org/building-ai-workers/agent-loop-by-hand/versions-models-and-keys/)
+
+**8. A.** A leaked key is revoked, not hidden, and each project gets its own key, kept out of git, with a spending limit. (B) leaves a leaked key valid and still shared by everyone; (C) the key stays in the history and still works until it is revoked; (D) anyone who already copied it can still use it, and the key keeps working. *Domain 7, API Key and Credential Handling. Read:* [21.13 How do I keep the loop working next month?](https://agentfactory.panaversity.org/building-ai-workers/agent-loop-by-hand/versions-models-and-keys/)
+
+**9. D.** A limit checked before every model call can stop the call that would cross it. (A) a monthly limit protects the month, not each run, and stops every worker when it trips; (B) still checks too late, so one large call can still overshoot by any amount; (C) the money is already spent, and nothing stops the long call. *Domain 1, Agent Pattern Diagnosis. Read:* [21.8 What stops a loop that never finishes?](https://agentfactory.panaversity.org/building-ai-workers/agent-loop-by-hand/the-stops-you-add-yourself/)
+
+**10. B.** Give every request a deadline and every run a time limit, alongside the turn limit and cost cap. (A) the model can't hurry a call that is stuck waiting on the network; (C) a faster model can still hang on a stalled connection; (D) turns don't measure time, so a hanging call still holds the batch. *Domain 2, Integration Resilience. Read:* [21.8 What stops a loop that never finishes?](https://agentfactory.panaversity.org/building-ai-workers/agent-loop-by-hand/the-stops-you-add-yourself/)
+
+</details>
+
 ## Submission checklist
 
 Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ Do not open a pull request to the bootcamp repo.
@@ -120,6 +221,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] Tests cover all six stop reasons and a retry with backoff
 - [ ] Every run has a dollar cap checked before every model call
 - [ ] `run.md` and `trace.png` show one real run, its cost and its request ids, and NOTES.md compares the cost with and without caching
+- [ ] **Practice questions:** you answered this step's ten practice questions on your own, without AI, and `NOTES.md` records your score and, for each miss, its domain and the book section you re-read
 - [ ] **[Decisions](../docs/design-calls.md):** the Decisions table in `NOTES.md` has this step's design call, marked Me, with the options you weighed and why, committed before the code that builds it, and every other choice that matters, with who decided it
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-02-done` and pushed

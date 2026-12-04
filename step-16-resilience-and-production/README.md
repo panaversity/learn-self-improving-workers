@@ -115,6 +115,107 @@ Extend my step 14 release script with a fault drill on the canary company, then 
 - The fault drill, under each fault
 - A release with an eval gate, a canary and a drill
 
+## Practice questions
+
+> 📝 **Practice in the CCDV-F 1.1 style.** Ten scenario questions, written like the exam's: each shows a developer's system at the moment something goes wrong, and says how many answers to choose. Answer on your own, without AI, in about two minutes each, then check all ten against the answers at the end. They were written for this bootcamp, not taken from the exam, and they aren't graded. Record your score in `NOTES.md` ([step 26](../step-26-know-the-exam/) brings the scores together), and for every miss read the section the answer names. A question marked *PCDV-F only* tests a part of the book that CCDV-F doesn't cover; Panaversity's PCDV-F does.
+
+**1.** A support app streams answers to the page and ends when `message_stop` arrives. Under heavy load, some answers stop part-way and are shown as complete; the stream had sent an `error` event saying the service was overloaded. What is the defect? *Choose one.*
+
+- **A.** It ignores errors that arrive mid-stream; handle an error at any point, and never show it as finished.
+- **B.** The page should wait for the whole answer before showing anything, so that errors are never seen.
+- **C.** The output limit is too low, so raise `max_tokens`, and long answers will finish before the load rises.
+- **D.** The handler should end on the first `content_block_stop`, which always arrives before any error event.
+
+**2.** A worker streams responses that contain tool calls. Its handler parses each `input_json_delta` chunk as JSON as soon as it arrives, and often throws parse errors. What should it do? *Choose one.*
+
+- **A.** Retry the request whenever a chunk fails to parse, until every chunk is valid JSON.
+- **B.** Join the chunks of a tool call's input, and parse them only when that content block ends.
+- **C.** Ask the model to send smaller tool inputs, so each chunk holds a complete object.
+- **D.** Turn streaming off for every request, since tool calls can't be streamed reliably.
+
+**3.** An app falls back to a smaller model on any error from the API. One bad request was retried on three models, and the fallback model, never run on the suite, gave wrong answers for a day. What is the correct policy? *Choose one.*
+
+- **A.** Fall back on every error, and log which model answered so the team can review the day afterwards.
+- **B.** Never fall back, and show the user an error for every failed call, so that nothing untested ever answers.
+- **C.** After the SDK's retries, fall back only on overload, a server error or a timeout, and only to a model the suite has run.
+- **D.** Fall back on every error, but to the largest model available, which is least likely to give wrong answers.
+
+**4.** At 9 a.m. every weekday, a payroll worker sends a sudden burst of requests and gets 429 errors with code `ramp_limit_exceeded`, though it is under its rate limit. Which TWO responses are right? *Choose two.*
+
+- **A.** Wait as the `retry-after` header says before trying again.
+- **B.** Treat it as a spend cap, stop all calls, and ask for a higher usage tier.
+- **C.** Fall back to a different model for the rest of the morning's work.
+- **D.** Grow the load gradually, at most one step a minute, instead of in one sudden burst.
+
+**5.** A team keeps one configuration file, with the model pin, for development, staging and production. A developer changes the pin to try a new model locally, and production starts using it that night. What should change? *Choose one.*
+
+- **A.** Read the model pin from an environment variable that each developer sets on their own laptop.
+- **B.** Lock the shared file so that only the team lead can edit it, for every environment at once.
+- **C.** Ask developers not to change the shared file without first telling the rest of the team about it.
+- **D.** Let each run read only the configuration written for it, with each environment's values pinned apart.
+
+**6.** A prompt change passes the suite on a developer's laptop and is deployed straight to production, where it breaks a client's invoices. What release practice was missing? *Choose one.*
+
+- **A.** A longer test on the laptop, running the whole suite three times before the change is deployed.
+- **B.** A message to the client before each change, asking them to watch their invoices closely that week.
+- **C.** Moving it through development, staging and production, with a gate and a proof at each, keeping the old version.
+- **D.** A rule that changes ship only on Fridays, so there is a weekend to fix any problems they cause.
+
+**7.** A team runs its Claude evaluation as a pull-request check, with the production API key in the workflow. Anyone can open a pull request from a fork. What is the risk, and the fix? *Choose one.*
+
+- **A.** None, since the key is stored as an encrypted secret and never appears in the workflow logs.
+- **B.** A pull request's code could misuse the key; give pull-request checks no key, beside the required suite.
+- **C.** The risk is cost, so cap the key's spending at a low amount each month and accept the rest.
+- **D.** The risk is speed, so run the check only on the main branch after each merge.
+
+**8.** A team has written a runbook for its worker's outages. How should they find out whether it works before a real outage? *Choose one.*
+
+- **A.** Cause faults on purpose in staging, such as overloads and timeouts, and follow the runbook to recover.
+- **B.** Ask a second team to read the runbook and say whether the steps look complete and clear.
+- **C.** Wait for the next real outage, and update the runbook with whatever goes wrong at that point.
+- **D.** Ask the model to review the runbook against its own knowledge of the platform's errors and limits.
+
+**9.** Claude must never run `npm run pay:live`, which sends real supplier payments, in any local Code tab session on this repository, however a prompt is worded. Which control actually enforces that? *Choose one.*
+
+- **A.** A `SessionStart` hook that prints a warning about live payments into every new session's context.
+- **B.** A `PostToolUse` hook on Bash that exits with code 2 when the command matches, and logs the attempt.
+- **C.** A `PreToolUse` hook in the committed `.claude/settings.json` that exits with code 2 on a match.
+- **D.** A line at the top of CLAUDE.md saying payments must never be run, repeated in each step's prompt.
+
+**10.** During an incident, a team can't tell which version of its prompt answered the failing requests, because the prompt was edited twice that day. What should every run record? *Choose one.*
+
+- **A.** Nothing extra; the team should stop editing prompts during working hours to avoid confusion.
+- **B.** The named prompt version and the pinned model id it ran with, so any answer can be traced to what produced it.
+- **C.** The time of each run, so the team can work out from the deploy log which prompt was live at that moment.
+- **D.** The full prompt text in every trace, so that the team can compare the text across the day's runs.
+
+### Answers
+
+<details>
+<summary>Open the answers only after you have answered all ten</summary>
+
+**1. A.** Stream text as it arrives, and handle an error at any point in the stream. (B) hides the defect and gives up streaming, without handling the error; (C) the stream failed on overload, not on the output limit; (D) that event closes one block, not the message, and errors can come later. *Domain 2, Integration Resilience. Read:* [21.11 How do I read an answer that arrives in pieces?](https://agentfactory.panaversity.org/building-ai-workers/agent-loop-by-hand/streaming/)
+
+**2. B.** Join a tool call's input and parse it only when its block ends. (A) each chunk is a fragment, so parsing one will keep failing; (C) chunk boundaries aren't the model's to choose; (D) tool calls stream fine when the input is joined before parsing. *Domain 2, Integration Resilience. Read:* [21.11 How do I read an answer that arrives in pieces?](https://agentfactory.panaversity.org/building-ai-workers/agent-loop-by-hand/streaming/)
+
+**3. C.** Move by the error's class: never retry a bad request; fall back only on overload, a server error or a timeout, to a model the suite ran. (A) keeps sending bad requests to untested models, and reviews later; (B) throws away a safe recovery for the service's own faults; (D) a bad request fails on any model, and an untested model is still untested. *Domain 2, Integration Resilience. Read:* [30.4 Errors by class: retry, fall back or fix](https://agentfactory.panaversity.org/building-ai-workers/shipping-claude-applications/errors-by-class/)
+
+**4. A, D.** A ramp limit follows a sharp rise in load: wait as `retry-after` says, then grow the load step by step. (B) a ramp limit is about how fast load rises, not about spend; (C) the limit is on your load, so another model doesn't fix it. *Domain 2, Integration Resilience. Read:* [30.4 Errors by class: retry, fall back or fix](https://agentfactory.panaversity.org/building-ai-workers/shipping-claude-applications/errors-by-class/)
+
+**5. D.** Let each run read only the configuration written for it; set every default that loads files to empty and pin what may change. (A) makes production depend on whoever set the variable last; (B) still lets one edit change all three environments together; (C) relies on a habit instead of separating the environments. *Domain 2, Configuration and SDLC Integration. Read:* [30.5 Configuration that travels](https://agentfactory.panaversity.org/building-ai-workers/shipping-claude-applications/configuration-that-travels/)
+
+**6. C.** Move one change column by column, with a gate between columns and a proof in every cell; keep the old version until production has run the new one. (A) still skips staging, where production's configuration is tested; (B) moves the testing onto the client; (D) timing doesn't replace a gate between environments. *Domain 2, Configuration and SDLC Integration. Read:* [30.6 One change, three environments](https://agentfactory.panaversity.org/building-ai-workers/shipping-claude-applications/one-change-three-environments/)
+
+**7. B.** Make the check required beside the suite, and give the pull request's checks no key. (A) a pull request's own code can use the key while the job runs; (C) limits spend but still hands a production key to strangers' code; (D) stops checking pull requests, which is what the check is for. *Domain 2, Configuration and SDLC Integration. Read:* [30.7 Claude in CI and the release pipeline](https://agentfactory.panaversity.org/building-ai-workers/shipping-claude-applications/claude-in-ci/)
+
+**8. A.** Faults are planned for by class; the way to know a recovery works is to cause the fault on purpose and run it. (B) reading is not recovering; gaps show up only when the steps are run; (C) learns during the incident the runbook exists to handle; (D) checks the text, not whether the team can recover. *Domain 2, Integration Resilience. Read:* [30.4 Errors by class: retry, fall back or fix](https://agentfactory.panaversity.org/building-ai-workers/shipping-claude-applications/errors-by-class/)
+
+**9. C.** A `PreToolUse` hook runs before the tool call, and exit code 2 blocks it with the hook's message shown to Claude; a hook is deterministic, an instruction is not. (Threads in a Claude project don't run repository hooks, so this covers local sessions.) Checked against Anthropic's docs in December 2026. (A) it warns once at the start and blocks nothing; (B) it runs after the command has already run; (D) CLAUDE.md is guidance the model reads, not enforcement. *Domain 3, Claude Code Customization and Extension. Read:* [28.5 Hooks as deterministic enforcement](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/hooks-as-deterministic-enforcement/)
+
+**10. B.** A prompt reaches production only as a named version, and the report says which version ran. (A) doesn't make any run traceable; (C) reconstructs the version by guesswork when it could be recorded; (D) stores bulky text instead of a version that can be looked up. *Domain 2, Configuration and SDLC Integration. Read:* [25.1 A prompt is code: versioned, reviewed and tested](https://agentfactory.panaversity.org/building-ai-workers/prompts-and-structured-output/a-prompt-is-code/)
+
+</details>
+
 ## Submission checklist
 
 Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ Do not open a pull request to the bootcamp repo.
@@ -128,6 +229,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] Tenant isolation: a fault at one company pauses only that company, and the cross-tenant suite passes
 - [ ] `eval-report.md`, `run.md` and `trace.png` show a run that recovered from a fault
 - [ ] **Project defence** recorded and linked in NOTES.md (milestone 4)
+- [ ] **Practice questions:** you answered this step's ten practice questions on your own, without AI, and `NOTES.md` records your score and, for each miss, its domain and the book section you re-read
 - [ ] **[Decisions](../docs/design-calls.md):** the Decisions table in `NOTES.md` has this step's design call, marked Me, with the options you weighed and why, committed before the code that builds it, and every other choice that matters, with who decided it
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-16-done` and pushed

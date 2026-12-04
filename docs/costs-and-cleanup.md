@@ -18,6 +18,7 @@ Unlike Part I, where the user's AI client paid for the model, the worker in this
 | Neon | 3 to 25 | Branches and storage beyond the Free plan | One branch per step from step 3, plus short-lived regression branches in step 19 that are deleted after each run |
 | GitHub Actions | 8 to 25 | Minutes beyond the free allowance, and the eval's model calls | Run the full eval on pushes to `main`, and a small subset on other branches |
 | Stripe | 23 to 25 | Nothing in test mode | Never use live keys |
+| Exam steps | 26 to 28 | Step 27's drills call the API; the sample exam and mocks are free. The CCDV-F exam fee itself ($125 per attempt) is paid at registration | Run each drill on the cheapest tier that shows the behaviour, with a hard cap on calls; no Workers, Managed Agents or Neon branches are needed |
 
 ## The eval is the biggest recurring cost
 

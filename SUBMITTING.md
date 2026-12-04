@@ -62,7 +62,9 @@ Tags are final. To fix something after tagging, commit the fix and add a new tag
 
 - Keep local values in `.env` (Node scripts) and `.dev.vars` (Workers), and deployed values in `wrangler secret put` and your Console workspace. The `.gitignore` already keeps them out of git.
 - Never commit an API key, a vault credential, a token or a connection string. Commit `.env.example` and `.dev.vars.example` with placeholders.
-- Never commit a trace or a transcript that holds a real person's data or a key. The bootcamp's data is made up, so keep it that way.
+- Never commit a trace or a transcript that holds a real person's data or a key. The bootcamp's data is made up, so keep it that way: use only synthetic companies, people and invoices. In the capstone, a client of your own may give you real records only if they are anonymised, with the client's written permission.
+- Turn on **secret scanning** and **push protection** for your fork (on GitHub, **Settings → Advanced Security**, or **Code security** on older pages), so GitHub blocks a push that contains a known kind of key. From step 8, your CI also runs a secret scan on every push.
+- Before you commit `run.md`, `trace.png` or `portal.png`, read or look at every line: no key, token, connection string, signed URL, real email address or real name. Redact anything else that identifies a person.
 - If you commit a secret by accident, **rotate it right away**. Deleting the commit isn't enough, because your fork is public.
 
 ## 8. Submit your work
@@ -97,7 +99,11 @@ Each step is graded out of 10, and passes at 7.
 
 **Automatic fail for the step:** any way for one company to reach another company's data, sessions or memory, or for a lesson learned from one company to reach another's; a governed action (a payment, a credit, a policy change) that can happen without the approval the step requires, or can happen twice; a committed secret that wasn't rotated; or code copied from another student.
 
-**Capstone (step 25)** is graded out of 20: the 10 points above, plus up to 10 more for every core requirement (3), justified extras kept simple (2), the eval results before and after learning (2), the client's acceptance tests in `CLIENT.md` (1), the pricing and unit economics (1) and the demo video (1). It passes at **14 of 20**, with at least 7 of the first 10. The capstone is complete only when `NOTES.md` also has the required-reading paragraph: after reading [Sell the work, not the software](https://agentfactory.panaversity.org/from-skills-to-income/sell-the-work-not-the-software/) and the three pages after it, which service you would sell first, to whom, and at what price per result. It earns no points, but a capstone without it is returned as incomplete.
+**Capstone (step 25)** is graded out of 20: the 10 points above, plus up to 10 more for every core requirement (3), justified extras kept simple (2), the eval results before and after learning (2), the client's acceptance tests in `CLIENT.md` (1), the pricing and unit economics (1) and the demo video (1). It passes at **14 of 20**, with at least 7 of the first 10. Each **Core** row of step 25's requirements table is also a pass-or-fail gate: a capstone missing any core requirement is returned as incomplete, whatever its score. The capstone is complete only when `NOTES.md` also has the required-reading paragraph: after reading [Sell the work, not the software](https://agentfactory.panaversity.org/from-skills-to-income/sell-the-work-not-the-software/) and the three pages after it, which service you would sell first, to whom, and at what price per result. It earns no points, but a capstone without it is returned as incomplete.
+
+**Practice questions (steps 1 to 25):** each step ends with ten questions in the CCDV-F 1.1 style. The grader checks that `NOTES.md` records your score and, for each miss, its domain and the book section you re-read. The score itself is never graded: an honest 5 of 10 with its misses followed up is worth more than a 10 nobody can explain.
+
+**Exam steps (26 to 28):** these prepare you for the CCDV-F exam and aren't graded out of 10. Each is **complete** when every item in its submission checklist is in your fork and its `step-NN-done` tag is pushed. They have no run evidence, no eval report and no defence. A step that contains a question from a sample exam or a mock (in a file, a note or a prompt you saved) is not complete: record only question numbers, domains and book sections.
 
 ## 10. Defend your project
 

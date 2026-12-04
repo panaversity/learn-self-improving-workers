@@ -116,6 +116,107 @@ Write INCIDENT.md: how an incident is declared, who does what, what customers ar
 - Pause and resume with no lost events and no repeated action
 - One game day, with its review
 
+## Practice questions
+
+> 📝 **Practice in the CCDV-F 1.1 style.** Ten scenario questions, written like the exam's: each shows a developer's system at the moment something goes wrong, and says how many answers to choose. Answer on your own, without AI, in about two minutes each, then check all ten against the answers at the end. They were written for this bootcamp, not taken from the exam, and they aren't graded. Record your score in `NOTES.md` ([step 26](../step-26-know-the-exam/) brings the scores together), and for every miss read the section the answer names. A question marked *PCDV-F only* tests a part of the book that CCDV-F doesn't cover; Panaversity's PCDV-F does.
+
+**1.** A payroll firm's worker has an alert that fires whenever CPU on its database goes above 80%. It fires most nights and nobody acts on it, yet last week clients waited six hours for answers without any alert. What should the team alert on instead? *Choose one.*
+
+- **A.** CPU at 95% instead of 80%, so the alert fires less often and people take it more seriously.
+- **B.** Every error the worker logs, so the team sees each problem the moment it first happens.
+- **C.** What clients feel, such as cases waiting past their promised time or an inbox that keeps growing.
+- **D.** The model provider's status page, since most slowdowns come from the model being overloaded.
+
+**2.** A service promises "95% of claims triaged within four business hours". This month it is at 93% with a week to go. Under an error-budget policy, what should the team do? *Choose one.*
+
+- **A.** Lower the promise to 90% for this month, so the service stays inside its objective.
+- **B.** Pause new feature work and put the team on reliability until the service is back within its objective.
+- **C.** Add more capacity at once and keep shipping features, since capacity fixes any slowdown.
+- **D.** Carry on with feature work, since 93% is close to 95% and most clients won't notice the gap.
+
+**3.** One client company's documents start failing in the worker because a supplier changed its file format overnight. Other companies are fine. What should the operator do first? *Choose one.*
+
+- **A.** Pause that one company's runs while its inbox keeps collecting events, then drain it in order once fixed.
+- **B.** Let the runs keep failing and retrying, since the retries will succeed once the fix is deployed.
+- **C.** Stop the worker for every company until the format problem is understood and fixed.
+- **D.** Delete that company's waiting events, so failed runs stop piling up while the fix is made.
+
+**4.** A worker's calls to the model API sometimes fail. Which two error types should the worker retry with backoff? *Choose two.* *Choose two.*
+
+- **A.** An invalid-request error saying a parameter is wrong.
+- **B.** An authentication error saying the API key is invalid.
+- **C.** A rate-limit error saying too many requests were sent.
+- **D.** An overloaded error saying the service is busy right now.
+
+**5.** After an outage, a team writes a review that names the engineer who deployed the bad change and recommends they take more care. Two months later a similar outage happens. What should the review have done? *Choose one.*
+
+- **A.** Recommended that only senior engineers may deploy, since a senior engineer would not have made the mistake.
+- **B.** Kept the review private to the managers, so the engineer is not embarrassed in front of the team.
+- **C.** Named every person involved, not only the engineer, so everyone shares the responsibility.
+- **D.** Found the gap in the system that let the change through, and fixed that, without blaming a person.
+
+**6.** A team's dead-letter queue has held 40 messages for three days. Nobody noticed, and 40 clients are waiting for answers. What should the operating plan include? *Choose one.*
+
+- **A.** An alert whenever the dead-letter queue isn't empty, with a runbook step to inspect and replay it.
+- **B.** More retries before a message is dead-lettered, so fewer messages reach the queue at all.
+- **C.** A longer retention time on the dead-letter queue, so the messages are not lost before someone looks.
+- **D.** A weekly report of the queue's size, sent to the team every Monday morning.
+
+**7.** A support lead asks why the worker's measured triage time looks fine while clients complain of slow answers. The time is measured from when a run starts to when it finishes. What is wrong with the measure? *Choose one.*
+
+- **A.** It is averaged wrongly: the team should report the mean of all runs instead of the median.
+- **B.** It starts too late: the clock should start when the event arrives in the inbox, not when a run picks it up.
+- **C.** It is too precise: triage time should be rounded to the nearest hour, so small changes don't confuse people.
+- **D.** It should use the model's own timing: the API's latency field is a better measure of triage time.
+
+**8.** A provider runs a game day, injecting faults into a staging copy of its worker. Which outcome shows the game day was worth running? *Choose one.*
+
+- **A.** A recording of the day for training, kept on file until a real incident happens.
+- **B.** A list of faults the team chose not to inject, because they might have broken staging.
+- **C.** A gap found in the runbook or alerts, written up and fixed before a real incident finds it.
+- **D.** Every injected fault handled perfectly, so the team can stop running game days.
+
+**9.** A company's users ask the provider during an outage "is it just us?". Support answers each email by hand and falls behind. What should the provider have in place? *Choose one.*
+
+- **A.** A status page per company, updated from the incident record, showing what is affected and what is next.
+- **B.** A shared email address for outage questions, answered by a larger team during an incident.
+- **C.** A message from the worker itself to every user, sent as soon as any run fails anywhere.
+- **D.** A rule that support never confirms an outage until it is fully fixed, to avoid alarming users.
+
+**10.** A company is about to reach its monthly model budget on day 20 because of a spike in documents. What should the service do? *Choose one.*
+
+- **A.** Switch the company to the cheapest model for the rest of the month without saying so.
+- **B.** Warn the operator and the company early, then follow the plan's agreed rule at the limit.
+- **C.** Keep running past the budget silently, and add the extra cost to next month's invoice.
+- **D.** Stop all runs for the company the moment it hits the limit, without telling anyone.
+
+### Answers
+
+<details>
+<summary>Open the answers only after you have answered all ten</summary>
+
+**1. C.** Symptom alerts watch what the customer feels; causes are found once a symptom says something is wrong. (A) still a cause deep in the stack, and it missed the slow answers; (B) floods people with noise, most of which clients never feel; (D) one possible cause, and it misses every other reason clients wait. *Domain 4, Failure-Mode Diagnosis. Read:* [24.6 Metrics you can defend](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/metrics-you-can-defend/)
+
+**2. B.** An error budget turns an objective into a decision: once the budget is spent, reliability work comes before new features. (A) moving the target hides the miss instead of fixing it; (C) the cause may not be capacity, and features keep adding risk; (D) the budget is spent; that is the signal to stop and fix. *Domain 4, Evaluation Design. Read:* [24.6 Metrics you can defend](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/metrics-you-can-defend/)
+
+**3. A.** A per-company pause stops new runs for one tenant without losing events; resume drains its inbox in order. (B) retries burn money and may act on bad reads in the meantime; (C) an outage for every company to protect one; (D) deleting events loses work the client is owed. *Domain 2, Integration Resilience. Read:* [31.12 What can go wrong](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/what-can-go-wrong/)
+
+**4. C, D.** Errors by class: transient ones (rate limits, overload) are retried with backoff; fix-it errors (bad key, bad request) are not. (A) the request must be fixed; resending it changes nothing; (B) retrying a bad key fails the same way every time. *Domain 2, Integration Resilience. Read:* [30.4 Errors by class: retry, fall back or fix](https://agentfactory.panaversity.org/building-ai-workers/shipping-claude-applications/errors-by-class/)
+
+**5. D.** A blameless review asks what in the system allowed the failure and fixes that, so the next person can't make the same mistake. (A) seniority does not close the gap that let the change through; (B) privacy does not fix the system, and others can't learn from it; (C) more names still fixes no part of the system. *Domain 4, Failure-Mode Diagnosis. Read:* [24.9 Recovering by cause, not symptom](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/recovering-by-cause/)
+
+**6. A.** A dead-letter queue is a list of clients waiting; it should never be silently non-empty. (B) a message that fails for a real reason still lands there, later; (C) keeping them longer still leaves clients waiting unseen; (D) three days of waiting is already too long for a weekly report. *Domain 2, Integration Resilience. Read:* [30.4 Errors by class: retry, fall back or fix](https://agentfactory.panaversity.org/building-ai-workers/shipping-claude-applications/errors-by-class/)
+
+**7. B.** A service level is measured from the client's side: from the event's arrival, using the case record and the inbox. (A) the mean of the wrong interval is still the wrong interval; (C) rounding hides the delay instead of measuring it; (D) model latency is one part of the run, not the client's wait. *Domain 4, Evaluation Design. Read:* [24.1 From a quality goal to a measure](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/from-a-quality-goal-to-a-measure/)
+
+**8. C.** A game day rehearses an incident on purpose, so gaps in alerts, runbooks and the system are found and fixed calmly. (A) a recording without fixes changes nothing; (B) skipping the hard faults leaves the riskiest gaps unknown; (D) one clean run does not prove the next change is safe. *Domain 4, Failure-Mode Diagnosis. Read:* [24.9 Recovering by cause, not symptom](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/recovering-by-cause/)
+
+**9. A.** Incidents are communicated from the incident record, once, to everyone affected, on a page they can check. (B) still one answer per email, and slower the bigger the outage; (C) a run failure is not an incident, and the message is noise; (D) silence makes users ask more, and they lose trust. *Domain 2, Application Boundary and Surface Behavior. Read:* [23.12 Who may watch a run in the browser?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/the-portals-own-pages/)
+
+**10. B.** A budget is part of the service: near-limit alerts, and a stated rule at the limit that the company agreed to in advance. (A) quality may drop without anyone knowing or agreeing; (C) a surprise bill breaks the plan the company agreed to; (D) cases stop silently and clients wait without knowing why. *Domain 5, Cost Diagnosis and Optimization. Read:* [29.9 Token budgets, and quantifying a saving](https://agentfactory.panaversity.org/building-ai-workers/model-selection-and-cost/token-budgets-and-a-saving/)
+
+</details>
+
 ## Submission checklist
 
 Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ Do not open a pull request to the bootcamp repo.
@@ -129,6 +230,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] `INCIDENT.md` holds the incident process and a blameless review of your game day
 - [ ] Tenant isolation: service levels, alerts, pauses and status are per company, a company's users see only their own status, and the cross-tenant suite passes
 - [ ] `eval-report.md`, `run.md`, `trace.png` and `portal.png` show the game day and the status page
+- [ ] **Practice questions:** you answered this step's ten practice questions on your own, without AI, and `NOTES.md` records your score and, for each miss, its domain and the book section you re-read
 - [ ] **[Decisions](../docs/design-calls.md):** the Decisions table in `NOTES.md` has this step's design call, marked Me, with the options you weighed and why, committed before the code that builds it, and every other choice that matters, with who decided it
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-22-done` and pushed

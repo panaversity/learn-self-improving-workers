@@ -112,6 +112,107 @@ Run the golden set through the PaymentRun Workflow and compare it with step 10's
 - The golden set, through the Workflow, compared with step 10
 - A Workflow step that fails and retries without settling an invoice twice
 
+## Practice questions
+
+> 📝 **Practice in the CCDV-F 1.1 style.** Ten scenario questions, written like the exam's: each shows a developer's system at the moment something goes wrong, and says how many answers to choose. Answer on your own, without AI, in about two minutes each, then check all ten against the answers at the end. They were written for this bootcamp, not taken from the exam, and they aren't graded. Record your score in `NOTES.md` ([step 26](../step-26-know-the-exam/) brings the scores together), and for every miss read the section the answer names. A question marked *PCDV-F only* tests a part of the book that CCDV-F doesn't cover; Panaversity's PCDV-F does.
+
+**1.** A lender processes mortgage files in fixed steps: check identity, pull the credit file, compute ratios by formula, and file the result. About one file in twenty has an exception that needs open-ended investigation. Which architecture fits? *Choose one.*
+
+- **A.** A workflow in code for the fixed steps, and an agent only for exceptions, with its own stop, boundary and check.
+- **B.** A workflow for every file, with each exception sent back to the start of the workflow until it passes.
+- **C.** One agent per step, coordinated by an orchestrator agent that decides the order for each file.
+- **D.** One agent for every file, so that the same design handles both the usual files and the exceptions.
+
+**2.** A help desk sends each ticket to one of three handlers written in code. A model reads the ticket and picks one of the three by name. A colleague calls this an agent. What is it? *Choose one.*
+
+- **A.** An agent: any design in which a model makes a decision is an agent, whatever the code does next.
+- **B.** A multi-agent system, because each of the three handlers counts as a separate agent in the design.
+- **C.** A workflow: the model chooses among arrows the code already drew, so no agent loop is needed.
+- **D.** An agent: the ticket text varies, and varied input means the next step can't be known in advance.
+
+**3.** A team splits its document-review agent into an orchestrator and five subagents. Cost per document rises fourfold, and accuracy on the golden set is unchanged. What should they do? *Choose one.*
+
+- **A.** Add a sixth subagent to check the other five, which should raise accuracy to justify the cost.
+- **B.** Move every subagent to a smaller model, so the split costs the same as the single agent did.
+- **C.** Keep all five, since splitting work across subagents is good design whatever the measurements say.
+- **D.** Keep a subagent only where a measurement shows it is worth its cost, and fold the rest back.
+
+**4.** An orchestrator hands each supplier dispute to a subagent. The subagents keep approving price differences above the company's 2 percent tolerance, which is in the orchestrator's system prompt. What is the fix? *Choose one.*
+
+- **A.** Run the subagents on the orchestrator's model, so that they share what the orchestrator already knows.
+- **B.** Put every rule the subagent needs, the tolerance included, in its own definition, and read its brief in the trace.
+- **C.** Ask the orchestrator to remind each subagent of the tolerance in the middle of its task.
+- **D.** Review every dispute the subagents approve, and reverse the ones above the tolerance later on by hand.
+
+**5.** A research orchestrator's subagents each return their full working transcripts. After a few subagents, the orchestrator's context is full, and its final report drops findings. What should the subagents return? *Choose one.*
+
+- **A.** The full transcript, but compressed, so that the orchestrator can rebuild the details when needed.
+- **B.** The transcript of only the last five turns, since that is where the subagent's conclusions are.
+- **C.** Nothing, while writing their findings to a shared file the orchestrator reads only at the very end.
+- **D.** A short answer in a fixed form that code can test against the subagent's own tool results.
+
+**6.** A worker must strip patient identifiers from each tool result before the next model call sees it. The team plans to run it on a managed runtime that lets their code act only between sessions. What is the issue? *Choose one.*
+
+- **A.** The issue is speed, so the redaction should be moved into the system prompt as an instruction.
+- **B.** A step between model calls needs a runtime where your code runs there; one between sessions fits any.
+- **C.** There is no issue, since the identifiers can be removed from the session's transcript after it ends.
+- **D.** The issue is cost, so the team should batch all the redaction into one pass at the end of the day.
+
+**7.** In a claims system, a triage agent passes a disputed claim to a review agent, which passes it back as "needs triage", over and over until the budget runs out. What is the right diagnosis and fix? *Choose one.*
+
+- **A.** Name the failure, find where it began, and give that hand-off one owner and a stop, written in code.
+- **B.** Merge both agents into one larger agent, so there is nobody else to hand the claim back to.
+- **C.** Give both agents a larger budget, so that one of them eventually resolves the claim on its own.
+- **D.** Ask both agents in their prompts to try not to send claims back to the other agent.
+
+**8.** You run two Code tab sessions on one repository at once: one builds the orchestrator, the other a subagent's tools. Both need the git-ignored `.env` file. Which two steps keep them apart and both working? *Choose two.*
+
+- **A.** Run both in the same folder, giving each a different branch name in its first prompt.
+- **B.** Commit `.env`, so every worktree gets it from Git like any other file.
+- **C.** List `.env` in `.worktreeinclude`, so each new worktree gets a copy.
+- **D.** Turn on a worktree for each session, so each one edits its own checkout.
+
+**9.** A payment run built as an agent costs $0.40 per invoice. A version with the fixed steps in code and one model call, for the line-matching judgment, costs $0.03, with the same golden-set score. What does this show? *Choose one.*
+
+- **A.** Fixed steps belong in code; the cheaper design gives the same measured result at a fraction of the cost.
+- **B.** The agent is better value, since it can adapt to new kinds of invoice that the workflow will miss.
+- **C.** The cost gap comes from the model tier, so the agent should move to the same tier as the workflow.
+- **D.** The golden set is too easy, so the team should ignore the comparison until a harder set exists.
+
+**10.** Three parallel subagents each update the same case record when they finish. Some updates overwrite others, and the record ends up missing findings. What is the best design? *Choose one.*
+
+- **A.** Run the subagents one after another, so their writes are always in order.
+- **B.** Let subagents only return their answers, and have the orchestrator alone write the record.
+- **C.** Let each subagent write, but have them retry whenever they detect an overwrite.
+- **D.** Give each subagent its own copy of the record, and merge the copies once a week.
+
+### Answers
+
+<details>
+<summary>Open the answers only after you have answered all ten</summary>
+
+**1. A.** Ask, for each step, who decides what happens next; code decides fixed steps, and only open-ended steps need an agent. (B) loops the exceptions through steps that can't resolve them; (C) turns a fixed order into model decisions at every step; (D) hands fixed, auditable steps to a model that may vary them, at higher cost. *Domain 1, Architecture and Runtime Selection. Read:* [27.1 Workflow or agent](https://agentfactory.panaversity.org/building-ai-workers/agent-architecture/workflow-or-agent/)
+
+**2. C.** In a workflow, a model's answer may choose among the arrows your code drew; drawing a new arrow is an agent's job. (A) a model choosing among fixed paths is routing, a workflow pattern; (B) the handlers are code, not agents; (D) the next step is always one of three known handlers. *Domain 1, Architecture and Runtime Selection. Read:* [27.2 Workflow patterns](https://agentfactory.panaversity.org/building-ai-workers/agent-architecture/workflow-patterns/)
+
+**3. D.** Let the model split work only inside limits your code holds, and keep a subagent only when a measurement says it is worth its cost. (A) adds cost again without evidence it helps; (B) changes quality to rescue a split that added nothing; (C) design choices are kept for what they measurably add. *Domain 1, Architecture and Runtime Selection. Read:* [27.3 An orchestrator and its subagents](https://agentfactory.panaversity.org/building-ai-workers/agent-architecture/an-orchestrator-and-its-subagents/)
+
+**4. B.** A subagent sees only its own window: fix what you can in its definition, and read the brief it got in the trace. (A) models share nothing; a subagent sees only what it is given; (C) leaves a required rule to the orchestrator's memory on each hand-off; (D) fixes the damage afterwards instead of giving the subagent the rule. *Domain 1, Agent Pattern Diagnosis. Read:* [27.4 What a subagent gets, and what it hands back](https://agentfactory.panaversity.org/building-ai-workers/agent-architecture/what-a-subagent-gets/)
+
+**5. D.** Ask a subagent for a short answer, in a form code can test against its own tool results. (A) still sends far more than the orchestrator needs to decide; (B) cuts on position, not on what the orchestrator needs; (C) hides findings from the steps that need them, with no check on what was found. *Domain 6, Context Management for Long-Running Sessions. Read:* [27.4 What a subagent gets, and what it hands back](https://agentfactory.panaversity.org/building-ai-workers/agent-architecture/what-a-subagent-gets/)
+
+**6. B.** Choose where the loop runs by the steps your table gives to code: between sessions fits any runtime; between model calls needs your own. (A) an instruction to ignore data is not a redaction; (C) by then the model has already read them; (D) the identifiers have reached the model long before the batch runs. *Domain 1, Architecture and Runtime Selection. Read:* [27.5 Where it runs](https://agentfactory.panaversity.org/building-ai-workers/agent-architecture/where-it-runs/)
+
+**7. A.** Name the failure, find where it began, then find the step with no owner or the wrong value, and correct it in code. (B) hides the missing owner instead of naming it; (C) feeds the loop instead of breaking it; (D) leaves the cycle to the models' discretion. *Domain 1, Agent Pattern Diagnosis. Read:* [27.6 Diagnosing a misbehaving agent](https://agentfactory.panaversity.org/building-ai-workers/agent-architecture/diagnosing-a-misbehaving-agent/)
+
+**8. C, D.** Each worktree is a separate checkout under `.claude/worktrees/`; git-ignored files are not copied unless `.worktreeinclude` lists them. Checked against Anthropic's docs in December 2026. (A) one folder is one checkout, so both still edit the same files; (B) puts secrets into Git history. *Domain 3, Claude Code Operation. Read:* [12.6 Many sessions at once: a coordinator, threads and side chats](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/many-sessions/)
+
+**9. A.** Make the fixed parts fixed, and count the cost of each design on the same suite. (B) no measurement shows that gain, and the golden set scores the same; (C) the gap comes from many model calls doing work code can do; (D) dismisses the only measurement they have. *Domain 5, Cost Diagnosis and Optimization. Read:* [31.10 Build it in order, and count the cost](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/build-it-in-order-and-count-the-cost/)
+
+**10. B.** A subagent hands back an answer; one writer per record keeps shared state whole. (A) gives up the parallel work instead of fixing who writes; (C) keeps three writers racing on one record; (D) leaves the record wrong for a week, then merges conflicts by hand. *Domain 1, Agent Pattern Diagnosis. Read:* [27.4 What a subagent gets, and what it hands back](https://agentfactory.panaversity.org/building-ai-workers/agent-architecture/what-a-subagent-gets/)
+
+</details>
+
 ## Submission checklist
 
 Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ Do not open a pull request to the bootcamp repo.
@@ -125,6 +226,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] Tenant isolation: every Workflow run and subagent call carries the tenant envelope, and the cross-tenant suite passes
 - [ ] `run.md` and `trace.png` show one payment run, with the Workflow's steps and the agent's session
 - [ ] **Project defence** recorded and linked in NOTES.md (milestone 3)
+- [ ] **Practice questions:** you answered this step's ten practice questions on your own, without AI, and `NOTES.md` records your score and, for each miss, its domain and the book section you re-read
 - [ ] **[Decisions](../docs/design-calls.md):** the Decisions table in `NOTES.md` has this step's design call, marked Me, with the options you weighed and why, committed before the code that builds it, and every other choice that matters, with who decided it
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-11-done` and pushed

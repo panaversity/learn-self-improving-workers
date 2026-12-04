@@ -3,11 +3,8 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.png">
-  <img src="assets/hero-light.png" alt="Build and Sell Self-Improving AI Workers, the CCDV-F Bootcamp Part II, under development: supplier invoices, clerk answers and timers reach a hosted AI worker on Claude Managed Agents, which acts through an action layer and records every step in a case record, while a weekly dreaming loop proposes lessons that must pass a regression run and an approval before a new memory version is published" width="100%">
+  <img src="assets/hero-light.png" alt="Build and Sell Self-Improving AI Workers, the CCDV-F Bootcamp Part II: supplier invoices, clerk answers and timers reach a hosted AI worker on Claude Managed Agents, which acts through an action layer and records every step in a case record, while a weekly dreaming loop proposes lessons that must pass a regression run and an approval before a new memory version is published" width="100%">
 </picture>
-
-> [!WARNING]
-> **🚧 This bootcamp is under development.** The steps, prompts and checklists are being written and reviewed, and they may still change, be renumbered or be split. You can read ahead and try the early steps, but don't submit work for grading until this notice is removed. Watch or star the repo to hear when it is ready, and [create an issue](https://github.com/panaversity/learn-self-improving-workers/issues) if something doesn't work.
 
 Welcome back! If you finished [Build and Sell MCP Apps: The CCDV-F Bootcamp Part I](https://github.com/panaversity/learn-mcp), you can build a signed-in, multi-tenant MCP server that clients pay for. Now you build the worker that uses it. In this bootcamp you build an **AI Worker** that does a real job for many companies, runs on its own schedule, gets measurably better at the job every week, and never trusts a lesson nobody has tested. Then you learn to **sell the work it does**, not the software.
 
@@ -21,7 +18,7 @@ This bootcamp is the hands-on companion to the book [The AI Agent Factory, Secon
 ## Why this bootcamp
 
 - **A hands-on way of learning.** You read the concepts in the book, then build them into one real worker, one small step at a time. By the end, everything you know, you have built yourself.
-- **Hands-on preparation for CCDV-F.** Part I practised the exam's MCP, security and evaluation objectives. This part practises the rest: the agent loop, agent SDKs, hosted agents, evaluation, prompts and structured output, context engineering, agent architecture, guardrails, cost and shipping. The [CCDV-F skills map](docs/ccdv-f-skills-map.md) shows which step practises which objective, and what to study in the book besides.
+- **Hands-on preparation for CCDV-F.** Part I practised the exam's MCP, security and evaluation objectives. This part practises the rest: the agent loop, agent SDKs, hosted agents, evaluation, prompts and structured output, context engineering, agent architecture, guardrails, cost and shipping. The [CCDV-F skills map](docs/ccdv-f-skills-map.md) shows which step practises which objective, and what to study in the book besides. Every step from 1 to 25 ends with ten practice questions in the style of the CCDV-F 1.1 exam guide, with the answers explained, and steps 26 to 28 prepare you for the exam itself: they map the guide's 24 objectives to your own work, revise your weakest domains, and end with two full-length practice exams (Mock A and Mock B, 70 questions in 120 minutes each) and a readiness gate before you book. If you did Part I's exam steps (22 to 24), which prepare you for PCDV-F Exam 3, these steps start from that work: Part I's blueprint and Connector sittings carry over, and the mocks here are new. The practice questions and mocks were written for this bootcamp by Claude and checked against the book, but an exam expert has not yet reviewed them.
 - **The second of the book's two products.** The book teaches two products: **MCP Apps** (Part I) and **AI Workers that improve themselves** (this bootcamp). Chapter 31, which this bootcamp ends on, is the capstone of Part III, and Panaversity's own exam questions cover it, because CCDV-F does not. Built on one core you own, the two products together make a **[Universal AI Application](https://github.com/panaversity/learn-ai-native-startup/blob/main/docs/universal-ai-application.md)**: a product that works inside Claude, ChatGPT and other AI apps and on its own. Part I built its MCP Apps face, this bootcamp builds its AI Worker face, and [The AI-Native Founders Academy](https://github.com/panaversity/learn-ai-native-startup) builds both as one startup's product.
 - **Sell the work, not the software.** A worker that holds a job can be sold by the job done: per invoice closed, per claim filed, per file reconciled. The last milestone turns your worker into a service a client pays for by the outcome, with the accountability that comes with it.
 - **Part of the FDE 2027 Master Plan.** It is one piece of [The FDE 2027 Master Plan](https://agentfactory.panaversity.org/fde-2027-master-plan/), which trains Forward Deployed Engineers and the next generation of AI startup founders.
@@ -38,6 +35,7 @@ This bootcamp is the hands-on companion to the book [The AI Agent Factory, Secon
 | A tool-selection eval set | A golden set, a checked judge and a regression run before every lesson | 8, 19 |
 | Tests, observability and a production deploy | Fault drills, a production release, a review desk and service levels | 16, 21, 22 |
 | Stripe plans and usage limits | Pricing by outcome, metered per company | 23 |
+| Exam steps 22 to 24: blueprint, practice scores, Connector sittings and mocks | Your starting point for CCDV-F: the blueprint's "Part II" rows filled in, no Connector re-sit if you met Part I's gate, and two new mocks | 26, 28 |
 
 ## Desired outcomes
 
@@ -95,7 +93,7 @@ The stack is Part I's **Agent Factory Stack** (TypeScript, Cloudflare, Better Au
 | Memory | Versioned Markdown files, mounted read-only; the dream's proposals go to a separate store |
 | Payments | [Stripe](https://docs.stripe.com/) in test mode (step 23) |
 
-**Claude first, other models allowed.** CCDV-F is a Claude exam, so the steps are written for Claude, and Claude is the closer match to the exam. You may run the worker on another model, such as a free AI API when you are on a budget, as long as the step's design, limits, records and tests stay the same; say which model you used in `NOTES.md`. Where the book's labs move the same build to OpenAI or an open model, the step offers that port as an optional extra.
+**Claude first, other models allowed.** CCDV-F is a Claude exam, so the steps are written for Claude, and Claude is the closer match to the exam. You may run the worker on another model, such as a free AI API when you are on a budget, as long as the step's design, limits, records and tests stay the same; say which model you used in `NOTES.md`. Know what each route gives you. On another model you practise the same engineering, and it counts fully for this bootcamp's grade, but you don't get the hands-on Claude Agent SDK and Managed Agents work that CCDV-F tests. If you take the zero-cost route and plan to sit CCDV-F, run at least steps 4 and 5 on Claude, under your workspace's spending limit, or build step 27's drills against the real Claude API before you book. The $0 covers building, not the exam fee or what a deployed service costs once real clients use it. Where the book's labs move the same build to OpenAI or an open model, the step offers that port as an optional extra.
 
 ## Getting started
 
@@ -142,38 +140,43 @@ This bootcamp follows the **[Panaversity AI Method](docs/panaversity-ai-method.m
 
 Each step lives in its own numbered folder and starts from a copy of the step before. There is no starter or solution code: **you write the code yourself**, with Claude, in your own fork.
 
-**While the bootcamp is under development,** "Ready to build" means a step's instructions are drafted in full, not that they are final. **What "Ready to build" means.** A step's learning instructions are complete: what to build, the book lessons, the prompts and the submission checklist. It does not mean a reference implementation has been independently built and tested. If a prompt or a link doesn't work as written, [create an issue](https://github.com/panaversity/learn-self-improving-workers/issues) and sync your fork to pick up fixes.
+**What "Ready to build" means.** A step's learning instructions are complete: what to build, the book lessons, the prompts and the submission checklist. It does not mean a reference implementation has been independently built and tested. If a prompt or a link doesn't work as written, [create an issue](https://github.com/panaversity/learn-self-improving-workers/issues) and sync your fork to pick up fixes.
 
 Start with **Step 00: Are You Ready? Readiness Check**. If you pass its checks, go straight to step 1.
 
-| Step | Directory | Topic | Book | Instructions |
-| --- | --- | --- | --- | --- |
-| 0 | [`step-00-readiness-check/`](step-00-readiness-check/) | Are you ready? Part I skills, a Console workspace with a spending limit, reading a trace. Not graded | | ✅ Ready to build |
-| 1 | [`step-01-agent-loop-by-hand/`](step-01-agent-loop-by-hand/) | The agent loop by hand: call, keep, check, run and return, on the Claude Messages API | Ch 21 | ✅ Ready to build |
-| 2 | [`step-02-stops-failures-and-traces/`](step-02-stops-failures-and-traces/) | Stops, failures and traces: turn, cost and time limits, retry or fix, a span for every call, and what each call costs | Ch 21 | ✅ Ready to build |
-| 3 | [`step-03-connector-as-hands/`](step-03-connector-as-hands/) | The connector as the worker's hands: read-only lookups through your Part I MCP server | Ch 21, 17 | ✅ Ready to build |
-| 4 | [`step-04-agent-sdk/`](step-04-agent-sdk/) | The same worker on the Claude Agent SDK: what it takes over, permissions, and approvals that pause and resume | Ch 22 | ✅ Ready to build |
-| 5 | [`step-05-hosted-worker/`](step-05-hosted-worker/) | A hosted worker on Claude Managed Agents: agent and environment as reviewed files, a budget on every run, a sandbox allow list | Ch 23 | ✅ Ready to build |
-| 6 | [`step-06-identities-and-vaults/`](step-06-identities-and-vaults/) | Three identities and a vault per person: one session, one person, one company, proved by a session matrix | Ch 23 | ✅ Ready to build |
-| 7 | [`step-07-schedules-webhooks-and-loops/`](step-07-schedules-webhooks-and-loops/) | Schedules, webhooks and the outer loop: the morning run, checked events, a refused refresh | Ch 23 | ✅ Ready to build |
-| 8 | [`step-08-golden-sets-and-judges/`](step-08-golden-sets-and-judges/) | Evaluating the worker: a golden set, a judge checked against people, and failures named by cause | Ch 24 | ✅ Ready to build |
-| 9 | [`step-09-prompts-and-structured-output/`](step-09-prompts-and-structured-output/) | Prompts as tested code, and output a program can trust | Ch 25 | ✅ Ready to build |
-| 10 | [`step-10-context-engineering/`](step-10-context-engineering/) | Context engineering: the right facts in view across a long run | Ch 26 | ✅ Ready to build |
-| 11 | [`step-11-workflows-agents-subagents/`](step-11-workflows-agents-subagents/) | Workflows, agents and subagents: a fixed payment run, an agent for the exceptions | Ch 27 | ✅ Ready to build |
-| 12 | [`step-12-action-layer/`](step-12-action-layer/) | The action layer: governed actions with idempotency keys, a ledger and an outbox, approvals as rows, and an append-only case record | Ch 28 | ✅ Ready to build |
-| 13 | [`step-13-guardrails-and-injection/`](step-13-guardrails-and-injection/) | Guardrails and prompt injection: defence in layers, untrusted-text marking, an injection set from supplier documents, and a red team | Ch 28 | ✅ Ready to build |
-| 14 | [`step-14-cost-and-release-planning/`](step-14-cost-and-release-planning/) | Model selection, cost per invoice, a budget per company, and a release that an eval run must pass | Ch 29 | ✅ Ready to build |
-| 15 | [`step-15-files-in/`](step-15-files-in/) | Invoices as files: PDFs and scans stored in R2, read with a confidence per field, duplicates caught by hash | Ch 30 | ✅ Ready to build |
-| 16 | [`step-16-resilience-and-production/`](step-16-resilience-and-production/) | Resilience and the production release: faults on purpose, a fault drill, a runbook, and a canary release | Ch 30 | ✅ Ready to build |
-| 17 | [`step-17-versioned-memory/`](step-17-versioned-memory/) | Memory in four layers: versioned, read-only per run, per company, with a flag tool | Ch 31 | ✅ Ready to build |
-| 18 | [`step-18-dreaming/`](step-18-dreaming/) | Dreaming: a second loop that reads past runs and proposes lessons to a separate store | Ch 31 | ✅ Ready to build |
-| 19 | [`step-19-promotion-protocol/`](step-19-promotion-protocol/) | The promotion protocol: evidence, a policy check, a regression run on a Neon branch, tiers by risk, approval, publish and roll back | Ch 31 | ✅ Ready to build |
-| 20 | [`step-20-always-on-worker/`](step-20-always-on-worker/) | The always-on worker: a job definition, an event inbox, one writer per case, never act twice, and the cost of learning | Ch 31 | ✅ Ready to build |
-| 21 | [`step-21-the-review-desk/`](step-21-the-review-desk/) | The review desk: a sampled review of closed invoices, corrections that feed the dream, and error rates a customer can trust | Ch 31 | ✅ Ready to build |
-| 22 | [`step-22-operate-the-service/`](step-22-operate-the-service/) | Operate the service: service levels from the case record, alerts, pausing a company, incidents and a game day | Ch 30, 31 | ✅ Ready to build |
-| 23 | [`step-23-price-the-outcome/`](step-23-price-the-outcome/) | Price the outcome: metering per invoice closed, per company, in Stripe test mode, with disputes, credits and a weekly client report | From Skills to Income | ✅ Ready to build |
-| 24 | [`step-24-pilot-for-a-new-company/`](step-24-pilot-for-a-new-company/) | A pilot for a new company: onboard it, build its golden set, and report accuracy, cost and margin | All | ✅ Ready to build |
-| 25 | [`step-25-capstone-self-improving-worker/`](step-25-capstone-self-improving-worker/) | Capstone: a self-improving worker for a job you choose, sold as work | All | ✅ Ready to build |
+| Step | Directory | Topic | Book | Hours | Instructions |
+| --- | --- | --- | --- | --- | --- |
+| 0 | [`step-00-readiness-check/`](step-00-readiness-check/) | Are you ready? Part I skills, a Console workspace with a spending limit, reading a trace. Not graded | | 1–3 | ✅ Ready to build |
+| 1 | [`step-01-agent-loop-by-hand/`](step-01-agent-loop-by-hand/) | The agent loop by hand: call, keep, check, run and return, on the Claude Messages API | Ch 21 | 4–6 | ✅ Ready to build |
+| 2 | [`step-02-stops-failures-and-traces/`](step-02-stops-failures-and-traces/) | Stops, failures and traces: turn, cost and time limits, retry or fix, a span for every call, and what each call costs | Ch 21 | 5–7 | ✅ Ready to build |
+| 3 | [`step-03-connector-as-hands/`](step-03-connector-as-hands/) | The connector as the worker's hands: read-only lookups through your Part I MCP server | Ch 21, 17 | 5–7 | ✅ Ready to build |
+| 4 | [`step-04-agent-sdk/`](step-04-agent-sdk/) | The same worker on the Claude Agent SDK: what it takes over, permissions, and approvals that pause and resume | Ch 22 | 6–8 | ✅ Ready to build |
+| 5 | [`step-05-hosted-worker/`](step-05-hosted-worker/) | A hosted worker on Claude Managed Agents: agent and environment as reviewed files, a budget on every run, a sandbox allow list | Ch 23 | 6–8 | ✅ Ready to build |
+| 6 | [`step-06-identities-and-vaults/`](step-06-identities-and-vaults/) | Three identities and a vault per person: one session, one person, one company, proved by a session matrix | Ch 23 | 6–8 | ✅ Ready to build |
+| 7 | [`step-07-schedules-webhooks-and-loops/`](step-07-schedules-webhooks-and-loops/) | Schedules, webhooks and the outer loop: the morning run, checked events, a refused refresh | Ch 23 | 6–8 | ✅ Ready to build |
+| 8 | [`step-08-golden-sets-and-judges/`](step-08-golden-sets-and-judges/) | Evaluating the worker: a golden set, a judge checked against people, and failures named by cause | Ch 24 | 8–10 | ✅ Ready to build |
+| 9 | [`step-09-prompts-and-structured-output/`](step-09-prompts-and-structured-output/) | Prompts as tested code, and output a program can trust | Ch 25 | 5–7 | ✅ Ready to build |
+| 10 | [`step-10-context-engineering/`](step-10-context-engineering/) | Context engineering: the right facts in view across a long run | Ch 26 | 5–7 | ✅ Ready to build |
+| 11 | [`step-11-workflows-agents-subagents/`](step-11-workflows-agents-subagents/) | Workflows, agents and subagents: a fixed payment run, an agent for the exceptions | Ch 27 | 6–8 | ✅ Ready to build |
+| 12 | [`step-12-action-layer/`](step-12-action-layer/) | The action layer: governed actions with idempotency keys, a ledger and an outbox, approvals as rows, and an append-only case record | Ch 28 | 8–10 | ✅ Ready to build |
+| 13 | [`step-13-guardrails-and-injection/`](step-13-guardrails-and-injection/) | Guardrails and prompt injection: defence in layers, untrusted-text marking, an injection set from supplier documents, and a red team | Ch 28 | 7–9 | ✅ Ready to build |
+| 14 | [`step-14-cost-and-release-planning/`](step-14-cost-and-release-planning/) | Model selection, cost per invoice, a budget per company, and a release that an eval run must pass | Ch 29 | 5–7 | ✅ Ready to build |
+| 15 | [`step-15-files-in/`](step-15-files-in/) | Invoices as files: PDFs and scans stored in R2, read with a confidence per field, duplicates caught by hash | Ch 30 | 6–8 | ✅ Ready to build |
+| 16 | [`step-16-resilience-and-production/`](step-16-resilience-and-production/) | Resilience and the production release: faults on purpose, a fault drill, a runbook, and a canary release | Ch 30 | 7–9 | ✅ Ready to build |
+| 17 | [`step-17-versioned-memory/`](step-17-versioned-memory/) | Memory in four layers: versioned, read-only per run, per company, with a flag tool | Ch 31 | 6–8 | ✅ Ready to build |
+| 18 | [`step-18-dreaming/`](step-18-dreaming/) | Dreaming: a second loop that reads past runs and proposes lessons to a separate store | Ch 31 | 6–8 | ✅ Ready to build |
+| 19 | [`step-19-promotion-protocol/`](step-19-promotion-protocol/) | The promotion protocol: evidence, a policy check, a regression run on a Neon branch, tiers by risk, approval, publish and roll back | Ch 31 | 8–10 | ✅ Ready to build |
+| 20 | [`step-20-always-on-worker/`](step-20-always-on-worker/) | The always-on worker: a job definition, an event inbox, one writer per case, never act twice, and the cost of learning | Ch 31 | 7–9 | ✅ Ready to build |
+| 21 | [`step-21-the-review-desk/`](step-21-the-review-desk/) | The review desk: a sampled review of closed invoices, corrections that feed the dream, and error rates a customer can trust | Ch 31 | 6–8 | ✅ Ready to build |
+| 22 | [`step-22-operate-the-service/`](step-22-operate-the-service/) | Operate the service: service levels from the case record, alerts, pausing a company, incidents and a game day | Ch 30, 31 | 6–8 | ✅ Ready to build |
+| 23 | [`step-23-price-the-outcome/`](step-23-price-the-outcome/) | Price the outcome: metering per invoice closed, per company, in Stripe test mode, with disputes, credits and a weekly client report | From Skills to Income | 6–8 | ✅ Ready to build |
+| 24 | [`step-24-pilot-for-a-new-company/`](step-24-pilot-for-a-new-company/) | A pilot for a new company: onboard it, build its golden set, and report accuracy, cost and margin | All | 6–8 | ✅ Ready to build |
+| 25 | [`step-25-capstone-self-improving-worker/`](step-25-capstone-self-improving-worker/) | Capstone: a self-improving worker for a job you choose, sold as work | All | 20–30 | ✅ Ready to build |
+| 26 | [`step-26-know-the-exam/`](step-26-know-the-exam/) | Know the exam: CCDV-F 1.1's facts and 24 objectives mapped to your forks, your practice scores, and a timed baseline on the book's Connector sample exam | Exam guide, Ch 12 to 30 | 5–7 | ✅ Ready to build |
+| 27 | [`step-27-revise-weak-domains/`](step-27-revise-weak-domains/) | Revise your weak domains: objective by objective, with a drill against the real API for each, your own practice questions and a pace drill | Ch 12 to 30 | 10–14 | ✅ Ready to build |
+| 28 | [`step-28-timed-practice/`](step-28-timed-practice/) | Timed practice and booking: an exam-day plan, Mock A and Mock B (70 questions each), a readiness gate and your booking decision | Ch 12 to 30 | 8–10 | ✅ Ready to build |
+
+**How long it takes.** The hours are first estimates for a learner who has finished Part I, including the **Learn first** reading and the practice questions; they haven't yet been measured on a cohort, so record your own in each step's `NOTES.md`. In total, expect about 145 to 195 hours for steps 1 to 24, 20 to 30 for the capstone and 23 to 31 for the exam steps: about 190 to 255 hours, or 13 to 17 weeks at 15 hours a week.
 
 ### Milestones
 
@@ -185,8 +188,9 @@ Start with **Step 00: Are You Ready? Readiness Check**. If you pass its checks, 
 | 4. Safe and shippable | 12 to 16 | Gate every action, resist injection, control cost, take in files, survive faults and release to production |
 | 5. A worker that learns | 17 to 20 | Give the worker a memory, a dream and a gate, and keep it on the job |
 | 6. Run and sell the service | 21 to 25 | Check the work, run it to service levels, charge by the outcome, run a pilot for a new client, and deliver a worker of your own |
+| 7. Ready for the exam | 26 to 28 | Know what CCDV-F 1.1 tests, revise your weakest objectives with evidence, sit two full-length practice exams, and book when the numbers say you are ready |
 
-At the end of each milestone (steps 4, 7, 11, 16, 20 and 25) you record a short **project defence**: you walk through one run from its trace and explain one isolation or approval decision in your own words ([SUBMITTING.md](SUBMITTING.md#10-defend-your-project)).
+At the end of each building milestone (steps 4, 7, 11, 16, 20 and 25) you record a short **project defence**: you walk through one run from its trace, and explain one isolation or approval decision and one design call you made yourself, in your own words ([SUBMITTING.md](SUBMITTING.md#10-defend-your-project)).
 
 **Multi-tenancy runs through the whole bootcamp.** From step 6, every run belongs to one person and one company, each company's memory is its own, and every step's checklist includes a tenant-isolation check. A lesson that leaks from one company to another fails the step.
 
@@ -196,7 +200,8 @@ At the end of each milestone (steps 4, 7, 11, 16, 20 and 25) you record a short 
 2. Read the **Learn first** lessons.
 3. Paste the prompts in order. Let Claude plan before it writes code, and review what it proposes.
 4. Run the step's tests and its eval, and check every item in its submission checklist.
-5. Review the diff, then commit, tag and push it yourself in GitHub Desktop.
+5. Answer the step's ten **practice questions** on your own, without AI, then open the answers and record your score, and the domain and book section of each miss, in `NOTES.md`.
+6. Review the diff, then commit, tag and push it yourself in GitHub Desktop.
 
 ## Official documentation
 

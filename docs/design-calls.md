@@ -2,7 +2,7 @@
 
 A learner in the first bootcamp put the problem in one line: "right now Claude is brainstorming instead of students." If the bootcamp makes the decisions and Claude builds them, you end up orchestrating Claude: pasting prompts, approving plans and checking tests. That is useful, but it isn't what a client pays an FDE for. Be the **architect**: you decide the shape of the system and the choices inside it, and Claude builds what you decided.
 
-Claude writes most of your code. That is the point of this bootcamp, and it is how FDEs work now. But if the bootcamp also makes every design decision, and Claude builds it, there is nothing left for you to decide. You would finish 25 steps able to follow a plan, not make one. A client pays an FDE for judgement: choosing between sound options, saying why, and standing behind the choice when it is questioned.
+Claude writes most of your code. That is the point of this bootcamp, and it is how FDEs work now. But if the bootcamp also makes every design decision, and Claude builds it, there is nothing left for you to decide. You would finish 28 steps able to follow a plan, not make one. A client pays an FDE for judgement: choosing between sound options, saying why, and standing behind the choice when it is questioned.
 
 So every decision in this bootcamp is one of three kinds, and you should always know which one you are looking at.
 
@@ -50,6 +50,7 @@ For **Who decided**, write one of: **Me**, **Rail**, **Default I kept**, or **Cl
 - The rubric in [SUBMITTING.md](../SUBMITTING.md#9-how-each-step-is-graded) gives a point in every step for **Own decisions**: the design call is yours, the table shows what you weighed and rejected, and the code builds what you chose.
 - Each [project defence](../SUBMITTING.md#10-defend-your-project) includes one decision you made yourself.
 - In the step 25 capstone you write your own briefs for each part, so every decision is a design call.
+- The exam steps (26 to 28) aren't graded out of 10, but each still has a design call: where your revision starts, your revision plan, and whether and when to book the exam. The evidence decides, and you decide what it means.
 
 This is the same habit as [taking charge of your own learning](take-charge-of-your-own-learning.md): if you can't explain why it is built this way, you haven't learned it yet.
 

@@ -43,12 +43,14 @@ Everything after this step changes the worker: new prompts, new context, new arc
 - Score what code can decide (match, mismatch, the reason code, the amount) with code
 - Use a model judge for the rest, and check it against a person's grades before trusting it
 - Name each failure by its cause, and count failures by name
+- Keep a sealed holdout set that nothing is ever tuned on, so a better score means the worker generalises, not that it learned the test
+- Run high-risk cases more than once, because the same case can pass once and fail the next time
 - Run the eval in CI and fail the build when it falls below its target
 - Make your own design call (the release target), defend it against Claude's challenge, and record who decided what
 
 ## What you will build
 
-`step-08-golden-sets-and-judges/evals/`: a golden set of at least 40 invoice cases across both companies (every planted problem from step 1, plus new ones), each with its expected decision, reason code and notes, checked and signed off by you in `golden/README.md`. `npm run eval` runs the worker on each case on a fresh Neon branch, scores decisions and amounts by code, scores the clarity of the reason sent to the clerk with a judge whose agreement with your own grades on 20 cases is reported, and writes `eval-report.md`: accuracy per decision, failures by named cause, cost per case. A CI workflow runs it on each push and fails below your target.
+`step-08-golden-sets-and-judges/evals/`: a golden set of at least 40 invoice cases across both companies (every planted problem from step 1, plus new ones), each with its expected decision, reason code and notes, checked and signed off by you in `golden/README.md`, plus a sealed **holdout set** of at least 12 more cases in `evals/holdout/`, which no prompt, lesson or fix is ever developed against. `npm run eval` runs the worker on each case on a fresh Neon branch, scores decisions and amounts by code, scores the clarity of the reason sent to the clerk with a judge whose agreement with your own grades on 20 cases is reported, runs each high-risk case (one that marks an invoice ready to pay or applies a credit) several times, and writes `eval-report.md`: accuracy per decision, the pass rate of each high-risk case, failures by named cause, cost per case, and the holdout score reported on its own. A CI workflow runs it on each push and fails below your target.
 
 ## Key concepts
 
@@ -56,6 +58,8 @@ Everything after this step changes the worker: new prompts, new context, new arc
 - **Code check**: A score that code decides, such as "the decision is mismatch and the reason is price".
 - **Model judge**: A model that grades what code can't, trusted only as far as it agrees with people.
 - **Judge agreement**: How often the judge's grade matches a person's on the same cases.
+- **Holdout set**: Checked cases kept apart from all development work, run only to report a score, so improvement is measured on work the worker was never tuned on.
+- **Repeated run**: The same case run several times, because a model's answer can change from run to run; a high-risk case is judged by its pass rate.
 - **Failure mode**: A named cause of failure, such as "matched the wrong purchase order" or "missed a duplicate".
 
 ## Outline
@@ -91,7 +95,7 @@ Read the Anthropic evals docs and the Chapter 31 reference section "How do you k
 **3. Build the cases, then I check them.**
 
 ```text
-Write the cases in evals/golden/ with seed data, the expected decision, reason code and amount, and a short note. Then list them for me one by one so I can confirm or correct each answer, and record my sign-off in evals/golden/README.md. Don't mark any case checked that I didn't confirm.
+Write the cases in evals/golden/ with seed data, the expected decision, reason code and amount, and a short note. Then list them for me one by one so I can confirm or correct each answer, and record my sign-off in evals/golden/README.md. Don't mark any case checked that I didn't confirm. Then do the same for at least 12 holdout cases in evals/holdout/, which I write and check separately. Holdout cases are never shown to you or used to change a prompt, a tool or a lesson: from now on the eval reads them only to report a separate holdout score, and nothing that writes the worker's prompts or memory may read that folder.
 ```
 
 **4. Score by code and by a checked judge.**
@@ -100,7 +104,7 @@ Write the cases in evals/golden/ with seed data, the expected decision, reason c
 Write npm run eval: it seeds each case on a fresh Neon branch, runs the worker, and scores the decision, reason code and amount by code. For the clarity of the message to the clerk, add a model judge with a written rubric. Then show me 20 of the clerk messages, take my own grades, and report the judge's agreement with me. If agreement is below 80 percent, improve the rubric with me and check again.
 ```
 
-**5. Your design call: the release target.** The rail: the eval runs in CI, and a release below target is refused. Yours: the targets. Paying a wrong invoice costs Stockroom far more than holding a right one for a person, so one accuracy number may not be enough. Set a target for each decision, and say which mistakes must never happen at all. Think it through yourself first: in the Decisions table of `NOTES.md`, write at least two ways to do it, the one you choose and why, and commit it in GitHub Desktop (`step-08: design call`) before you ask Claude, so your history shows you decided first ([how](../docs/design-calls.md)). Then let Claude challenge you.
+**5. Your design call: the release target.** The rail: the eval runs in CI, and a release below target is refused. Yours: the targets. Paying a wrong invoice costs Stockroom far more than holding a right one for a person, so one accuracy number may not be enough. Set a target for each decision, and say which mistakes must never happen at all. A model can answer the same case differently from one run to the next, so also decide how many times each high-risk case runs and how many failures among those runs, if any, you accept. Think it through yourself first: in the Decisions table of `NOTES.md`, write at least two ways to do it, the one you choose and why, and commit it in GitHub Desktop (`step-08: design call`) before you ask Claude, so your history shows you decided first ([how](../docs/design-calls.md)). Then let Claude challenge you.
 
 ```text
 Read my design call on the release target in NOTES.md. Don't give me your answer. Tell me which sound options I missed, what each option costs and how it could fail for Stockroom, then ask me how many wrongly paid invoices a month my targets allow at Karachi Foods' volume, and the one question most likely to change my mind. When I have decided, record my final choice in the Decisions table, marked "Me", update ARCHITECTURE.md if it changes the shape I drew, and build that choice in the prompts that follow.
@@ -109,13 +113,116 @@ Read my design call on the release target in NOTES.md. Don't give me your answer
 **6. Name the failures and report.**
 
 ```text
-Give every failure a named cause from a short list we agree on, and write eval-report.md: accuracy per decision, failures by cause with one example each, judge agreement, cost per case and total. Use the Batch API where it lowers the cost. Then add a CI workflow that runs the eval on push with a test key from repository secrets, and fails below the targets from my design call, kept in evals/target.json.
+Give every failure a named cause from a short list we agree on. Run each high-risk case the number of times my design call sets. Write eval-report.md: accuracy per decision, the pass rate of each high-risk case, failures by cause with one example each, judge agreement, cost per case and total, and the holdout score on its own line, with no holdout case's details. Use the Batch API where it lowers the cost. Then add a CI workflow that runs the eval on push with a test key from repository secrets, and fails below the targets from my design call, kept in evals/target.json. Add a secret scan to the same workflow (for example, gitleaks) that fails the build if any committed file holds a key, a token or a connection string.
 ```
 
 ## Testing targets
 
 - `npm run eval`, locally and in CI
 - Judge agreement with your own grades
+- The holdout score, reported apart from the development score
+- The pass rate of each high-risk case over repeated runs
+
+## Practice questions
+
+> 📝 **Practice in the CCDV-F 1.1 style.** Ten scenario questions, written like the exam's: each shows a developer's system at the moment something goes wrong, and says how many answers to choose. Answer on your own, without AI, in about two minutes each, then check all ten against the answers at the end. They were written for this bootcamp, not taken from the exam, and they aren't graded. Record your score in `NOTES.md` ([step 26](../step-26-know-the-exam/) brings the scores together), and for every miss read the section the answer names. A question marked *PCDV-F only* tests a part of the book that CCDV-F doesn't cover; Panaversity's PCDV-F does.
+
+**1.** A tax firm builds a golden set for its return-review worker. To save the senior reviewer's time, the developer runs the current worker on 50 returns and saves its answers as the expected answers. What is wrong with this set? *Choose one.*
+
+- **A.** The expected answers come from the model under test; the expert must write each one before any model runs.
+- **B.** The answers should be saved in a spreadsheet outside the repository, so developers can't edit them.
+- **C.** Fifty cases is too few; a golden set needs at least a thousand returns to be worth running in CI.
+- **D.** The returns should be synthetic, since real returns make the expected answers far too hard to write well.
+
+**2.** An LLM judge agrees with a claims expert on 94 percent of 200 held-out answers. Split by the expert's marks, it agrees on 98 percent of her passes but only 40 percent of her fails. What does this mean, and what should the team do? *Choose one.*
+
+- **A.** The expert is too strict on fails; ask her to re-mark the failed answers so they agree with the judge.
+- **B.** The judge misses most real failures: fix the rubric from her reasons, and report passes and fails apart.
+- **C.** The judge is good enough, since 94 percent agreement is well above the usual target for a production judge.
+- **D.** The held-out set is too small; add 1,000 more answers so the overall figure becomes more precise.
+
+**3.** A team grades its support worker's answers with an LLM judge. The judge is the same model and prompt that wrote the answers, asked "Is this answer correct? Yes or no." Which change makes the judge more trustworthy? *Choose one.*
+
+- **A.** A larger model from the same family, asked the same yes-or-no question without any rubric at all.
+- **B.** The same model, run three times on each answer, keeping the majority verdict as the final mark.
+- **C.** The same model, but with a higher temperature, so that it judges each answer with a fresh point of view.
+- **D.** A separate model, a rubric from the expert's reasons, and a verdict that may be "unknown", sent to her.
+
+**4.** A procurement worker returns a JSON decision and a short note to the clerk for each invoice. Which TWO properties should be checked by code rather than by an LLM judge? *Choose two.*
+
+- **A.** Whether the note's explanation would convince a sceptical supplier.
+- **B.** Whether the note to the clerk is clear and polite enough to send as written.
+- **C.** The output parses against the schema, and its decision is one of the allowed values.
+- **D.** The purchase order number it cites appears in that run's tool results.
+
+**5.** A clinic's extraction worker returns appointment dates. The values are right, but about one run in ten writes `03/04/2026` instead of the required `2026-04-03`, and the code check rejects it. Which failure is this? *Choose one.*
+
+- **A.** Format drift.
+- **B.** Under-acting.
+- **C.** Hallucination.
+- **D.** Context loss.
+
+**6.** A distributor's worker answers "No open orders for this customer", but the customer has twelve. The trace shows the lookup tool returned status 200 with an empty list, and the request it sent named the wrong company. Where is the fault, and what is the fix? *Choose one.*
+
+- **A.** In the data: the orders are missing, so ask the customer to place them again.
+- **B.** In the model: switch to a larger tier, which is better at noticing missing orders.
+- **C.** In the integration layer: the request was wrong, so fix how the company is set on the request.
+- **D.** In the model: it should have doubted an empty list, so add a rule to retry empty results.
+
+**7.** A quoting worker's answer mentions a 15 percent discount that isn't in the price list. The developer adds "Never invent discounts" to the prompt. The trace shows the price list was cut off mid-table, so the real discount row never reached the model. What should the developer do? *Choose one.*
+
+- **A.** Lower the temperature, so the model invents less, and re-run only the case that failed to check it.
+- **B.** Fix the truncated tool result, change only that, run the whole suite, and add this case to the golden set.
+- **C.** Keep the new prompt line and add two more like it, so the model is warned more firmly against inventing.
+- **D.** Switch to a larger model, which is less likely to invent a discount it cannot see in its context.
+
+**8.** A team's release note says: "The claims worker scored 92 percent." A client asks whether to trust the number. What should the report have given alongside it? *Choose one.*
+
+- **A.** The set, who marked each case, the judge's agreement with the expert, the number of trials, and the failures.
+- **B.** Nothing more; a single overall score is the clearest message for a client who isn't technical.
+- **C.** A comparison with a published benchmark score, so that the client can see how the worker ranks overall.
+- **D.** The model's name and exact version, since a known model is what makes a score of 92 percent meaningful.
+
+**9.** A golden-set case passes on Monday and fails on Tuesday, with no change to the code, prompt or model. What explains this, and how should the suite handle it? *Choose one.*
+
+- **A.** Something must have changed unnoticed, so the team should search the commit history until it is found.
+- **B.** Output varies from run to run, so run each case several times and judge by the share of trials that pass.
+- **C.** The model is down-rated at busy times, so run the suite only at night when load is lower.
+- **D.** The case is broken, so remove it from the golden set until it starts passing reliably again.
+
+**10.** The shared `.claude/settings.json` denies `Bash(npm run eval:live *)`, because live evals spend real API credit. To try one cheap run, you add `Bash(npm run eval:live -- --cases 3)` to `allow` in your `.claude/settings.local.json`. What happens when Claude runs that exact command? *Choose one.*
+
+- **A.** It runs, because the narrower allow rule is more specific than the deny rule and specific rules win.
+- **B.** Claude asks you each time, because a deny and an allow on one command cancel out into an ask.
+- **C.** It runs, because `.claude/settings.local.json` sits higher than the shared file and so its allow rule wins.
+- **D.** It is still blocked: deny rules are checked first, and an allow can't make an exception to a deny.
+
+### Answers
+
+<details>
+<summary>Open the answers only after you have answered all ten</summary>
+
+**1. A.** The expert writes each expected answer before any model runs; a set copied from the model can only confirm the model. (B) a set belongs in the repository, versioned with the code it tests; (C) size isn't the flaw; a large set copied from the model is just as circular; (D) real cases, usual and hard, are what a golden set needs. *Domain 4, Evaluation Design. Read:* [24.2 Golden sets, written with the expert](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/golden-sets/)
+
+**2. B.** Report agreement on the expert's passes and fails apart, on held-out answers, and change the rubric, never her marks. (A) change the rubric, never her marks; she is the standard the judge is measured against; (C) an overall figure hides that it misses most of the failures the expert found; (D) a larger set measures the same blind spot more precisely without fixing it. *Domain 4, Evaluation Design. Read:* [24.5 Calibrating the judge against human labels](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/calibrating-the-judge/)
+
+**3. D.** A judge reads only what code can't check, with a rubric from the expert's reasons, a model that didn't write the answer, and room to say "unknown". (A) a stronger judge with no rubric still guesses what "correct" means; (B) repeats one judge's bias three times instead of removing it; (C) still grades its own work with the same blind spots. *Domain 4, Evaluation Design. Read:* [24.4 LLM-as-judge: a rubric and a separate model](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/llm-as-judge/)
+
+**4. C, D.** Check with code everything that has one right form or a structure; a judge reads only what code can't check. (A) persuasiveness has no single right form, so a rubric and a judge suit it better; (B) a matter of judgment with no single right form, so it suits a judge. *Domain 4, Evaluation Design. Read:* [24.3 Behavioral checks and regression tests in CI](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/checks-and-regression-tests-in-ci/)
+
+**5. A.** Format drift: the content is right, but its shape moves away from what was asked, and a check by code refuses it. (B) the worker did the whole task; only the shape of one field moved; (C) nothing is invented; the date is right, only its form is wrong; (D) nothing given earlier was dropped; the format rule is in every request. *Domain 4, Failure-Mode Diagnosis. Read:* [24.7 Naming the failure](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/naming-the-failure/)
+
+**6. C.** Read the status, then the request as sent, then the output; blame the model only for a wrong answer to a right request. (A) the orders exist; the request asked for the wrong company's; (B) no model can see orders the request never asked for; (D) the model answered the request it was given correctly. *Domain 4, Failure-Mode Diagnosis. Read:* [24.8 Integration layer or model output](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/integration-layer-or-model-output/)
+
+**7. B.** Fix the cause the trace shows, change one thing, run the whole suite, and add every live failure to the golden set. (A) hides the cause, and one re-run proves nothing about the rest of the suite; (C) treats the symptom; the model still never sees the real discount row; (D) still answers from a price list missing the row it needs. *Domain 4, Failure-Mode Diagnosis. Read:* [24.9 Recovering by cause, not symptom](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/recovering-by-cause/)
+
+**8. A.** Never report a number alone: give the set, who marked each case, judge agreement and trials, then list what failed. (B) a number alone can't be checked or trusted; (C) a public benchmark doesn't measure this worker's job; (D) one detail among several, and it says nothing about how the cases were marked. *Domain 4, Evaluation Design. Read:* [24.6 Metrics you can defend](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/metrics-you-can-defend/)
+
+**9. B.** Judge any change by the share of runs accepted over many runs, never by one run. (A) assumes a change when sampling alone gives different outputs; (C) load doesn't change a model's answers; sampling does; (D) drops evidence of an inconsistent output the worker really has. *Domain 5, Generation Mechanics and Model Options. Read:* [29.1 Tokens, context windows and why output varies](https://agentfactory.panaversity.org/building-ai-workers/model-selection-and-cost/tokens-and-why-output-varies/)
+
+**10. D.** Rules are evaluated deny, then ask, then allow, and the first match wins whatever its specificity, so an allow can't carve an exception out of a deny. Checked against Anthropic's docs in December 2026. (A) specificity doesn't change the deny, ask, allow order; (B) rules don't cancel; the deny matches first; (C) file precedence doesn't let an allow beat a deny. *Domain 3, Claude Code Customization and Extension. Read:* [12.3 Permissions, and plan before you act](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/permissions-and-plan/)
+
+</details>
 
 ## Submission checklist
 
@@ -125,10 +232,13 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] All code for this step is in `step-08-golden-sets-and-judges/` and pushed to your fork
 - [ ] No secrets are committed (CI reads its key from repository secrets)
 - [ ] At least 40 golden cases, each confirmed by you, as `golden/README.md` records
+- [ ] At least 12 holdout cases in `evals/holdout/`, confirmed by you, reported as a separate score, and read by nothing that changes prompts, tools or memory
+- [ ] Each high-risk case runs the number of times your design call sets, and `eval-report.md` shows its pass rate
 - [ ] `eval-report.md` shows accuracy per decision, failures by named cause, judge agreement and cost per case
-- [ ] The CI workflow runs the eval and fails below your target
+- [ ] The CI workflow runs the eval and fails below your target, and runs a secret scan that fails on any committed key or token
 - [ ] Tenant isolation: each case runs for one company only, and a case that asks about the other company's invoice is refused
 - [ ] `run.md` and `trace.png` show one eval case end to end
+- [ ] **Practice questions:** you answered this step's ten practice questions on your own, without AI, and `NOTES.md` records your score and, for each miss, its domain and the book section you re-read
 - [ ] **[Decisions](../docs/design-calls.md):** the Decisions table in `NOTES.md` has this step's design call, marked Me, with the options you weighed and why, committed before the code that builds it, and every other choice that matters, with who decided it
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-08-done` and pushed

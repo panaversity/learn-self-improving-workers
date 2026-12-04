@@ -102,6 +102,107 @@ Using my cost and eval reports, help me finish PRICING.md with the margin per co
 - The golden set, the injection set, the session matrix and the cross-tenant suite
 - One promoted lesson, and one rollback
 
+## Practice questions
+
+> 📝 **Practice in the CCDV-F 1.1 style.** Ten scenario questions, written like the exam's: each shows a developer's system at the moment something goes wrong, and says how many answers to choose. Answer on your own, without AI, in about two minutes each, then check all ten against the answers at the end. They were written for this bootcamp, not taken from the exam, and they aren't graded. Record your score in `NOTES.md` ([step 26](../step-26-know-the-exam/) brings the scores together), and for every miss read the section the answer names. A question marked *PCDV-F only* tests a part of the book that CCDV-F doesn't cover; Panaversity's PCDV-F does.
+
+**1.** A developer building a capstone worker asks Claude Code to "build the whole worker". It writes 4,000 lines in one go, and nobody can say which parts were tested. What way of working fits better? *Choose one.*
+
+- **A.** Ask a second model to review all 4,000 lines at once, and accept the code if it finds no bugs.
+- **B.** Ask for a plan first, then build one part at a time, running the tests after each part.
+- **C.** Ask for the whole worker again with a longer, more detailed prompt, so the second try is correct.
+- **D.** Let Claude Code commit after every file, so there is a history of what it wrote and when.
+
+**2.** A team wants Claude Code to follow the same project rules (test commands, folders it must not touch, naming) in every session, for every developer on the repository. Where should the rules go? *Choose one.*
+
+- **A.** In each developer's first message of every session, pasted from a shared document.
+- **B.** In a comment at the top of the main source file, where Claude Code will probably see it.
+- **C.** In the project's instructions file checked into the repository, which every session reads.
+- **D.** In each developer's personal settings on their own machine, so everyone can adjust them.
+
+**3.** A team wants Claude Code to be blocked, every time, from running a deploy command, even if a prompt asks for it. Which mechanism gives that guarantee? *Choose one.*
+
+- **A.** A permission rule or hook in the settings that denies the command before it runs.
+- **B.** A line in the project instructions saying "never deploy", in capital letters.
+- **C.** A reminder in each prompt that deploying is not allowed in this repository.
+- **D.** A review of the session transcript afterwards to check that no deploy was run.
+
+**4.** A capstone worker's tools return whole database rows with 60 columns, and the model often picks the wrong field. Which two changes to the tools help most? *Choose two.* *Choose two.*
+
+- **A.** Return every row of the table, so no record is missing.
+- **B.** Merge all the tools into one tool with a mode argument.
+- **C.** Describe in each tool what it returns and when to use it.
+- **D.** Return only the fields the task needs, named clearly.
+
+**5.** A capstone worker reads a client's records through an MCP server. A reviewer asks how the worker is stopped from reading another company's records. Which answer is right? *Choose one.*
+
+- **A.** The server returns all companies' records, and the worker filters out the ones it shouldn't see.
+- **B.** The server sets the company from the verified token, and its tools take no company id as input.
+- **C.** The worker's prompt tells it which company it is serving, and it passes that id to each tool.
+- **D.** Each tool checks that the company id in its arguments looks like a valid id before it runs.
+
+**6.** A worker needs a client's standard procedure for disputed invoices: a few pages of steps used in some runs only. Which capability mechanism fits best? *Choose one.*
+
+- **A.** A skill, loaded only when a run needs the procedure, instead of text in every prompt.
+- **B.** The full procedure pasted into the system prompt, so the worker always has it ready.
+- **C.** A fine-tuned model trained on the procedure, so it knows the steps without reading them.
+- **D.** A tool that returns the whole procedure as its result every time the worker starts.
+
+**7.** A capstone worker's answers cite source documents. A client finds an answer citing a page that does not contain the quoted words. What change makes this failure visible before the client sees it? *Choose one.*
+
+- **A.** Remove citations from the answers, so the worker can't cite a page wrongly any more.
+- **B.** Ask the model in the prompt to be more careful about its quotes and to double-check each citation.
+- **C.** Use a larger model, since larger models quote their sources more accurately than smaller ones.
+- **D.** Check in code that each quoted passage really appears in the cited source, and reject answers that fail.
+
+**8.** A team building a capstone worker can't decide between a fixed workflow and an autonomous agent. The job has six known steps, and only one step needs judgement about free text. Which design fits? *Choose one.*
+
+- **A.** A fixed workflow for all six steps, with a rule-based parser for the free text as well.
+- **B.** An autonomous agent for all six steps, so it can change the order whenever it thinks best.
+- **C.** Two agents in a debate for every step, so each one can check the other's work.
+- **D.** A workflow for the six fixed steps, with an agent called only for the step that needs judgement.
+
+**9.** A worker's long runs start following its rules less well after an hour, as the context fills with tool output. Which change targets the cause? *Choose one.*
+
+- **A.** Switch to a model with a larger context window, so the tool output fits more comfortably.
+- **B.** Prune old tool output and keep a progress file, so the rules and the current state stay in view.
+- **C.** Make the run stop after an hour, and start the whole task again from the beginning.
+- **D.** Repeat every rule in each user message, so the model sees them again before every turn.
+
+**10.** A client asks a capstone team to prove the worker improved after its first promoted lesson. Which evidence answers that best? *Choose one.*
+
+- **A.** Screenshots of a few runs after the lesson where the worker handled cases well.
+- **B.** A list of the lessons now in memory, with the date each one was promoted.
+- **C.** The same golden set run before and after the lesson, with the change in results and its cost.
+- **D.** The dream's report of how many patterns it found, and how confident it was in each one.
+
+### Answers
+
+<details>
+<summary>Open the answers only after you have answered all ten</summary>
+
+**1. B.** Plan before you act, and build in small verified steps; each part is tested before the next one starts. (A) one review of a huge change misses what step-by-step tests catch; (C) a bigger single change is still too large to check; (D) a history of untested changes is still untested, and commits are the learner's. *Domain 3, Claude Code Operation. Read:* [12.3 Permissions, and plan before you act](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/permissions-and-plan/)
+
+**2. C.** Project rules live in the instructions file in the repository, so every session and every developer shares them. (A) people forget, and the rules drift between sessions; (B) not a file Claude Code reads as instructions in every session; (D) personal settings are not shared, so the rules differ per person. *Domain 3, Claude Code Customization and Extension. Read:* [12.4 Rules the agent reads](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/rules-the-agent-reads/)
+
+**3. A.** Settings and hooks enforce deterministically; instructions and prompts only ask. (B) instructions guide the model; they don't block a command; (C) a prompt can be ignored or overridden by later text; (D) it detects the deploy after the fact instead of stopping it. *Domain 3, Claude Code Customization and Extension. Read:* [28.7 Guardrails in Claude Code settings, the Agent SDK and Managed Agents](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/guardrails-in-each-place/)
+
+**4. C, D.** Tools are prompts: shape the response to the task and say clearly what the tool does and returns. (A) floods the context and makes the wrong pick likelier; (B) one vague tool is harder for the model to choose and call well. *Domain 8, Tool Design and Response Shaping. Read:* [17.2 How does the model pick the right tool?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/a-tool-is-its-description/)
+
+**5. B.** Tenant comes from the verified token on the server side, never from tool input the model controls. (A) other companies' data has already reached the model; (C) the model could pass any id, and a prompt is not a control; (D) a valid-looking id can still be another company's. *Domain 8, MCP Server Development and Integration. Read:* [18.10 Which company is this request for?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/where-the-tenant-comes-from/)
+
+**6. A.** A skill carries a reusable procedure that loads on demand; tools act, and prompts carry what every run needs. (B) pays for the tokens in every run that doesn't need it; (C) costly, slow to change, and the procedure will change; (D) loads it into every run, needed or not. *Domain 8, Capability Mechanism Selection. Read:* [16.2 Choosing the right piece](https://agentfactory.panaversity.org/building-ai-workers/skills-and-plugins/choosing-the-right-piece/)
+
+**7. D.** Grounding is checked in code: a citation must match its source, or the answer is rejected or abstains. (A) the client loses the evidence the citations were for; (B) a request is not a check; the bad quotes still reach the client; (C) better odds, but still no check on each quote. *Domain 6, Grounding and Source Citation. Read:* [25.9 Validate before downstream code uses it](https://agentfactory.panaversity.org/building-ai-workers/prompts-and-structured-output/validate-before-use/)
+
+**8. D.** Use code where the path is known and an agent only where judgement is needed. (A) rules can't make the judgement the free text needs; (B) fixed steps lose their predictability and their tests; (C) doubles the cost for steps that need no judgement. *Domain 1, Architecture and Runtime Selection. Read:* [27.1 Workflow or agent](https://agentfactory.panaversity.org/building-ai-workers/agent-architecture/workflow-or-agent/)
+
+**9. B.** Context engineering keeps the window lean: prune stale output and carry state in a file, not the transcript. (A) a bigger window fills too, and drift still sets in; (C) loses the work done so far instead of keeping the context clean; (D) adds tokens to a context that is already too full. *Domain 6, Context Management for Long-Running Sessions. Read:* [26.3 Tool-output pruning and context editing](https://agentfactory.panaversity.org/building-ai-workers/context-engineering/tool-output-pruning-and-context-editing/)
+
+**10. C.** An improvement is shown by the same measure before and after, on the same golden set, with its cost. (A) hand-picked runs are not a before-and-after measure; (B) shows what changed, not whether the work improved; (D) the proposer's confidence is not a measured result. *Domain 4, Evaluation Design. Read:* [24.3 Behavioral checks and regression tests in CI](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/checks-and-regression-tests-in-ci/)
+
+</details>
+
 ## Submission checklist
 
 Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ Do not open a pull request to the bootcamp repo.
@@ -109,7 +210,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] Your fork is synced with the bootcamp repo
 - [ ] All code for the capstone is in `step-25-capstone-self-improving-worker/` and pushed to your fork
 - [ ] No secrets are committed, and all data is made up or anonymised with permission
-- [ ] Every Core row of the requirements table is built, and at least two extras are justified in `ARCHITECTURE.md`
+- [ ] Every Core row of the requirements table is built, with the evidence for each listed in `NOTES.md` (each is pass or fail: one missing returns the capstone as incomplete), and at least two extras are justified in `ARCHITECTURE.md`
 - [ ] `CLIENT.md`, `JOB.md`, `ARCHITECTURE.md`, `PRICING.md`, `HANDOVER.md` and `eval-report.md` are committed
 - [ ] Every acceptance test in `CLIENT.md` is reported pass or fail with evidence
 - [ ] Tenant isolation: the session matrix and cross-tenant suite pass, memory and lessons stay per company, and no company can be billed for another's outcomes
@@ -117,6 +218,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] `run.md`, `trace.png` and `portal.png` show one run end to end
 - [ ] Demo video (up to three minutes) and **project defence** (up to ten minutes) linked in NOTES.md
 - [ ] **Required reading:** you read [Sell the work, not the software](https://agentfactory.panaversity.org/from-skills-to-income/sell-the-work-not-the-software/) and the three pages after it, and `NOTES.md` says in a short paragraph which service you would sell first, to whom, and at what price per result
+- [ ] **Practice questions:** you answered this step's ten practice questions on your own, without AI, and `NOTES.md` records your score and, for each miss, its domain and the book section you re-read
 - [ ] **[Decisions](../docs/design-calls.md):** the Decisions table in `NOTES.md` covers your capstone's main choices, each with the options you weighed, who decided it and why
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-25-done` and pushed, and the submission form updated
@@ -129,4 +231,4 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 
 ---
 
-← [Step 24: A Pilot for a New Company](../step-24-pilot-for-a-new-company/) · [Roadmap](../README.md#roadmap)
+← [Step 24: A Pilot for a New Company](../step-24-pilot-for-a-new-company/) · [Roadmap](../README.md#roadmap) · [Step 26: Know the Exam](../step-26-know-the-exam/) →

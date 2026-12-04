@@ -107,6 +107,107 @@ Simulate four weeks for both companies on the step-20 branch, two with memory fr
 - Lease, timer and answer-event tests
 - Four simulated weeks, with the cost report
 
+## Practice questions
+
+> 📝 **Practice in the CCDV-F 1.1 style.** Ten scenario questions, written like the exam's: each shows a developer's system at the moment something goes wrong, and says how many answers to choose. Answer on your own, without AI, in about two minutes each, then check all ten against the answers at the end. They were written for this bootcamp, not taken from the exam, and they aren't graded. Record your score in `NOTES.md` ([step 26](../step-26-know-the-exam/) brings the scores together), and for every miss read the section the answer names. A question marked *PCDV-F only* tests a part of the book that CCDV-F doesn't cover; Panaversity's PCDV-F does.
+
+**1.** A logistics firm's claims worker runs on a schedule. A customer's reply arrives at 10:05, but the next run is at 14:00, and some replies get lost between runs. Which design fixes this? *Choose one.*
+
+- **A.** A shorter schedule, so the worker runs every five minutes and is less likely to miss a reply.
+- **B.** A larger context window, so each run can read back further through the customer's mail history.
+- **C.** A rule in the system prompt telling the worker to check for replies it may have missed.
+- **D.** An event inbox that records every webhook, timer and reply, which each run reads as its list of work.
+
+**2.** Two runs of an always-on worker pick up the same supplier dispute at the same moment, and both send the supplier an email. Which mechanism stops this happening again? *Choose one.*
+
+- **A.** A prompt rule telling each run to check the sent folder before it writes to a supplier.
+- **B.** A lease on each case, so only the run that holds it may work on that case until it ends or expires.
+- **C.** A longer delay between runs, so one run has usually finished before the next one starts.
+- **D.** A daily report listing duplicate emails, so the team can apologize to the suppliers involved.
+
+**3.** A worker sends a payment instruction to a bank API. The request times out, and the worker doesn't know whether it went through. What should it do before retrying? *Choose one.*
+
+- **A.** Check the recorded state of the action, then retry only with the same idempotency key if needed.
+- **B.** Wait an hour and then retry, so the bank has time to finish whatever it was doing.
+- **C.** Retry at once with a new request id, since a timeout usually means the request was lost.
+- **D.** Mark the case failed and start it again from the beginning in the next scheduled run.
+
+**4.** An always-on worker promises a customer an update "by Thursday". Nothing in the system reminds it, and Thursday passes with no update. What should the worker have used? *Choose one.*
+
+- **A.** A note in its memory saying to follow up on Thursday, read at the start of every run.
+- **B.** A longer session that stays open until Thursday, so the worker remembers its promise.
+- **C.** A tool that sets a follow-up timer, which puts the case back in the inbox when it falls due.
+- **D.** A line in the reply asking the customer to write again on Thursday if nothing has arrived.
+
+**5.** You add a Neon MCP server with `claude mcp add`. Teammates who clone the repository should get the same server, but your personal API key must stay off Git. Which setup fits? *Choose one.*
+
+- **A.** Add it to `.claude/settings.local.json`, which Git ignores but is copied to each teammate's clone.
+- **B.** Add it with the default scope, which writes `.mcp.json` at the repository root for the team to share.
+- **C.** Add it with `--scope user`, which shares it through Git with everyone who clones the repository.
+- **D.** Use `--scope project` for the shared `.mcp.json`, reading the key from a `${VAR}` each teammate sets.
+
+**6.** A team writes the worker's job as a long paragraph in its system prompt: "you may approve credits up to $200, never pay a new supplier, report each morning". Which change makes the job dependable? *Choose one.*
+
+- **A.** Put the job in capital letters and add "this is critical" to every line of the paragraph.
+- **B.** Write the job as a definition and enforce each line in code and policy, keeping only guidance in the prompt.
+- **C.** Move the job into the worker's memory, so it is read on every run like any other lesson.
+- **D.** Repeat the job paragraph at the start and at the end of the prompt, so the model sees it twice.
+
+**7.** A team wants to show a client that their worker's learning paid off. Which two measures, compared before and after learning, make the strongest case? *Choose two.* *Choose two.*
+
+- **A.** The share of cases closed without a person's correction.
+- **B.** The average length of the worker's replies to customers.
+- **C.** The cost per case closed, from the usage and case records.
+- **D.** The number of lessons the dream has proposed so far.
+
+**8.** A startup wants an always-on worker and plans to build dreaming first, "because learning is the exciting part". The action layer and case record don't exist yet. What is the better order? *Choose one.*
+
+- **A.** All the parts at once, so the system is designed as a whole from the first day.
+- **B.** The work with its records and gates first, then memory, then dreaming once records exist.
+- **C.** Dreaming first, since it decides what the worker learns and the records can be added later.
+- **D.** Memory and dreaming first, then the action layer only once the worker is learning well.
+
+**9.** Your personal `invoice-triage` skill lives in `~/.claude/skills/` and works in local Code tab sessions. In a cloud session on your fork, Claude doesn't use it. What explains this, and what fixes it? *Choose one.*
+
+- **A.** Cloud sessions can't use skills at all, so paste the skill's text into every prompt instead.
+- **B.** The skill needs a plugin at user scope, which cloud sessions load, so wrap it in one.
+- **C.** The cloud session hasn't restarted, so stop it and start again to reload `~/.claude/skills/`.
+- **D.** Cloud sessions don't read `~/.claude/skills/`; enable the skill on your claude.ai account.
+
+**10.** An always-on worker now runs for every company around the clock, and its monthly model bill has doubled. Most runs find nothing new in the inbox. Which change cuts cost without missing work? *Choose one.*
+
+- **A.** Start a run only when the company's inbox has a due event, instead of running on a fixed timer.
+- **B.** Switch every run to the largest model, so each one finishes in fewer turns and so costs less.
+- **C.** Run each company only once a day, so the number of runs and the bill both fall a lot.
+- **D.** Remove the morning report, since it is the longest output the worker writes each day.
+
+### Answers
+
+<details>
+<summary>Open the answers only after you have answered all ten</summary>
+
+**1. D.** The inbox is the true list of what is waiting. Webhooks, due timers and people's answers all land there, so no event is lost. (A) replies can still be lost between runs; nothing records them; (B) the problem is that events are not recorded, not that the run can't read far enough; (C) a prompt can't recover an event nobody stored. *PCDV-F only (Chapter 31, not on CCDV-F). Read:* [31.9 The always-on worker](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/the-always-on-worker/)
+
+**2. B.** One writer per case: a lease gives one run the case at a time, and its expiry frees a case whose run died. (A) two runs can both check and both send in the same instant; (C) makes overlap rarer, not impossible; (D) it reports the harm instead of preventing it. *Domain 1, Architecture and Runtime Selection. Read:* [31.9 The always-on worker](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/the-always-on-worker/)
+
+**3. A.** Never act twice: a stable id per action, the state checked before any retry, and a stop to ask when the state is unclear. (B) waiting does not tell the worker whether the payment happened; (C) if the first request went through, a new id pays twice; (D) the next run may resend the payment with no record of the first. *Domain 2, Integration Resilience. Read:* [31.9 The always-on worker](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/the-always-on-worker/)
+
+**4. C.** A worker keeps its own promises by writing a timer; when it is due, it arrives in the inbox like any other event. (A) memory is for lessons, and nothing makes a run happen on Thursday; (B) an open session costs money and is not a schedule; (D) it hands the worker's promise back to the customer. *PCDV-F only (Chapter 31, not on CCDV-F). Read:* [31.9 The always-on worker](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/the-always-on-worker/)
+
+**5. D.** Local scope (the default) is private to you in this project, project scope writes the shared `.mcp.json`, and user scope covers all your projects. Checked against Anthropic's docs in December 2026. (A) an ignored file is not copied to anyone's clone; (B) the default is local scope, private to you in `~/.claude.json`; (C) user scope is all your own projects, stored in `~/.claude.json`. *Domain 3, Claude Code Customization and Extension. Read:* [17.11 How do you connect it in your own coding agent?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/both-ai-vendors/)
+
+**6. B.** A job definition is enforced by code and policy. The prompt can describe the role, but it never holds a limit alone. (A) emphasis is still a request the model may not follow; (C) memory can be changed by dreaming; a limit belongs in code and policy; (D) repetition helps attention, not enforcement. *Domain 7, Deterministic Guardrails and Least Privilege. Read:* [31.11 From agent to AI worker](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/from-agent-to-ai-worker/)
+
+**7. A, C.** Count the cost and the quality of the work: cost per outcome and first-time-right rate, before and after, from records. (B) length says nothing about whether the work was right; (D) counts proposals, not whether the work got better. *Domain 5, Cost Diagnosis and Optimization. Read:* [31.10 Build it in order, and count the cost](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/build-it-in-order-and-count-the-cost/)
+
+**8. B.** Build it in order: a worker that does the job safely and keeps records comes first, because everything after reads from those records. (A) nothing can be tested on its own, so faults are hard to find; (C) dreaming has nothing reliable to read without case records; (D) a worker that learns but can't act safely can't be put in front of a client. *PCDV-F only (Chapter 31, not on CCDV-F). Read:* [31.10 Build it in order, and count the cost](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/build-it-in-order-and-count-the-cost/)
+
+**9. D.** Local sessions read `~/.claude/skills/`; cloud sessions load your account's enabled skills instead, and user-scope plugins don't reach them; committing the skill to the repository's `.claude/skills/` also works. Checked against Anthropic's docs in December 2026. (A) cloud sessions do load skills, from your account; (B) plugins at user or local scope are not available in cloud sessions; (C) a restart still runs in the cloud, away from your home folder. *Domain 3, Claude Code Customization and Extension. Read:* [16.7 One skill, three bundles](https://agentfactory.panaversity.org/building-ai-workers/skills-and-plugins/one-skill-three-bundles/)
+
+**10. A.** The inbox tells you when there is work. Runs that start from due events cost nothing when nothing is waiting. (B) a larger model usually costs more per run, and empty runs remain; (C) events would then wait up to a day, so service suffers; (D) it is one message a day; the waste is the empty runs. *Domain 5, Cost Diagnosis and Optimization. Read:* [31.9 The always-on worker](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/the-always-on-worker/)
+
+</details>
+
 ## Submission checklist
 
 Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ Do not open a pull request to the bootcamp repo.
@@ -122,6 +223,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] Authority at run time: a follow-up for a clerk who has left stops before acting
 - [ ] `eval-report.md`, `run.md`, `trace.png` and `portal.png` are committed
 - [ ] **Project defence** recorded and linked in NOTES.md (milestone 5)
+- [ ] **Practice questions:** you answered this step's ten practice questions on your own, without AI, and `NOTES.md` records your score and, for each miss, its domain and the book section you re-read
 - [ ] **[Decisions](../docs/design-calls.md):** the Decisions table in `NOTES.md` has this step's design call, marked Me, with the options you weighed and why, committed before the code that builds it, and every other choice that matters, with who decided it
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-20-done` and pushed

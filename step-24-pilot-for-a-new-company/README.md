@@ -104,6 +104,107 @@ Run two simulated weeks of Multan's work: scheduled runs, webhooks, approvals by
 - The session matrix and cross-tenant suite with three companies
 - Multan's golden set, before and after the pilot
 
+## Practice questions
+
+> 📝 **Practice in the CCDV-F 1.1 style.** Ten scenario questions, written like the exam's: each shows a developer's system at the moment something goes wrong, and says how many answers to choose. Answer on your own, without AI, in about two minutes each, then check all ten against the answers at the end. They were written for this bootcamp, not taken from the exam, and they aren't graded. Record your score in `NOTES.md` ([step 26](../step-26-know-the-exam/) brings the scores together), and for every miss read the section the answer names. A question marked *PCDV-F only* tests a part of the book that CCDV-F doesn't cover; Panaversity's PCDV-F does.
+
+**1.** A provider starts a pilot of its contracts worker at a new law firm. Two weeks later the firm says the pilot "didn't feel right", and the provider has no numbers to argue with. What was missing? *Choose one.*
+
+- **A.** A discount for the pilot period, so the firm judges the worker more kindly.
+- **B.** A demonstration on the provider's own sample contracts, so the firm sees the worker at its best.
+- **C.** Success criteria agreed with the firm before the pilot started, with the measures that decide it.
+- **D.** A longer pilot of two months, so the firm has more time to get used to the worker.
+
+**2.** A team needs a golden set for a new client's documents. An engineer offers to label 30 cases quickly from what "seems right". Who should supply the expected answers? *Choose one.*
+
+- **A.** The client's own expert, from the client's own past cases, with the engineer checking the format.
+- **B.** The worker itself, run on each case, with its answers kept wherever they look plausible.
+- **C.** The engineer, since they know the worker best and can label cases faster than anyone at the client.
+- **D.** A public benchmark of similar documents, since it has already been labelled by experts.
+
+**3.** Adding each new client to a multi-tenant worker has meant a code change and a deploy. A third client is signing next week. What approach fits better? *Choose one.*
+
+- **A.** A branch in the repository per client, merged into the main branch whenever the client signs.
+- **B.** Onboarding as data: an organization, roles, policies, a memory store, a budget and a price, set by script.
+- **C.** A feature flag per client in the code, switched on when the client's contract is signed.
+- **D.** A copy of the codebase per client, so each client's changes can't affect anyone else's worker.
+
+**4.** A third company is added to a worker that already serves two. Which two checks should pass before the new company's first real document is processed? *Choose two.* *Choose two.*
+
+- **A.** A review of the model provider's latest release notes.
+- **B.** Its own golden set, run against its own policies and memory.
+- **C.** A load test that doubles every company's daily volume.
+- **D.** The cross-tenant suite, run with all three companies present.
+
+**5.** During a pilot, a new client's supplier sends invoices in two currencies, which the worker has never seen. What should the worker do with these invoices? *Choose one.*
+
+- **A.** Ask the model to guess the client's currency rule from the invoice wording.
+- **B.** Skip them silently, since the pilot is about the common invoices, not the unusual ones.
+- **C.** Hold them with a clear reason for a person, until a rule or lesson for them is approved.
+- **D.** Convert them at today's rate and close them, since conversion is a simple calculation.
+
+**6.** A client's policy requires two approvers on any payment above a threshold. The worker's other clients need only one. Where should this rule live? *Choose one.*
+
+- **A.** In a code branch used only for that client's worker, deployed separately.
+- **B.** In the worker's system prompt, with a note saying which client it applies to.
+- **C.** In the worker's shared memory, so it can learn when two approvers are needed.
+- **D.** In that client's policy data, enforced by the action layer for that client only.
+
+**7.** A pilot report says "accuracy 97%". The client's finance lead asks what that means. Which report would answer best? *Choose one.*
+
+- **A.** First-time-right rate with its range and sample size, plus held and corrected cases, cost and margin.
+- **B.** A selection of the worker's best runs, so the client sees what the worker can do at its best.
+- **C.** The same 97%, repeated with the date range of the pilot so the client knows when it was measured.
+- **D.** A comparison with the accuracy of a leading public model benchmark on general documents.
+
+**8.** In a pilot, the worker uses the largest model for every step. Accuracy meets the target but cost per outcome is twice the price. What should the team try first? *Choose one.*
+
+- **A.** Try a smaller tier on the simpler steps against the golden set, keeping the large one where needed.
+- **B.** Remove human review from the pilot, since review is the most expensive part of each case.
+- **C.** Raise the price to twice what the client agreed, since the pilot's accuracy target was met.
+- **D.** Switch every step to the smallest tier at once, and accept whatever accuracy it gives.
+
+**9.** Your repository's `.mcp.json` adds a Neon MCP server, and local sessions use it. A cloud thread in your Claude project can't see the Neon tools. What gives cloud threads MCP tools? *Choose one.*
+
+- **A.** Moving the server from `.mcp.json` into `.claude/settings.json`, which cloud threads load.
+- **B.** A line in CLAUDE.md naming the server, which cloud threads read and then connect to.
+- **C.** The connectors on your claude.ai account, because cloud threads don't load `.mcp.json`.
+- **D.** The server's URL set as a variable in the cloud environment, which threads read as MCP config.
+
+**10.** At the end of a pilot, the provider found two risks the client had not asked about: one supplier's documents fail half the time, and review cost is higher than planned. What should the pilot report do? *Choose one.*
+
+- **A.** Leave both risks out, since the client didn't ask and the pilot met its targets.
+- **B.** Mention them only in a call, so there is no written record the client could use later.
+- **C.** Promise both will be fixed before go-live, without saying how or by when.
+- **D.** State both risks plainly, with their evidence and what the provider will do about each.
+
+### Answers
+
+<details>
+<summary>Open the answers only after you have answered all ten</summary>
+
+**1. C.** A pilot is time-boxed and measured: success criteria are agreed first, so the result is a decision, not a feeling. (A) price does not give anyone numbers to decide on; (B) the firm's own work is what it needs evidence on; (D) without agreed measures, a longer pilot ends in the same argument. *Domain 4, Evaluation Design. Read:* [24.1 From a quality goal to a measure](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/from-a-quality-goal-to-a-measure/)
+
+**2. A.** Golden sets are written with the expert: real cases from the customer's work, with the customer's answers. (B) grading the worker against its own answers measures nothing; (C) the engineer's guess may not be the client's correct answer; (D) generic cases miss the client's own rules and suppliers. *Domain 4, Evaluation Design. Read:* [24.2 Golden sets, written with the expert](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/golden-sets/)
+
+**3. B.** A new company is configuration, never code: one script creates it, and the same tests run with it included. (A) still a code change per client, with merge conflicts to match; (C) flags in code grow with every client and still need a deploy; (D) copies drift apart and every fix must be made many times. *Domain 2, Configuration and SDLC Integration. Read:* [30.5 Configuration that travels](https://agentfactory.panaversity.org/building-ai-workers/shipping-claude-applications/configuration-that-travels/)
+
+**4. B, D.** With a new tenant, prove isolation again with everyone present, and prove quality on the new tenant's own work. (A) unrelated to whether this company is set up correctly; (C) useful later, but it does not show the new company is isolated or served well. *Domain 7, Deterministic Guardrails and Least Privilege. Read:* [18.13 How do you prove companies stay apart?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/proving-the-sign-in-keeps-companies-apart/)
+
+**5. C.** New situations are held for a person with a reason. Held cases are evidence for the dream and for the pilot report. (A) a guess is not the client's rule and may move money wrongly; (B) silent skips hide exactly what the pilot needs to show; (D) the client's rule for currency may not be today's rate. *PCDV-F only (Chapter 31, not on CCDV-F). Read:* [31.12 What can go wrong](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/what-can-go-wrong/)
+
+**6. D.** Policy is per company and enforced in code; memory and prompts never hold a company's limits. (A) per-client code is the drift that onboarding as data avoids; (B) a prompt rule is not enforced and can leak to other clients; (C) shared memory reaches every client, and memory never sets policy. *PCDV-F only (Chapter 31, not on CCDV-F). Read:* [31.8 Memory never overrides policy](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/memory-never-overrides-policy/)
+
+**7. A.** A pilot report gives the evidence a customer decides on: accuracy with its range, cost, margin, risks and what was learned. (B) cherry-picked runs are not evidence for a decision; (C) one number, still with no range, sample or cost; (D) a benchmark says nothing about the client's own work. *Domain 4, Evaluation Design. Read:* [24.6 Metrics you can defend](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/metrics-you-can-defend/)
+
+**8. A.** Model choice is measured: test a cheaper tier per step on the golden set, and keep quality above the agreed bar. (B) review cost was not the problem, and it protects the client; (C) the client agreed a price; the cost is the provider's to fix; (D) accuracy may fall below the target the pilot must meet. *Domain 5, Model Tier Selection and Release Planning. Read:* [29.3 Tiers: quality, latency and cost](https://agentfactory.panaversity.org/building-ai-workers/model-selection-and-cost/tiers/)
+
+**9. C.** Cloud threads skip `.mcp.json`; their MCP tools come from the claude.ai account's connectors. Checked against Anthropic's docs in December 2026. (A) cloud threads don't apply that file either; (B) CLAUDE.md is instructions, not a server list; (D) environment variables are not an MCP server list. *Domain 3, Claude Code Customization and Extension. Read:* [12.7 The same agent outside the app](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/outside-the-app/)
+
+**10. D.** A pilot report includes risks and what was learned, with evidence, because the customer is deciding on the whole service. (A) hiding known risks breaks the trust the service is sold on; (B) an unrecorded risk can't be tracked or fixed; (C) a promise with no plan is not evidence. *PCDV-F only (From Skills to Income, not on CCDV-F). Read:* [From Skills to Income](https://agentfactory.panaversity.org/from-skills-to-income/overview/)
+
+</details>
+
 ## Submission checklist
 
 Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ Do not open a pull request to the bootcamp repo.
@@ -116,6 +217,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] Multan's golden set has 30 cases you confirmed, with results before and after the pilot
 - [ ] Tenant isolation: the session matrix and cross-tenant suite pass with three companies, and nothing Multan's worker learned reached another company
 - [ ] `eval-report.md`, `run.md`, `trace.png` and `portal.png` are committed
+- [ ] **Practice questions:** you answered this step's ten practice questions on your own, without AI, and `NOTES.md` records your score and, for each miss, its domain and the book section you re-read
 - [ ] **[Decisions](../docs/design-calls.md):** the Decisions table in `NOTES.md` has this step's design call, marked Me, with the options you weighed and why, committed before the code that builds it, and every other choice that matters, with who decided it
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-24-done` and pushed

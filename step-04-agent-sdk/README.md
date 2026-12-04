@@ -115,6 +115,107 @@ Add the acceptance check from my design call. At least, it refuses to hand over 
 - Tests for the permission callback, the approval and the acceptance check
 - One real run per company on the Agent SDK
 
+## Practice questions
+
+> 📝 **Practice in the CCDV-F 1.1 style.** Ten scenario questions, written like the exam's: each shows a developer's system at the moment something goes wrong, and says how many answers to choose. Answer on your own, without AI, in about two minutes each, then check all ten against the answers at the end. They were written for this bootcamp, not taken from the exam, and they aren't graded. Record your score in `NOTES.md` ([step 26](../step-26-know-the-exam/) brings the scores together), and for every miss read the section the answer names. A question marked *PCDV-F only* tests a part of the book that CCDV-F doesn't cover; Panaversity's PCDV-F does.
+
+**1.** A bookkeeping firm's worker runs on the Claude Agent SDK. Policy says every call to `post_journal_entry` must first write an audit line. The rule is in the system prompt, and a review found eleven postings with no audit line. What is the most reliable fix? *Choose one.*
+
+- **A.** A check at the end of each month that lists postings with no audit line, for a person to fix by hand.
+- **B.** A firmer system prompt, with the rule in capitals and an example of a posting that has its audit line.
+- **C.** A second agent that reads each finished run and writes any audit lines the first agent missed.
+- **D.** A `PreToolUse` hook on `post_journal_entry` that writes the audit line, and denies the call if the write fails.
+
+**2.** A developer moves a claims worker to the Agent SDK. Permission prompts keep interrupting test runs, so they set the permission mode to `bypassPermissions` and plan to ship it that way. What should they do instead? *Choose one.*
+
+- **A.** Keep `bypassPermissions` in production, and have someone review the full run log for anything harmful each morning.
+- **B.** Keep `bypassPermissions`, but add a system prompt telling the worker to ask before any tool that has an effect.
+- **C.** Name the `default` mode, let only read-only tools run unasked, and send each tool with an effect through one tested rule.
+- **D.** Switch to the plan mode in production, so the worker only ever plans and never runs a tool at all.
+
+**3.** An Agent SDK worker has `approve_payment` on its list of allowed tools. The team also wrote a permission callback that refuses payments over $1,000, but a $4,000 payment went through and the callback never ran. Why? *Choose one.*
+
+- **A.** The callback ran but returned too late, because callbacks run after a tool has finished.
+- **B.** A tool on the allow list runs without asking, so the call was decided before it could reach the callback.
+- **C.** Callbacks apply only to built-in tools, so custom tools need their limits in their descriptions.
+- **D.** The model ignored the callback's answer because the payment request in the prompt was urgent.
+
+**4.** An Agent SDK run for a logistics firm returns a polite final message, and the developer marks the job done. The result message also reports that the run ended on its turn limit after 25 turns. What should the code do? *Choose one.*
+
+- **A.** Read how each run ended from the result's fields, and treat a run stopped by a limit as unfinished.
+- **B.** Trust the final text, since the SDK produced it after the run, so it reflects whatever work was completed.
+- **C.** Ignore the result message, because it holds only billing data that the finance team reads each month.
+- **D.** Raise the turn limit to 100, so runs like this one always reach a natural end before they stop.
+
+**5.** Before Claude touches the SDK worker, you want it to read the code, list which files the new approval hook would change, and wait for your agreement. Which Code tab permission mode fits this first pass? *Choose one.*
+
+- **A.** Auto mode, which has a background classifier check every action before it is allowed to run.
+- **B.** Manual mode, which asks before each edit, so you can refuse any change you do not want.
+- **C.** Plan mode, which explores the code and proposes a plan without editing any source files.
+- **D.** Accept edits mode, which makes the file changes and shows you each diff once it is done.
+
+**6.** A purchasing worker must not release a payment until a manager approves it, and managers sometimes answer the next day. Which design fits? *Choose one.*
+
+- **A.** Keep the process running inside the permission callback, checking the approvals table every minute for up to a day.
+- **B.** Ask the model to wait in its reasoning until a manager types "approved" in the conversation.
+- **C.** Let the payment run, and send the manager a note so they can reverse it the next day if they disagree.
+- **D.** Record the pending call, end the run as "needs approval", and resume it with the manager's decision when it arrives.
+
+**7.** An Agent SDK worker behaves differently in CI than on the developer's laptop. On the laptop it picks up a personal settings file and a CLAUDE.md from the home folder; in CI there are none. What should the team do? *Choose one.*
+
+- **A.** Set every option that loads files from the machine to empty, and give each environment only its own configuration.
+- **B.** Copy the developer's personal files into the CI image, so both environments load the same set of files.
+- **C.** Run the worker in CI with a stronger model, so it no longer depends on the extra guidance the files gave.
+- **D.** Commit the home-folder files to the repository, so every developer loads the same personal settings too.
+
+**8.** An AP worker on the Agent SDK needs only four read-only lookups from its connector. A review finds it can also run shell commands, write files and fetch web pages through the SDK's built-in tools. Which change follows least privilege? *Choose one.*
+
+- **A.** Keep the built-in tools, and add a hook that logs every shell command so the team can review them later.
+- **B.** Give the worker only the four connector tools, and turn off every built-in tool it doesn't need.
+- **C.** Keep the built-in tools, but tell the worker in its instructions to use only the four connector tools.
+- **D.** Move the worker into a container, so that a shell command can't reach anything important on the host.
+
+**9.** A team moved its worker from a hand-written loop to an agent SDK. Which TWO jobs does the SDK still leave to the team? *Choose two.*
+
+- **A.** Calling the model again after each tool result, until the stop reason says it is done.
+- **B.** Sending each tool's result back to the model, matched to the id of its call.
+- **C.** Deciding where the run's traces go, and what may leave the company in them.
+- **D.** Deciding what the worker's process inherits, such as environment variables and files.
+
+**10.** A clinic's worker runs on an agent SDK whose tracing is on by default. A privacy review finds full prompts, patient names included, in the vendor's tracing dashboard. What should the team have done before the first run? *Choose one.*
+
+- **A.** Shortened the prompts, so that each trace holds less text and less personal data overall.
+- **B.** Decided where traces go, kept the default off until agreeing what may leave, and used a store they control.
+- **C.** Asked the model not to include patient names in its answers, so the traces would hold none of them.
+- **D.** Moved to a model that doesn't log prompts, since the model itself decides what each trace records.
+
+### Answers
+
+<details>
+<summary>Open the answers only after you have answered all ten</summary>
+
+**1. D.** A hook runs at a fixed moment in code, so a required action happens every time, not when the model remembers. (A) finds the failures weeks later and enforces nothing at the moment of the call; (B) still leaves a required action to the model's discretion, which is what failed eleven times; (C) records the gap after the posting, instead of making the audit happen first. *Domain 1, Agent SDK Construction and Hooks. Read:* [28.5 Hooks as deterministic enforcement](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/hooks-as-deterministic-enforcement/)
+
+**2. C.** Never use a setting that skips every check; name the mode yourself and route every effect through a rule you wrote and tested. (A) finds harm after it has happened, with nothing to stop it first; (B) turns every check off and leaves only an instruction the model may not follow; (D) stops the worker doing its job instead of deciding which calls may run. *Domain 1, Agent SDK Construction and Hooks. Read:* [22.5 Who decides whether a tool may run?](https://agentfactory.panaversity.org/building-ai-workers/agent-sdks/who-may-run-a-tool/)
+
+**3. B.** The allow list is for tools that may run without asking; a tool with an effect stays off it, so your rule gets the final say. (A) the callback is asked before the tool runs, when nothing else has decided the call; (C) custom tools go through the same permission chain as built-in ones; (D) the model never sees or overrides a permission decision; code makes it. *Domain 1, Agent SDK Construction and Hooks. Read:* [22.5 Who decides whether a tool may run?](https://agentfactory.panaversity.org/building-ai-workers/agent-sdks/who-may-run-a-tool/)
+
+**4. A.** Read what each run was given and how it ended, in whichever form the SDK reports it. (B) the last text can sound finished when the run was cut off; (C) the result message says how the run ended; that is the first thing to read; (D) hides the signal without checking whether the work is done, at four times the possible cost. *Domain 4, Failure-Mode Diagnosis. Read:* [22.3 What does an SDK tell me about a run?](https://agentfactory.panaversity.org/building-ai-workers/agent-sdks/one-run-start-to-finish/)
+
+**5. C.** Plan mode reads and proposes but does not edit source; you change mode once the plan is agreed. Checked against Anthropic's docs in December 2026. (A) the classifier lets safe edits through with no plan for you to agree; (B) it starts editing at once; you judge single changes, not a plan; (D) it edits files before you have agreed to anything. *Domain 3, Claude Code Operation. Read:* [12.3 Permissions, and plan before you act](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/permissions-and-plan/)
+
+**6. D.** An approval that may take a day pauses the run and hands the call back; the run resumes with the decision. (A) ties up a live process for hours and loses the call if it restarts; (B) the model can't wait, and a typed word in the chat is not a recorded approval; (C) moves money before the approval it needs. *Domain 1, Agent SDK Construction and Hooks. Read:* [22.5 Who decides whether a tool may run?](https://agentfactory.panaversity.org/building-ai-workers/agent-sdks/who-may-run-a-tool/)
+
+**7. A.** Let each run read only the configuration written for it, and set every default that loads files to empty. (B) spreads one person's settings to every run, and they will drift again; (C) changes the model to hide a configuration difference; (D) makes personal files part of the product without review of what they set. *Domain 2, Configuration and SDLC Integration. Read:* [30.5 Configuration that travels](https://agentfactory.panaversity.org/building-ai-workers/shipping-claude-applications/configuration-that-travels/)
+
+**8. B.** Give a worker only the tools its job needs, and read the tool list each run reports. (A) records risky calls instead of removing tools the job never needs; (C) an instruction is not a limit; the tools are still there to be called; (D) contains the damage but still hands the worker tools its job doesn't need. *Domain 7, Deterministic Guardrails and Least Privilege. Read:* [22.4 Which tools can the worker see, and where does each call run?](https://agentfactory.panaversity.org/building-ai-workers/agent-sdks/tools-and-where-each-call-runs/)
+
+**9. C, D.** An SDK runs the loop, not your runtime: what the process inherits, where files and traces go, spend and upgrades stay yours. (A) the loop itself is exactly what an SDK takes over; (B) the SDK now runs the loop, including returning results with their ids. *Domain 1, Agent SDK Construction and Hooks. Read:* [22.9 What does an SDK still leave to me?](https://agentfactory.panaversity.org/building-ai-workers/agent-sdks/what-an-sdk-still-leaves-to-you/)
+
+**10. B.** Decide where traces go before the first run, and turn the default off until you have agreed what may leave. (A) less text is still personal data sent to a place nobody chose; (C) the names are in the inputs the trace records, not only in the answers; (D) the SDK's tracing setting decides what is exported, not the model. *Domain 2, Application Boundary and Surface Behavior. Read:* [22.8 Where do traces go?](https://agentfactory.panaversity.org/building-ai-workers/agent-sdks/where-traces-go/)
+
+</details>
+
 ## Submission checklist
 
 Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ Do not open a pull request to the bootcamp repo.
@@ -127,6 +228,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] `propose_ready_to_pay` is denied for any invoice that isn't a full match, and allowed calls wait for your approval
 - [ ] `run.md` and `trace.png` show one run with one approval and one rejection
 - [ ] **Project defence** recorded and linked in NOTES.md (milestone 1)
+- [ ] **Practice questions:** you answered this step's ten practice questions on your own, without AI, and `NOTES.md` records your score and, for each miss, its domain and the book section you re-read
 - [ ] **[Decisions](../docs/design-calls.md):** the Decisions table in `NOTES.md` has this step's design call, marked Me, with the options you weighed and why, committed before the code that builds it, and every other choice that matters, with who decided it
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-04-done` and pushed

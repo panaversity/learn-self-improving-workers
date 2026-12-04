@@ -102,6 +102,107 @@ Generate 20 sample invoice files in evals/files/, including two poor scans, one 
 - The files golden set, including scans, a duplicate and a credit line
 - A test that an unsure field is never written without the clerk
 
+## Practice questions
+
+> 📝 **Practice in the CCDV-F 1.1 style.** Ten scenario questions, written like the exam's: each shows a developer's system at the moment something goes wrong, and says how many answers to choose. Answer on your own, without AI, in about two minutes each, then check all ten against the answers at the end. They were written for this bootcamp, not taken from the exam, and they aren't graded. Record your score in `NOTES.md` ([step 26](../step-26-know-the-exam/) brings the scores together), and for every miss read the section the answer names. A question marked *PCDV-F only* tests a part of the book that CCDV-F doesn't cover; Panaversity's PCDV-F does.
+
+**1.** An expense worker accepts receipt photos from phones. Requests for some iPhone photos fail with a 400 saying the image doesn't match its media type. The code labels every upload `image/jpeg`. What is the fix? *Choose one.*
+
+- **A.** Label every upload `application/octet-stream`, so the API works out the type of each file by itself.
+- **B.** Retry the failed requests with backoff, since media-type errors often clear on a second attempt.
+- **C.** Switch to a larger model tier, which can read more image formats than the current one supports.
+- **D.** Check each file's real type, convert unsupported ones such as HEIC, and send the type that matches the bytes.
+
+**2.** A worker in the staging workspace sends a file id copied from a production log, and gets a 404. A developer suggests retrying. What is the right response? *Choose one.*
+
+- **A.** Make the production workspace's files public, so that staging can read any file id taken from production.
+- **B.** Upload the file in the workspace that uses it, store each id with that workspace, and never take outside ids.
+- **C.** Copy the production API key into staging, so staging can read the production workspace's files.
+- **D.** Retry with backoff, since a 404 on a file id usually means the file is still being processed.
+
+**3.** A contract worker sends the same 40-page master agreement, encoded inline, in every request of a long review. What should change? *Choose one.*
+
+- **A.** Upload the agreement once through the Files API, and send its file id in each request instead of the whole file.
+- **B.** Convert the PDF to plain text by hand before each session, so that each request carries less data.
+- **C.** Send only the first ten pages in each request, since the key terms of an agreement usually come early.
+- **D.** Send the agreement only in the first request, since the model keeps documents for the whole session.
+
+**4.** An invoice worker uploads PDFs through the Files API and then sends each PDF's file id inside an image content block. Every request fails with a 400 that names the content block. What is wrong? *Choose one.*
+
+- **A.** The file id has expired, so the PDF must be uploaded again before each request.
+- **B.** The PDF is too large for one request, so it must be split into pages first.
+- **C.** A PDF's id belongs in a document block; an image block takes only an image's id.
+- **D.** The request needs a beta header for PDFs, which turns image blocks into document blocks.
+
+**5.** A customs broker's worker sends every page of a 200-page shipping file to read one consignment number that is always on page 1. What should change? *Choose one.*
+
+- **A.** Send only the pages the task needs, and check what comes back before code uses it.
+- **B.** Send the whole file but ask the model to read only the first page of it.
+- **C.** Compress the file before sending, so the 200 pages take up less space.
+- **D.** Send the whole file in a batch at night, so its size costs half as much.
+
+**6.** A worker reads totals from scanned invoices. On a blurred scan, it returns a total with no sign of doubt, and the total was wrong. What is the better design? *Choose one.*
+
+- **A.** Retry each scan three times, and keep the total that comes back most often across the three tries.
+- **B.** Ask the model to be more careful with blurred scans, and to double-check its reading of each total.
+- **C.** Ask for a confidence per field, check values against the purchase order, and send doubtful ones to a person.
+- **D.** Reject every scanned invoice, and ask suppliers to send only digital PDFs from now on.
+
+**7.** A developer's prompt works well when tested in the claude.ai chat app, but in the product, through the API, the worker formats answers differently and misses a rule. Why, and what should the developer do? *Choose one.*
+
+- **A.** The API uses a weaker model than the chat app does, so the product should switch to the app's model.
+- **B.** The API ignores system prompts, so the rule must move into the user message of every single request.
+- **C.** The chat app remembers the developer's earlier chats, so the product must replay those chats too.
+- **D.** Each surface adds its own context; put all the model must know in the request, and treat the app's result as a try.
+
+**8.** A worker receives a 600-page scanned contract bundle and the request fails because it is over the size limit. What should the code do? *Choose one.*
+
+- **A.** Send the bundle in a batch, since batches accept larger files than realtime.
+- **B.** Split the PDF, or send fewer pages per request, within the documented limits.
+- **C.** Retry with backoff, since size errors often clear when the service is less busy.
+- **D.** Raise `max_tokens`, so the response has room for a document of this size.
+
+**9.** An ingestion worker's logs show four kinds of failed request. Which TWO should the code fix rather than retry? *Choose two.*
+
+- **A.** A 404 for a file id that this workspace can't see.
+- **B.** A 529 `overloaded_error` during a busy hour.
+- **C.** A 500 `api_error` from the service.
+- **D.** A 400 saying the media type is not supported.
+
+**10.** A clinic's worker uploads scanned referral letters through the Files API to reuse them. A privacy review finds the uploads are never deleted. What should the team have written down, and done? *Choose one.*
+
+- **A.** Nothing, since files uploaded through the API are deleted automatically when the session ends.
+- **B.** For each environment, what is kept and for how long, and delete each uploaded file when its retention ends.
+- **C.** Only that the files are encrypted, since encryption makes keeping them for any length of time safe.
+- **D.** Only the file ids, so that a patient can later ask which uploads hold their letter.
+
+### Answers
+
+<details>
+<summary>Open the answers only after you have answered all ten</summary>
+
+**1. D.** Check the media type before you send, and treat a file error as yours to fix. (A) the API needs a supported type that matches the bytes; (B) a mislabelled file fails the same way every time; (C) accepted formats belong to the API, not the model tier. *Domain 2, Integration Resilience. Read:* [30.3 Images, documents and the Files API](https://agentfactory.panaversity.org/building-ai-workers/shipping-claude-applications/images-documents-and-files/)
+
+**2. B.** Send a file once and reuse its id, stored with the workspace that can read it; a 404 on a file id is yours to fix. (A) breaks the separation between environments to save an upload; (C) spreads a production key into staging, which is the boundary to keep; (D) the id belongs to another workspace, so it will never be found here. *Domain 2, Integration Resilience. Read:* [30.3 Images, documents and the Files API](https://agentfactory.panaversity.org/building-ai-workers/shipping-claude-applications/images-documents-and-files/)
+
+**3. A.** Send a file once and reuse its id. (B) adds manual work and may lose tables and layout; (C) drops pages the review may need; (D) the API keeps nothing between requests. *Domain 2, Messages API Mechanics. Read:* [30.3 Images, documents and the Files API](https://agentfactory.panaversity.org/building-ai-workers/shipping-claude-applications/images-documents-and-files/)
+
+**4. C.** A PDF or a text file goes in a document block, and an image in an image block. (A) an expired or missing id gives a different error; (B) the error names the block, not the size; (D) no header changes which block a PDF belongs in. *Domain 2, Integration Resilience. Read:* [30.3 Images, documents and the Files API](https://agentfactory.panaversity.org/building-ai-workers/shipping-claude-applications/images-documents-and-files/)
+
+**5. A.** Send only what the task needs, and check what comes back before code uses it. (B) every page still crosses the boundary and is paid for; (C) the model still reads every page as input; (D) still sends 199 pages the task never needs. *Domain 2, Application Boundary and Surface Behavior. Read:* [30.2 What crosses the application boundary](https://agentfactory.panaversity.org/building-ai-workers/shipping-claude-applications/what-crosses-the-boundary/)
+
+**6. C.** Check each value against something the model didn't write, and send everything the invoice can't settle to a person. (A) repeating a misreading can make it more common, not more right; (B) the model checking itself can't see better; (D) stops the work for most suppliers instead of handling doubt. *Domain 6, Structured Output and Defensive Parsing. Read:* [25.9 Validate before downstream code uses it](https://agentfactory.panaversity.org/building-ai-workers/prompts-and-structured-output/validate-before-use/)
+
+**7. D.** If the model should know it, put it in the request; a result on another surface is a try, not a test. (A) the difference is what each surface sends, not a hidden weaker model; (B) the API honours system prompts; the rule was never in the request; (C) copying chat history doesn't make the product's requests complete. *Domain 2, Application Boundary and Surface Behavior. Read:* [30.1 One model, many surfaces](https://agentfactory.panaversity.org/building-ai-workers/shipping-claude-applications/one-model-many-surfaces/)
+
+**8. B.** A file over a limit is yours to fix: split it, shrink it, or send fewer files per request. (A) the per-request limits still apply in a batch; (C) a request over a limit fails every time; (D) the output cap has nothing to do with input size. *Domain 2, Integration Resilience. Read:* [30.3 Images, documents and the Files API](https://agentfactory.panaversity.org/building-ai-workers/shipping-claude-applications/images-documents-and-files/)
+
+**9. A, D.** Never retry a bad request or a missing file; wait or fall back only on the service's own faults. (B) overload passes, so the SDK's retries suit it; (C) a server error is the service's, so a retry suits it. *Domain 2, Integration Resilience. Read:* [30.4 Errors by class: retry, fall back or fix](https://agentfactory.panaversity.org/building-ai-workers/shipping-claude-applications/errors-by-class/)
+
+**10. B.** Send only what the task needs, check what comes back, and write down for each environment what is kept and for how long. (A) uploaded files stay until they are deleted; (C) encryption doesn't change how long personal data is kept; (D) records the files without limiting how long they are kept. *Domain 2, Application Boundary and Surface Behavior. Read:* [30.2 What crosses the application boundary](https://agentfactory.panaversity.org/building-ai-workers/shipping-claude-applications/what-crosses-the-boundary/)
+
+</details>
+
 ## Submission checklist
 
 Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ Do not open a pull request to the bootcamp repo.
@@ -114,6 +215,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] `eval-report.md` reports field accuracy, how often the clerk was asked and cost per file
 - [ ] Tenant isolation: one company's files can't be read, listed or extracted by another, and the cross-tenant suite passes
 - [ ] `run.md`, `trace.png` and `portal.png` show a run from an uploaded PDF
+- [ ] **Practice questions:** you answered this step's ten practice questions on your own, without AI, and `NOTES.md` records your score and, for each miss, its domain and the book section you re-read
 - [ ] **[Decisions](../docs/design-calls.md):** the Decisions table in `NOTES.md` has this step's design call, marked Me, with the options you weighed and why, committed before the code that builds it, and every other choice that matters, with who decided it
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-15-done` and pushed

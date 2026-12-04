@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-labelledby="t d" xmlns:c2pa="http://c2pa.org/manifest">
   <title id="t">Build and Sell Self Improving AI Workers: The CCDV-F Bootcamp Part II</title>
-  <desc id="d">Under development. Events reach a hosted AI worker on Claude Managed Agents, which acts only through an action layer and records every step in Neon. A second loop, dreaming, proposes lessons that pass a regression run and an approval before a new memory version is published.</desc>
+  <desc id="d">Events reach a hosted AI worker on Claude Managed Agents, which acts only through an action layer and records every step in Neon. A second loop, dreaming, proposes lessons that pass a regression run and an approval before a new memory version is published.</desc>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#0b1020"/><stop offset="0.55" stop-color="#121a36"/><stop offset="1" stop-color="#1a1640"/>
@@ -43,11 +43,10 @@
       <rect x="244" y="378" width="168" height="40" rx="20" fill="#a08cff" fill-opacity="0.14" stroke="#a08cff"/>
       <text x="328" y="404" fill="#d6ccff">PCDV-F prep</text>
       <rect x="424" y="378" width="124" height="40" rx="20" fill="#2fd3bd" fill-opacity="0.14" stroke="#2fd3bd"/>
-      <text x="486" y="404" fill="#a8f0e4">25 steps</text>
+      <text x="486" y="404" fill="#a8f0e4">28 steps</text>
     </g>
-    <rect x="64" y="436" width="484" height="44" rx="12" fill="#3a2a06" stroke="#fbbf24" stroke-width="2"/>
-    <rect x="64" y="436" width="484" height="44" rx="12" fill="url(#stripes)"/>
-    <text x="306" y="465" fill="#fde3a7" font-size="18" font-weight="800" letter-spacing="2" text-anchor="middle">UNDER DEVELOPMENT</text>
+    <rect x="64" y="436" width="484" height="44" rx="12" fill="#06291f" stroke="#2fd3bd" stroke-width="2"/>
+    <text x="306" y="465" fill="#a8f0e4" font-size="18" font-weight="800" letter-spacing="2" text-anchor="middle">EVERY STEP READY TO BUILD</text>
     <text x="64" y="520" fill="#8f9bc8" font-size="17">Agent loop · Agent SDK · Managed Agents · Evals · Guardrails</text>
     <text x="64" y="546" fill="#8f9bc8" font-size="17">Action layer · Memory · Dreaming · The promotion gate</text>
     <text x="64" y="572" fill="#8f9bc8" font-size="17">Review desk · Service levels · Pricing by outcome · Capstone</text>

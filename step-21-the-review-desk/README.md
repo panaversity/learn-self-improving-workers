@@ -109,6 +109,107 @@ Seed a month of closed invoices on the step-21 branch with known errors I choose
 - Reviewer access tests: queued cases only, recorded, never across companies by accident
 - A wrong finding that becomes a correction and a candidate lesson through the gate
 
+## Practice questions
+
+> 📝 **Practice in the CCDV-F 1.1 style.** Ten scenario questions, written like the exam's: each shows a developer's system at the moment something goes wrong, and says how many answers to choose. Answer on your own, without AI, in about two minutes each, then check all ten against the answers at the end. They were written for this bootcamp, not taken from the exam, and they aren't graded. Record your score in `NOTES.md` ([step 26](../step-26-know-the-exam/) brings the scores together), and for every miss read the section the answer names. A question marked *PCDV-F only* tests a part of the book that CCDV-F doesn't cover; Panaversity's PCDV-F does.
+
+**1.** An insurer's claims worker closes 4,000 claims a month. A team lead suggests a person checks every tenth claim, picked by claim number. Which sampling rule finds more errors for the same effort? *Choose one.*
+
+- **A.** Only the largest claims each month, since those carry the most money if they are wrong.
+- **B.** A random share of all claims, plus every claim that is large, from a new party, or touched by a new lesson.
+- **C.** Only the claims the worker marked as low confidence, since those are the ones most likely to be wrong.
+- **D.** Every tenth claim by number, as suggested, since a fixed rule is fair and easy to explain.
+
+**2.** A reviewer checked 50 of a company's closed invoices this week and found 2 wrong. The account manager wants to tell the client "our error rate is 4%". What should the weekly report say instead? *Choose one.*
+
+- **A.** The 4% with its range and the sample size, since 2 in 50 is consistent with a wide range of true rates.
+- **B.** Nothing until the sample reaches 1,000 invoices, so the rate is precise before anyone sees it.
+- **C.** 0%, since the two errors were corrected before the client noticed them.
+- **D.** Exactly 4%, since the sample was random and so it gives the true error rate for the week.
+
+**3.** A team uses a model as a judge to grade the worker's output, and people review a sample of the same items. Which number tells the team whether it can trust the judge on the rest? *Choose one.*
+
+- **A.** How many items the judge graded this week compared with last week.
+- **B.** How often the judge gave a passing grade across every item it graded.
+- **C.** How often the judge's verdict matched the reviewer's on the same items.
+- **D.** How long the judge took to grade each item compared with the reviewer.
+
+**4.** Reviewers at a service firm sort what they find as "bad" or "fine". The dream can't learn much from it and the managers can't see trends. What should the review contract add? *Choose one.*
+
+- **A.** A free-text comment box for each item, so reviewers can explain every finding fully.
+- **B.** More reviewers per item, so that every item is judged by at least three different people.
+- **C.** A score from 1 to 10 for each item, so reviewers can say how bad each problem was.
+- **D.** Named error types, each with a definition, so findings can be counted and traced to a cause.
+
+**5.** A reviewer at the service provider needs to see one client company's closed case. The provider's staff have no role in that company's account. What access design fits best? *Choose one.*
+
+- **A.** A reviewer role whose access to a case is granted per review item and written to the case record.
+- **B.** A permanent admin role in every client company, so reviewers never have to wait for access.
+- **C.** A copy of each sampled case sent to the reviewer by email, so no access to the system is needed.
+- **D.** A shared login for the review team, kept in a password manager and rotated every month.
+
+**6.** A reviewer finds that a closed invoice was paid to the wrong supplier account. Which two things should happen next? *Choose two.* *Choose two.*
+
+- **A.** A new rule in the system prompt naming the wrong account.
+- **B.** A direct edit to the payment row, so the books show the right supplier.
+- **C.** An observation for the dream, so the cause can become a lesson.
+- **D.** A correction through the action layer, with the reason recorded.
+
+**7.** A worker's error rate on reviewed items has risen for three weeks. The review queue shows most errors are on invoices touched by one lesson promoted a month ago. What is the best response? *Choose one.*
+
+- **A.** Retrain the judge on this month's errors, so it catches them before they reach the client.
+- **B.** Roll back that lesson and open a candidate to fix its cause through the promotion protocol again.
+- **C.** Switch the worker to a larger model, since a stronger model may avoid the lesson's mistakes.
+- **D.** Raise the share of invoices a person reviews, until the error rate falls back to where it was.
+
+**8.** A team asks whether it can stop the human review desk now that its model judge agrees with reviewers 92% of the time. What is the soundest answer? *Choose one.*
+
+- **A.** Keep reviewing every item by hand, since a judge can never be trusted on any item at all.
+- **B.** Keep a smaller sampled review, because the judge must stay calibrated and its 8% can hide new errors.
+- **C.** Stop it only for the largest clients, since their invoices are most likely to be checked by them.
+- **D.** Stop it, since 92% agreement means the judge is as good as the reviewers on every item.
+
+**9.** Your project has a `release` skill that tags a version and publishes the worker. You want it to run only when you type `/release`, never because Claude decided a release seemed useful. What do you change? *Choose one.*
+
+- **A.** Add `disable-model-invocation: true` to the skill's frontmatter, so only you can start it.
+- **B.** Rewrite its description to say "never use this unless the user asks", so Claude avoids it.
+- **C.** Move the skill into `~/.claude/skills/`, where Claude can see it but never run it on its own.
+- **D.** Delete the skill and paste the release steps into the chat each time you want to release.
+
+**10.** A cloud thread in your Claude project works for hours on the capstone. Midway, its sandbox can't resume, and the thread carries on from a fresh clone. What protects the work done so far? *Choose one.*
+
+- **A.** A Remote Control link to your Mac, which keeps a local copy of the cloud thread's files.
+- **B.** The project conversation, which can replay the thread's edits from its history.
+- **C.** Having the thread commit and push its work in progress to its branch as it goes.
+- **D.** Project memory, which keeps a copy of every file that the thread has changed so far.
+
+### Answers
+
+<details>
+<summary>Open the answers only after you have answered all ten</summary>
+
+**1. B.** Risk-based sampling: a random share keeps the error rate honest, and extra checks go where errors are most likely or most costly. (A) with no random share, errors in ordinary claims are never measured; (C) the worker's own confidence misses the errors it is sure about; (D) a fixed pattern misses the riskiest work and can be predicted. *Domain 4, Evaluation Design. Read:* [31.11 From agent to AI worker](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/from-agent-to-ai-worker/)
+
+**2. A.** Metrics you can defend give a rate with its range and sample size, so nobody reads a small sample as more certain than it is. (B) the client needs a measure now, stated honestly with its range; (C) a corrected error was still an error in the work; (D) a small random sample still gives an estimate, not the exact rate. *Domain 4, Evaluation Design. Read:* [24.6 Metrics you can defend](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/metrics-you-can-defend/)
+
+**3. C.** A judge is calibrated against human labels; agreement on the sampled items says how far its other verdicts can be trusted. (A) volume says nothing about agreement with people; (B) a high pass rate may mean a lenient judge, not a good one; (D) speed says nothing about whether its verdicts are right. *Domain 4, Evaluation Design. Read:* [24.5 Calibrating the judge against human labels](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/calibrating-the-judge/)
+
+**4. D.** A review contract names what is checked and the error types, so each finding points at a cause the team can fix. (A) free text is hard to count or group into trends; (B) more people saying "bad" still doesn't name what went wrong; (C) a number without a named type still can't be traced to a cause. *Domain 4, Failure-Mode Diagnosis. Read:* [24.7 Naming the failure](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/naming-the-failure/)
+
+**5. A.** Least privilege: access to one case, for one review, recorded where the company can see it. (B) standing access to every company is far wider than one review needs; (C) it copies client data out of the governed system; (D) a shared login hides who saw what. *Domain 7, Deterministic Guardrails and Least Privilege. Read:* [28.4 Least privilege for tools, data and network](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/least-privilege/)
+
+**6. C, D.** A wrong finding is fixed through the same gated layer as any action, and it feeds the learning loop. (A) the prompt is not where a fix to one case or a lesson belongs; (B) it bypasses the gates and leaves no reason. *PCDV-F only (Chapter 31, not on CCDV-F). Read:* [31.11 From agent to AI worker](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/from-agent-to-ai-worker/)
+
+**7. B.** Review findings can point at a cause; a rollback removes a bad lesson in one step, and the protocol tests its replacement. (A) the cause is the lesson, not the judge; (C) the lesson still steers every run, whichever model reads it; (D) more review measures the harm but leaves its cause in place. *Domain 4, Failure-Mode Diagnosis. Read:* [31.12 What can go wrong](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/what-can-go-wrong/)
+
+**8. B.** A judge stays trusted only while it is checked against people; a sampled review keeps that check and finds new failures. (A) a calibrated judge can take most of the load, with sampling kept; (C) large clients carry the most risk, so they need review most; (D) agreement on old items says nothing about new error types. *Domain 4, Evaluation Design. Read:* [24.5 Calibrating the judge against human labels](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/calibrating-the-judge/)
+
+**9. A.** `disable-model-invocation: true` keeps a skill as a command you start with `/name` while Claude can't invoke it on its own; a line in a description only lowers the odds. Checked against Anthropic's docs in December 2026. (B) a description guides the model; it doesn't stop it invoking the skill; (C) a personal skill is just as invocable by Claude; (D) loses the reusable skill to solve a question of who starts it. *Domain 3, Claude Code Customization and Extension. Read:* [16.4 Who starts a skill: you or the agent](https://agentfactory.panaversity.org/building-ai-workers/skills-and-plugins/commands-and-who-may-start-them/)
+
+**10. C.** A cloud thread's sandbox pauses between turns; if it can't resume, the thread restarts from a fresh clone and uncommitted changes can be lost. Checked against Anthropic's docs in December 2026. (A) Remote Control runs threads on your computer; it backs nothing up; (B) it doesn't hold or replay a thread's file changes; (D) memory keeps notes, not your working files. *Domain 3, Claude Code Operation. Read:* [12.6 Many sessions at once: a coordinator, threads and side chats](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/many-sessions/)
+
+</details>
+
 ## Submission checklist
 
 Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ Do not open a pull request to the bootcamp repo.
@@ -122,6 +223,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] The quality report gives an error rate with its range per company, and judge agreement
 - [ ] Tenant isolation: the review queue, findings and corrections are per company, a company's users can't see the queue, and the cross-tenant suite passes
 - [ ] `eval-report.md`, `run.md`, `trace.png` and `portal.png` show one wrong finding from review to lesson
+- [ ] **Practice questions:** you answered this step's ten practice questions on your own, without AI, and `NOTES.md` records your score and, for each miss, its domain and the book section you re-read
 - [ ] **[Decisions](../docs/design-calls.md):** the Decisions table in `NOTES.md` has this step's design call, marked Me, with the options you weighed and why, committed before the code that builds it, and every other choice that matters, with who decided it
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-21-done` and pushed

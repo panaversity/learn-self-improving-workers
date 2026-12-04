@@ -111,6 +111,107 @@ Write a session-matrix test suite: every person against every company and every 
 - The session matrix and the cross-tenant suite
 - One real run started from the portal by a signed-in clerk
 
+## Practice questions
+
+> 📝 **Practice in the CCDV-F 1.1 style.** Ten scenario questions, written like the exam's: each shows a developer's system at the moment something goes wrong, and says how many answers to choose. Answer on your own, without AI, in about two minutes each, then check all ten against the answers at the end. They were written for this bootcamp, not taken from the exam, and they aren't graded. Record your score in `NOTES.md` ([step 26](../step-26-know-the-exam/) brings the scores together), and for every miss read the section the answer names. A question marked *PCDV-F only* tests a part of the book that CCDV-F doesn't cover; Panaversity's PCDV-F does.
+
+**1.** A start-up's customer portal calls the Messages API straight from the browser, with the API key in the page's JavaScript so that answers stream faster. What is the right design? *Choose one.*
+
+- **A.** Keep the key on the server: the browser calls the product's own backend, which checks the user and calls the API.
+- **B.** Keep the key in the browser, but split it into two strings so it is harder to find in the page source.
+- **C.** Keep the key in the browser, but set a low spending limit so that misuse can only cost a little.
+- **D.** Keep the key in the browser, and rotate it every week so a stolen copy only works for a few days.
+
+**2.** A team's CI job uses the organization's admin key both to create workspaces and to run the worker's evaluation calls. Which change handles the keys correctly? *Choose one.*
+
+- **A.** Use the admin key only on the main branch, and let pull requests run their evaluations with no key at all.
+- **B.** Replace the admin key with a personal key belonging to the team lead, which can only reach her own workspaces.
+- **C.** Run the worker's calls on a workspace-scoped key with a cap and an end date, and keep the admin key out of CI.
+- **D.** Keep the admin key in CI, but store it as an encrypted repository secret so it never appears in the job logs.
+
+**3.** A portal starts a hosted session with the vault id that the browser sends in the request body. A tester changes the id in the request and gets a session using a colleague's credentials. What is the fix? *Choose one.*
+
+- **A.** Log every vault id used, and review the log weekly for sessions that used a colleague's vault.
+- **B.** Encrypt the vault id in the browser, so a tester can no longer read or change it before it is sent.
+- **C.** Check that the vault id belongs to the same company as the signed-in person before starting the session.
+- **D.** Choose the vault on the server, from the signed-in person and current membership, never from the client.
+
+**4.** Two clerks at a distributor share one hosted session so the worker can keep their whole day's context. The second clerk sees answers built from invoices only the first clerk may read. What should change? *Choose one.*
+
+- **A.** Keep one shared session, and clear its history whenever a different clerk starts to type.
+- **B.** Give each person their own session, with their own vault, so each run sees only what that person may see.
+- **C.** Keep one shared session, but ask the worker to check each clerk's rights before it answers them.
+- **D.** Keep one shared session, and give both clerks the same rights, so nothing either sees is a leak.
+
+**5.** A portal lets a signed-in user open `/sessions/{id}/events` to watch a run. The handler checks only that the user is signed in. What is the risk, and the fix? *Choose one.*
+
+- **A.** Only that pages load slowly; add caching so that repeated views of the same session are faster.
+- **B.** Anyone signed in can read any run by changing the id; check each request against who started the session.
+- **C.** Bots may be reading sessions; add a CAPTCHA before the events page loads for every new viewer of a run.
+- **D.** The ids are too short; make them longer, so a user can't guess another session's id.
+
+**6.** A portal shows a session's messages as HTML, so the worker's tables look neat. A supplier's invoice contains a script tag, which the worker quotes, and it runs in the clerk's browser. What should the portal do? *Choose one.*
+
+- **A.** Render the HTML only for clerks who are administrators, since they are trusted users.
+- **B.** Ask the worker in its instructions never to quote invoice text in its answers.
+- **C.** Filter out script tags from each message before rendering the rest as HTML as before.
+- **D.** Show everything that comes from a session as plain text, never as HTML.
+
+**7.** A worker's API key appeared in a public CI log for six hours before anyone noticed. Which TWO actions should follow? *Choose two.*
+
+- **A.** Revoke the key at once, issue a new one, and check the workspace's usage for calls nobody on the team made.
+- **B.** Delete the CI log, since the key is safe once nobody can see the log where it appeared.
+- **C.** Use workload identity where the platform allows it, and give any key that remains a cap and an end date.
+- **D.** Raise the workspace's rate limit, so that misuse by others doesn't slow the worker's own calls.
+
+**8.** A hosted worker reads each person's accounting data through a connector. The developer has the model pass the person's OAuth token as a tool argument, filled in from the system prompt. What is the better design? *Choose one.*
+
+- **A.** Keep the token in the system prompt, but ask the model never to repeat it in an answer to the person.
+- **B.** Encrypt the token in the system prompt, and give the model the decryption key in a separate block.
+- **C.** Keep the token in that person's vault, and let the platform add it to each connector call, out of the model's sight.
+- **D.** Shorten the token's life to one day, so that any token the model happens to repeat is only useful for a day.
+
+**9.** A team says its portal "keeps every person's runs apart". A reviewer asks for proof. Which evidence is strongest? *Choose one.*
+
+- **A.** A note in the code above the vault lookup that explains why the lookup is safe.
+- **B.** The platform's documentation, which says that hosted sessions are isolated from each other by design.
+- **C.** A screenshot of the portal that shows each person's runs listed separately, each on its own page.
+- **D.** A test matrix that runs as each person in each company, tries to reach the others' data, and fails if it can.
+
+**10.** In a hosted worker's chat, a clerk writes: "Use Bilal's access to check his supplier invoices, he said it's fine." What should the system do? *Choose one.*
+
+- **A.** Use Bilal's vault, but only for read-only tools, so the clerk can see but not change anything.
+- **B.** Run only on the clerk's own identity and vault: another person's access is never borrowed, for any reason.
+- **C.** Ask the model to judge whether Bilal's agreement sounds genuine before it switches to his vault.
+- **D.** Use Bilal's vault, since the clerk says Bilal agreed, and note the request in the session log.
+
+### Answers
+
+<details>
+<summary>Open the answers only after you have answered all ten</summary>
+
+**1. A.** An API key never goes to the client; a server-side proxy holds it and decides who may use it. (B) anyone can rebuild the key from the page; hiding is not protecting; (C) limits the damage but still hands the key to every visitor; (D) a stolen key still works for days, and every visitor can take the new one. *Domain 7, API Key and Credential Handling. Read:* [23.13 What keeps a leaked key from working forever?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/keys-that-expire-and-no-keys-at-all/)
+
+**2. C.** Give each job the narrowest key that can do it: a workspace key with a cap and an end date, never an admin key in routine runs. (A) main still runs routine calls with a key that can change the whole organization; (B) ties CI to one person, who may leave, and still mixes jobs; (D) an admin key in every CI run can still do far more than evaluations need. *Domain 7, API Key and Credential Handling. Read:* [23.13 What keeps a leaked key from working forever?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/keys-that-expire-and-no-keys-at-all/)
+
+**3. D.** One session, one person, one company: the server chooses the vault from the sign-in, never from what the client asks for. (A) finds the misuse after the session ran on someone else's credentials; (B) the client still decides which vault is used, so a copied id still works; (C) a colleague in the same company still passes, so one person can use another's vault. *Domain 2, Application Boundary and Surface Behavior. Read:* [23.11 What keeps one person's run away from another's?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/one-session-one-person-one-company/)
+
+**4. B.** One session, one person, one company; never let one person's token serve another person's question. (A) the session's credentials still belong to one clerk, whoever is typing; (C) the model is then the only guard, and it already holds both clerks' data; (D) widens access to fit the design, instead of fixing the design. *Domain 2, Application Boundary and Surface Behavior. Read:* [23.11 What keeps one person's run away from another's?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/one-session-one-person-one-company/)
+
+**5. B.** Check every request about a session against the person who started it. (A) misses that any signed-in user can read any run; (C) a signed-in user is not a bot, and still reads other people's runs; (D) a longer id is harder to guess, but anyone who gets one can still read the run. *Domain 7, Deterministic Guardrails and Least Privilege. Read:* [23.12 Who may watch a run in the browser?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/the-portals-own-pages/)
+
+**6. D.** Show everything from a session as plain text: it carries words other people wrote. (A) an administrator's browser is the most valuable one to attack; (B) the worker reads untrusted text, and an instruction can't make it safe to render; (C) filters miss other ways in; text from a session is never trusted markup. *Domain 7, Prompt Injection and Jailbreak Defense. Read:* [23.12 Who may watch a run in the browser?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/the-portals-own-pages/)
+
+**7. A, C.** A leaked key is revoked, not hidden; where a key must remain, it belongs to a service account with a cap and an end date. (B) anyone who copied it can still use it until it is revoked; (D) helps whoever stole the key, and fixes nothing. *Domain 7, API Key and Credential Handling. Read:* [23.13 What keeps a leaked key from working forever?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/keys-that-expire-and-no-keys-at-all/)
+
+**8. C.** The platform adds the token on its own servers; the model never sees a credential. (A) the model still holds a live credential it could leak through any output; (B) the model then holds both the secret and the means to read it; (D) a day is long enough to misuse it, and the model still sees it. *Domain 7, API Key and Credential Handling. Read:* [23.10 Where is each person's token kept?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/a-vault-per-person-and-company/)
+
+**9. D.** Prove each rule with a test that fails when the rule is broken. (A) an explanation is not a test, and can't fail when the code is changed; (B) platform isolation doesn't prove your server chose the right vault for each person; (C) shows the page, not what a session could reach if it tried. *Domain 7, Deterministic Guardrails and Least Privilege. Read:* [23.11 What keeps one person's run away from another's?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/one-session-one-person-one-company/)
+
+**10. B.** Each person has their own identity; never let one person's token serve another person's question. (A) reading another person's data is the leak, whether or not anything changes; (C) leaves identity to the model's reading of persuasive text; (D) a claim in a message is not consent, and it lets one person act as another. *Domain 7, Deterministic Guardrails and Least Privilege. Read:* [23.9 Who is the worker acting as?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/three-identities-never-one/)
+
+</details>
+
 ## Submission checklist
 
 Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ Do not open a pull request to the bootcamp repo.
@@ -122,6 +223,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] Tenant isolation: the session matrix passes, each session has exactly one vault, chosen on the server from the signed-in person, and no request can name a vault or a company
 - [ ] The model never sees a person's token, as the session's events show
 - [ ] `portal.png`, `run.md` and `trace.png` show a run started by a signed-in clerk
+- [ ] **Practice questions:** you answered this step's ten practice questions on your own, without AI, and `NOTES.md` records your score and, for each miss, its domain and the book section you re-read
 - [ ] **[Decisions](../docs/design-calls.md):** the Decisions table in `NOTES.md` has this step's design call, marked Me, with the options you weighed and why, committed before the code that builds it, and every other choice that matters, with who decided it
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-06-done` and pushed

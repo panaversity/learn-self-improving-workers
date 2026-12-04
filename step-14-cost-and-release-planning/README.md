@@ -92,7 +92,7 @@ Write npm run cost: from the traces and the runs table, compute the cost per inv
 **3. Your design call: a model for each part.** Claude measures the candidates; you choose. Write your choice in the Decisions table and commit it in GitHub Desktop (`step-14: design call`) before you ask Claude to challenge it ([how](../docs/design-calls.md)).
 
 ```text
-Read Anthropic's choosing-a-model page. Put the model for each part in models.yaml. Then write npm run eval:models, which runs the golden set and the injection set with each candidate model for one part at a time and writes a table of accuracy, failures by cause and cost per invoice. Don't recommend a set-up. I'll choose from the table and record my choice and why in the Decisions table in NOTES.md, marked "Me". Then tell me how my choice could fail, and only then change models.yaml.
+Read Anthropic's choosing-a-model page. Put the model for each part in models.yaml. Then write npm run eval:models, which runs the golden set and the injection set with each candidate model for one part at a time and writes a table of accuracy, failures by cause and cost per invoice. For the agent's triage step, also run the current model at two effort levels (or with extended thinking on and off, if the model doesn't take an effort setting), with max_tokens fixed in code, and add each one's accuracy, cost, output tokens and time per invoice to the table, so I choose the effort on a measurement too. Don't recommend a set-up. I'll choose from the table and record my choice and why in the Decisions table in NOTES.md, marked "Me". Then tell me how my choice could fail, and only then change models.yaml.
 ```
 
 **4. Budgets per company.**
@@ -113,6 +113,107 @@ Write RELEASE.md and a release script: run the golden set, injection set and cro
 - A company that reaches its budget
 - A release to a canary, and a rollback
 
+## Practice questions
+
+> 📝 **Practice in the CCDV-F 1.1 style.** Ten scenario questions, written like the exam's: each shows a developer's system at the moment something goes wrong, and says how many answers to choose. Answer on your own, without AI, in about two minutes each, then check all ten against the answers at the end. They were written for this bootcamp, not taken from the exam, and they aren't graded. Record your score in `NOTES.md` ([step 26](../step-26-know-the-exam/) brings the scores together), and for every miss read the section the answer names. A question marked *PCDV-F only* tests a part of the book that CCDV-F doesn't cover; Panaversity's PCDV-F does.
+
+**1.** A loan-review worker's results vary more than its suite allows. The code sets the effort level from a config file that different developers edit, so requests in the same step run at different effort levels. What should change? *Choose one.*
+
+- **A.** Remove the effort setting entirely, and lower the temperature to keep the results steady instead.
+- **B.** Set the effort to the maximum on every step, so that no loan file is ever reviewed with too little thinking.
+- **C.** Set effort and `max_tokens` in code, the same on every request of a step, and change them only on a measured result.
+- **D.** Let the model choose its own effort on each request, since it knows best how hard each loan file is.
+
+**2.** A developer tries a smaller model tier on three invoices, sees good answers, and switches the extraction step to it. A week later accuracy has dropped. What should the comparison have been? *Choose one.*
+
+- **A.** A public benchmark for both tiers, which measures general quality more fairly than a handful of invoices.
+- **B.** The same three invoices, run five times each, so the result is no longer a single lucky run.
+- **C.** A week of production traffic on both tiers, comparing the complaints each one gets from staff.
+- **D.** The step's suite cases, several trials each, with only the tier changed and the lowest trials compared.
+
+**3.** A clinic's portal extracts a patient's insurance details while the receptionist waits, and must answer in under three seconds. A larger tier is slightly more accurate but takes six seconds. How should the team write the choice? *Choose one.*
+
+- **A.** Choose the cheaper tier, since cost is the first thing any client asks about in a review.
+- **B.** Name the binding constraint, three seconds, and the measurement showing which tier meets it accurately enough.
+- **C.** Choose the larger tier, since accuracy matters more than speed for medical data in every situation there is.
+- **D.** Let each receptionist choose a tier in the portal, depending on how busy the front desk is.
+
+**4.** A new version of the model a worker uses is released, with better benchmark scores. How should the team move to it? *Choose one.*
+
+- **A.** Pin its full id, run the suite and a recorded day on it, compare per step, and switch one step at a time.
+- **B.** Switch every step at once on release day, since a newer version of the same model is always better.
+- **C.** Switch the step with the most traffic first, and watch the complaints for a week before the rest.
+- **D.** Wait until the old version is retired, and switch then, since that is when a change is forced anyway.
+
+**5.** An agency's worker bill doubled this month. Its log records each model call's tokens but not which step or client it belonged to. What should the team do first? *Choose one.*
+
+- **A.** Cap each client at last month's spend, so that no single client can double the bill again.
+- **B.** Tag each call with its step and company, check the total against the Console, and divide spend by accepted results.
+- **C.** Move every step to the smallest tier, since cutting the price per token is the quickest way to halve any bill.
+- **D.** Turn on caching for every request, since cache misses are the most common reason a bill doubles.
+
+**6.** A contract-review conversation runs for thirty turns. The only cache breakpoint is after the system prompt and tools, so every earlier turn is sent at full price on each new turn. What change reduces cost the most without changing what the model sees? *Choose one.*
+
+- **A.** Add a rolling breakpoint at the end of the conversation so far, moved forward on each new turn.
+- **B.** Shorten the system prompt and tool descriptions, which are sent again on every one of the turns.
+- **C.** Move the single breakpoint to after the newest user message, so that the whole request is cached each time.
+- **D.** Summarise all earlier turns into one paragraph before each new turn, so fewer tokens are sent.
+
+**7.** An accounts team extracts 5,000 invoices each night in realtime requests, and nobody reads the results until 9 a.m. What is the better design? *Choose one.*
+
+- **A.** Keep realtime requests, but send them in parallel, so the whole night's run finishes in a few minutes.
+- **B.** Use a batch, and match results to invoices by their order in the response file.
+- **C.** Use a batch, and retry every request that didn't succeed by putting it into a new batch at 8:30 the next morning.
+- **D.** Send it as a batch at half price, match results by `custom_id`, and run errored or expired ones in realtime.
+
+**8.** A team made three changes in one month, caching, a smaller tier for one step and a shorter prompt, and reports "costs fell 30 percent". The client asks what each change saved. What should the report have done? *Choose one.*
+
+- **A.** Credited the saving to the smaller tier, which usually saves more than caching or a shorter prompt.
+- **B.** Given the total saving only, since the three changes were all made for the same reason.
+- **C.** Reported each change as its own measured line against one baseline, in cost per accepted result.
+- **D.** Divided the 30 percent equally between the three changes, at 10 percent each, for a simple story.
+
+**9.** A team plans context use for a new model by counting words and multiplying by 1.3, as they did for the old one. Their long requests now hit the context limit sooner than predicted. What should they do? *Choose one.*
+
+- **A.** Count characters instead of words, since characters map to tokens the same way on every model.
+- **B.** Ask the model how many tokens a request uses before sending it, and trust its estimate.
+- **C.** Count tokens on the model they will use, since the same text can tokenize differently on another model.
+- **D.** Keep the 1.3 rule, but add a 10 percent margin, since tokenizers usually differ only slightly between models.
+
+**10.** A team writes the release gate for moving a step to a new model version. Which TWO belong in the gate? *Choose two.*
+
+- **A.** The step's suite passes on the candidate at the written threshold.
+- **B.** The candidate's cost per accepted result, compared with the current model's.
+- **C.** The vendor's announced benchmark gain for the new model version.
+- **D.** A developer's impression from a dozen chats with the new model version.
+
+### Answers
+
+<details>
+<summary>Open the answers only after you have answered all ten</summary>
+
+**1. C.** Set effort and the output cap in code, the same on every request of a step, and change either only on a measured result. (A) drops a setting you should fix in code, and sampling doesn't replace it; (B) pays for maximum effort everywhere without checking it helps; (D) makes cost and behaviour vary from request to request with nothing measured. *Domain 5, Generation Mechanics and Model Options. Read:* [29.2 Thinking and effort](https://agentfactory.panaversity.org/building-ai-workers/model-selection-and-cost/thinking-and-effort/)
+
+**2. D.** Compare tiers on one step's suite cases, with only the tier changed; keep a candidate only if its lowest trial matches the current model's. (A) measures someone else's tasks, not this step's; (B) still a tiny sample that says nothing about the rest of the cases; (C) tests on real customers and measures complaints, not accuracy. *Domain 5, Model Tier Selection and Release Planning. Read:* [29.3 Tiers: quality, latency and cost](https://agentfactory.panaversity.org/building-ai-workers/model-selection-and-cost/tiers/)
+
+**3. B.** For each step, name the one requirement a cheaper choice must still meet, and write the choice as one line with that constraint and its measurement. (A) picks on a habit, not on the step's binding constraint; (C) ignores the requirement the cheaper choice must still meet; (D) moves a design decision to the front desk, with no measurement. *Domain 5, Model Tier Selection and Release Planning. Read:* [29.4 The binding constraint, and writing the justification](https://agentfactory.panaversity.org/building-ai-workers/model-selection-and-cost/the-binding-constraint/)
+
+**4. A.** Pin the full id, run the suite cases and one recorded day on the candidate, switch one step at a time, and keep the old id. (B) changes every step together, so a regression can't be traced; (C) tests on customers instead of on the suite; (D) leaves no time to compare, and changes everything under a deadline. *Domain 5, Model Tier Selection and Release Planning. Read:* [29.5 Release planning](https://agentfactory.panaversity.org/building-ai-workers/model-selection-and-cost/release-planning/)
+
+**5. B.** Tag every model call with its step and company, reconcile with the Console, and divide each step's spend by its accepted results. (A) limits the bill without finding what drove it; (C) acts before the cost driver is known, and may cut quality where it matters; (D) guesses the driver instead of finding it. *Domain 5, Cost Diagnosis and Optimization. Read:* [29.6 Reading a usage report](https://agentfactory.panaversity.org/building-ai-workers/model-selection-and-cost/reading-a-usage-report/)
+
+**6. A.** Place a breakpoint wherever the next block changes faster; in a conversation, a rolling breakpoint lets each turn reuse the turns before it. (B) they are already cached; the cost is in the uncached turns; (C) that prefix is new every time, so it is written but never read; (D) changes what the model sees and may drop details it needs. *Domain 5, Cost Diagnosis and Optimization. Read:* [29.7 Caching by how often content changes](https://agentfactory.panaversity.org/building-ai-workers/model-selection-and-cost/caching-by-how-often-content-changes/)
+
+**7. D.** Send work nobody waits for as a batch, match every result by its `custom_id`, and run what is left in realtime. (A) faster, but at full price, for work nobody is waiting on; (B) results can come back in any order; only the `custom_id` matches them; (C) a new batch may not return before 9; leftovers belong in realtime. *Domain 2, Messages API Mechanics. Read:* [29.8 Realtime or batch](https://agentfactory.panaversity.org/building-ai-workers/model-selection-and-cost/realtime-or-batch/)
+
+**8. C.** Judge each step by its cost per accepted result, and report each change as its own measured line against one baseline. (A) assigns the saving by assumption, not measurement; (B) hides which change saved money and which may have cost quality; (D) invents a split with no measurement behind it. *Domain 5, Cost Diagnosis and Optimization. Read:* [29.9 Token budgets, and quantifying a saving](https://agentfactory.panaversity.org/building-ai-workers/model-selection-and-cost/token-budgets-and-a-saving/)
+
+**9. C.** Count tokens on the model you will use, and judge any change over many runs. (A) no fixed ratio holds across models; (B) the model can't count its own tokens reliably; the API can; (D) guesses a margin instead of measuring the real count. *Domain 5, Generation Mechanics and Model Options. Read:* [29.1 Tokens, context windows and why output varies](https://agentfactory.panaversity.org/building-ai-workers/model-selection-and-cost/tokens-and-why-output-varies/)
+
+**10. A, B.** Plan for behaviour change across releases with regression evaluations, and compare cost per accepted result step by step. (C) measures general tasks, not this step's job; (D) an impression is not a measurement the gate can apply. *Domain 5, Model Tier Selection and Release Planning. Read:* [29.5 Release planning](https://agentfactory.panaversity.org/building-ai-workers/model-selection-and-cost/release-planning/)
+
+</details>
+
 ## Submission checklist
 
 Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ Do not open a pull request to the bootcamp repo.
@@ -121,11 +222,12 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] All code for this step is in `step-14-cost-and-release-planning/` and pushed to your fork
 - [ ] No secrets are committed
 - [ ] NOTES.md states your cost per invoice closed, per company, before and after this step
-- [ ] `eval-report.md` has the model table, and your chosen set-up meets the accuracy target
+- [ ] `eval-report.md` has the model table, including the triage step at two effort levels (or thinking on and off), and your chosen set-up meets the accuracy target
 - [ ] A company that reaches its monthly budget gets no new runs, and the manager is told
 - [ ] The release script refuses a set-up below target, releases to a canary first, and rolls back in one step
 - [ ] Tenant isolation: budgets and costs are per company, and one company's spend can never be billed to another
 - [ ] `run.md` and `trace.png` show a run on the released set-up
+- [ ] **Practice questions:** you answered this step's ten practice questions on your own, without AI, and `NOTES.md` records your score and, for each miss, its domain and the book section you re-read
 - [ ] **[Decisions](../docs/design-calls.md):** the Decisions table in `NOTES.md` has this step's design call, marked Me, with the options you weighed and why, committed before the code that builds it, and every other choice that matters, with who decided it
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-14-done` and pushed
