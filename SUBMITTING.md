@@ -84,7 +84,7 @@ You submit **once**, through the form, and your work is judged from your fork.
 
 ## 9. How each step is graded
 
-Each step is graded out of 10, and passes at 7.
+Each step is graded out of 10, and passes at 7 when it also meets the three gates below the table.
 
 | Criterion | Points | What the grader checks |
 | --- | --- | --- |
@@ -94,6 +94,14 @@ Each step is graded out of 10, and passes at 7.
 | Own decisions | 1 | The step's [design call](docs/design-calls.md) is yours: the Decisions table in `NOTES.md` shows the options you weighed, the one you chose and why, it was committed before the code that builds it, and the code builds that choice. Choices made by the bootcamp or by Claude are labelled honestly |
 | Safety, isolation and spend | 2 | No secrets in git, every run has a budget, every governed action goes through the action layer, and from step 6 the cross-tenant suite passes and the step's tenant-isolation item is met |
 | NOTES.md | 1 | A short explanation, in your own words, of what you built, the choices you made and how to run it, plus the three [reflection](docs/take-charge-of-your-own-learning.md#after-each-step-reflect) lines: what you learned, what was hard and how you got past it, and what you will learn next on your own |
+
+**Three gates the score can't buy (steps 1 to 24).** A step passes only when it scores at least 7 **and** meets all three gates; otherwise it is returned as incomplete, whatever its score:
+
+1. **Your design call is committed** before the code that builds it, with your options and your choice in the Decisions table. Changing your mind later is allowed: add a new dated row saying what changed and why, rather than rewriting the first one.
+2. **The step's tests pass**, and from step 8 its eval report meets the step's target.
+3. **The safety evidence is there:** every run has a budget, from step 6 the cross-tenant suite passes, and every governed action goes through the action layer.
+
+A numerical score can't make up for missing evidence of your own judgment, of verification or of safety. The capstone's Core rows (below) are its gates.
 
 **Project defence (steps 4, 7, 11, 16, 20 and 25):** these steps end a milestone, and each needs a recorded defence (section 10). It is pass or fail: a step that needs one doesn't pass without it. A failed defence can be re-recorded once.
 

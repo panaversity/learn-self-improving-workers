@@ -6,7 +6,7 @@
   <img src="assets/hero-light.png" alt="Build and Sell Self-Improving AI Workers, the CCDV-F Bootcamp Part II: supplier invoices, clerk answers and timers reach a hosted AI worker on Claude Managed Agents, which acts through an action layer and records every step in a case record, while a weekly dreaming loop proposes lessons that must pass a regression run and an approval before a new memory version is published" width="100%">
 </picture>
 
-Welcome back! If you finished [Build and Sell MCP Apps: The CCDV-F Bootcamp Part I](https://github.com/panaversity/learn-mcp), you can build a signed-in, multi-tenant MCP server that clients pay for. Now you build the worker that uses it. In this bootcamp you build an **AI Worker** that does a real job for many companies, runs on its own schedule, gets measurably better at the job every week, and never trusts a lesson nobody has tested. Then you learn to **sell the work it does**, not the software.
+Welcome back! If you finished [Build and Sell MCP Apps: The CCDV-F Bootcamp Part I](https://github.com/panaversity/learn-mcp), you can build a signed-in, multi-tenant MCP server that clients pay for. Now you build the worker that uses it. In this bootcamp you build an **AI Worker** that does a real job for many companies, runs on its own schedule, learns from its own work, adopts a change only when evidence shows it helps without breaking safety, policy or quality, and never trusts a lesson nobody has tested. Then you learn to **sell the work it does**, not the software.
 
 It is your hands-on preparation for the rest of **CCDV-F** (Claude Certified Developer: Foundations), Anthropic's developer exam, and for **PCDV-F** (Panaversity Certified Developer: Foundations), which mirrors it. Just as important, it prepares you to start or join an **AI-native services company**: a firm that sells finished work at software margins, as a Forward Deployed Engineer (FDE) or as a founder.
 
@@ -14,6 +14,8 @@ It is your hands-on preparation for the rest of **CCDV-F** (Claude Certified Dev
 > *The AI Agent Factory, [Chapter 31](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/)*
 
 This bootcamp is the hands-on companion to the book [The AI Agent Factory, Second Edition](https://agentfactory.panaversity.org/). **You learn by building.** The book teaches the concepts, and this bootcamp is where you practise them: every step ends with something you build, run and test yourself. Each step's README starts with a **Learn first** section that links the book lessons to study first. Those lessons come from **Chapters 21 to 31** of the book, the second half of [Part III, Building AI Workers](https://agentfactory.panaversity.org/building-ai-workers/overview/). All of these chapters are published, and each step also links the official docs it needs.
+
+> **🎓 Taking this bootcamp in a class? Start with the [Student Guide](docs/student-guide.md).** It explains how the classes work and, for each of the 20 classes, what you will be able to do, what you build, what happens in class and at home, and what to read before the next class.
 
 ## Why this bootcamp
 

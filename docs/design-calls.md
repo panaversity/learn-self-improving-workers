@@ -26,12 +26,12 @@ An architect owns the whole shape, not one choice at a time. In step 3, before C
 
 1. **Think first, without Claude.** Write the question in the Decisions table of the step's `NOTES.md`, at least two ways to answer it, the one you choose and why. Ten minutes with the book lesson and the official docs is enough. Don't ask Claude first: the first answer you see is the one you will keep. Then commit it in GitHub Desktop (`step-NN: design call`) before you ask Claude anything about it. Your history then shows the grader, and you, that the decision came first.
 2. **Let Claude challenge you, not answer for you.** The step gives you a prompt that asks Claude for the options you missed, what each costs, how your choice could fail for Stockroom, and the one question most likely to change your mind. Claude is told (in `AGENTS.md`) never to make the call for you.
-3. **Decide.** Keep your choice or change it. Either is fine. Claude records your final choice and builds it.
+3. **Decide.** Keep your choice or change it. Either is fine. If you change it, don't rewrite your first entry: add a new dated row saying what changed, what made you change it, and who decided. Claude records your final choice and builds it.
 4. **Defend it.** The grader reads the Decisions table, and at a milestone you explain one design call in your project defence.
 
 ## The Decisions table
 
-Every step's `NOTES.md` has a Decisions table. List the step's design call and any other choice that matters: a default you changed, a suggestion from Claude you accepted, a rail you had to work around.
+Every step's `NOTES.md` has a Decisions table. List the step's design call and any other choice that matters: a default you changed, a suggestion from Claude you accepted, a rail you had to work around. A committed design call is one of the three gates in [SUBMITTING.md, section 9](../SUBMITTING.md#9-how-each-step-is-graded): a step without one is returned as incomplete, whatever its score.
 
 ```markdown
 ## Decisions
