@@ -125,9 +125,9 @@ Using my cost and eval reports, help me finish PRICING.md with the margin per co
 - **A.** A permission rule or hook in the settings that denies the command before it runs.
 - **B.** A line in the project instructions saying "never deploy", in capital letters.
 - **C.** A reminder in each prompt that deploying is not allowed in this repository.
-- **D.** A review of the session transcript afterwards to check that no deploy was run.
+- **D.** A `PostToolUse` hook that flags any deploy command in the session log and alerts the team at once.
 
-**4.** A capstone worker's tools return whole database rows with 60 columns, and the model often picks the wrong field. Which two changes to the tools help most? *Choose two.* *Choose two.*
+**4.** A capstone worker's tools return whole database rows with 60 columns, and the model often picks the wrong field. Which two changes to the tools help most? *Choose two.*
 
 - **A.** Return every row of the table, so no record is missing.
 - **B.** Merge all the tools into one tool with a mode argument.
@@ -150,22 +150,22 @@ Using my cost and eval reports, help me finish PRICING.md with the margin per co
 
 **7.** A capstone worker's answers cite source documents. A client finds an answer citing a page that does not contain the quoted words. What change makes this failure visible before the client sees it? *Choose one.*
 
-- **A.** Remove citations from the answers, so the worker can't cite a page wrongly any more.
+- **A.** Store each source's page count, and reject any citation that points past its last page.
 - **B.** Ask the model in the prompt to be more careful about its quotes and to double-check each citation.
 - **C.** Use a larger model, since larger models quote their sources more accurately than smaller ones.
-- **D.** Check in code that each quoted passage really appears in the cited source, and reject answers that fail.
+- **D.** Check in code that each quote appears in the cited source, and reject answers that fail.
 
 **8.** A team building a capstone worker can't decide between a fixed workflow and an autonomous agent. The job has six known steps, and only one step needs judgement about free text. Which design fits? *Choose one.*
 
 - **A.** A fixed workflow for all six steps, with a rule-based parser for the free text as well.
-- **B.** An autonomous agent for all six steps, so it can change the order whenever it thinks best.
+- **B.** An autonomous agent for all six steps, so it can change the order whenever it thinks best for a given document.
 - **C.** Two agents in a debate for every step, so each one can check the other's work.
-- **D.** A workflow for the six fixed steps, with an agent called only for the step that needs judgement.
+- **D.** A workflow for the fixed steps, calling an agent only for the judgement step.
 
 **9.** A worker's long runs start following its rules less well after an hour, as the context fills with tool output. Which change targets the cause? *Choose one.*
 
-- **A.** Switch to a model with a larger context window, so the tool output fits more comfortably.
-- **B.** Prune old tool output and keep a progress file, so the rules and the current state stay in view.
+- **A.** Switch to a model with a larger context window, so the growing tool output fits more comfortably for the whole run.
+- **B.** Prune old tool output and keep a progress file, so the rules stay in view.
 - **C.** Make the run stop after an hour, and start the whole task again from the beginning.
 - **D.** Repeat every rule in each user message, so the model sees them again before every turn.
 
@@ -173,8 +173,8 @@ Using my cost and eval reports, help me finish PRICING.md with the margin per co
 
 - **A.** Screenshots of a few runs after the lesson where the worker handled cases well.
 - **B.** A list of the lessons now in memory, with the date each one was promoted.
-- **C.** The same golden set run before and after the lesson, with the change in results and its cost.
-- **D.** The dream's report of how many patterns it found, and how confident it was in each one.
+- **C.** The same golden set run before and after the lesson, with the change and its cost.
+- **D.** The dream's report of how many patterns it found in the runs, and how confident it was in each lesson it proposed.
 
 ### Answers
 
@@ -185,7 +185,7 @@ Using my cost and eval reports, help me finish PRICING.md with the margin per co
 
 **2. C.** Project rules live in the instructions file in the repository, so every session and every developer shares them. (A) people forget, and the rules drift between sessions; (B) not a file Claude Code reads as instructions in every session; (D) personal settings are not shared, so the rules differ per person. *Domain 3, Claude Code Customization and Extension. Read:* [12.4 Rules the agent reads](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/rules-the-agent-reads/)
 
-**3. A.** Settings and hooks enforce deterministically; instructions and prompts only ask. (B) instructions guide the model; they don't block a command; (C) a prompt can be ignored or overridden by later text; (D) it detects the deploy after the fact instead of stopping it. *Domain 3, Claude Code Customization and Extension. Read:* [28.7 Guardrails in Claude Code settings, the Agent SDK and Managed Agents](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/guardrails-in-each-place/)
+**3. A.** Settings and hooks enforce deterministically; instructions and prompts only ask. (B) instructions guide the model; they don't block a command; (C) a prompt can be ignored or overridden by later text; (D) a hook, but it runs after the command, so the deploy has already happened. *Domain 3, Claude Code Customization and Extension. Read:* [28.7 Guardrails in Claude Code settings, the Agent SDK and Managed Agents](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/guardrails-in-each-place/)
 
 **4. C, D.** Tools are prompts: shape the response to the task and say clearly what the tool does and returns. (A) floods the context and makes the wrong pick likelier; (B) one vague tool is harder for the model to choose and call well. *Domain 8, Tool Design and Response Shaping. Read:* [17.2 How does the model pick the right tool?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/a-tool-is-its-description/)
 
@@ -193,7 +193,7 @@ Using my cost and eval reports, help me finish PRICING.md with the margin per co
 
 **6. A.** A skill carries a reusable procedure that loads on demand; tools act, and prompts carry what every run needs. (B) pays for the tokens in every run that doesn't need it; (C) costly, slow to change, and the procedure will change; (D) loads it into every run, needed or not. *Domain 8, Capability Mechanism Selection. Read:* [16.2 Choosing the right piece](https://agentfactory.panaversity.org/building-ai-workers/skills-and-plugins/choosing-the-right-piece/)
 
-**7. D.** Grounding is checked in code: a citation must match its source, or the answer is rejected or abstains. (A) the client loses the evidence the citations were for; (B) a request is not a check; the bad quotes still reach the client; (C) better odds, but still no check on each quote. *Domain 6, Grounding and Source Citation. Read:* [25.9 Validate before downstream code uses it](https://agentfactory.panaversity.org/building-ai-workers/prompts-and-structured-output/validate-before-use/)
+**7. D.** Grounding is checked in code: a citation must match its source, or the answer is rejected or abstains. (A) catches impossible pages, but not a real page that lacks the quoted words; (B) a request is not a check; the bad quotes still reach the client; (C) better odds, but still no check on each quote. *Domain 6, Grounding and Source Citation. Read:* [25.9 Validate before downstream code uses it](https://agentfactory.panaversity.org/building-ai-workers/prompts-and-structured-output/validate-before-use/)
 
 **8. D.** Use code where the path is known and an agent only where judgement is needed. (A) rules can't make the judgement the free text needs; (B) fixed steps lose their predictability and their tests; (C) doubles the cost for steps that need no judgement. *Domain 1, Architecture and Runtime Selection. Read:* [27.1 Workflow or agent](https://agentfactory.panaversity.org/building-ai-workers/agent-architecture/workflow-or-agent/)
 

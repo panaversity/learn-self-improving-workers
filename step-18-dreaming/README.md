@@ -164,15 +164,15 @@ Run a dream for each company. Show me each candidate and check its evidence agai
 
 **9.** A dream costs $40 a week. The retries it was meant to prevent cost about $15 a week before it started. What should the team do? *Choose one.*
 
-- **A.** Move the dream to the largest model tier, so its lessons are better and worth the cost.
+- **A.** Move the dream to the largest model tier, so its lessons are better and save enough retries to be worth the cost.
 - **B.** Measure on their own work, and stop or shrink the dream if it costs more than the retries it saves.
-- **C.** Run the dream on every company at once, so its cost is spread over more lessons.
-- **D.** Keep it, since a learning worker is always worth more than a worker that doesn't learn.
+- **C.** Run the dream once a month instead, which cuts its cost to about $10 a week and keeps lessons coming.
+- **D.** Keep it, since a learning worker is always worth more over time than a worker that doesn't learn at all.
 
 **10.** Most of a dream's proposals turn out to be good, and the reviewer has started approving them without reading. Which TWO defences fit? *Choose two.*
 
 - **A.** Send every company's proposals to one reviewer, so one person sees the whole picture.
-- **B.** Approve every proposal automatically, since most of them are good anyway.
+- **B.** Rotate reviewers each week, so no single reviewer sees enough proposals to start trusting them.
 - **C.** Evidence attached to every candidate, and a sample check of automatic approvals.
 - **D.** Approval tiers, so that low-risk lessons don't need a person at all.
 
@@ -197,9 +197,9 @@ Run a dream for each company. Show me each candidate and check its evidence agai
 
 **8. D.** Blind spots: a wrong decision that looked fine leaves no error, so record each decision and its reasons. (A) unsure isn't the same as wrong, and this one looked sure; (B) a decision with no error looks fine however often it is read; (C) no model can see a reason that was never recorded. *PCDV-F only (Chapter 31, not on CCDV-F). Read:* [31.12 What can go wrong](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/what-can-go-wrong/)
 
-**9. B.** Start small, track the spend, and keep only what pays; if a dream costs more than the retries it saves, stop it. (A) raises the cost before checking the value; (C) mixes companies and still doesn't measure the gain; (D) assumes a gain the team hasn't measured. *Domain 5, Cost Diagnosis and Optimization. Read:* [31.12 What can go wrong](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/what-can-go-wrong/)
+**9. B.** Start small, track the spend, and keep only what pays; if a dream costs more than the retries it saves, stop it. (A) raises the cost before checking the value; (C) cuts cost by guesswork without measuring what the lessons save; (D) assumes a gain the team hasn't measured. *Domain 5, Cost Diagnosis and Optimization. Read:* [31.12 What can go wrong](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/what-can-go-wrong/)
 
-**10. C, D.** Review fatigue is met with tiers, evidence with every candidate, and a sample check of automatic approvals. (A) piles more on the tired reviewer, across company lines; (B) removes review exactly where the rare bad lesson slips through. *PCDV-F only (Chapter 31, not on CCDV-F). Read:* [31.12 What can go wrong](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/what-can-go-wrong/)
+**10. C, D.** Review fatigue is met with tiers, evidence with every candidate, and a sample check of automatic approvals. (A) piles more on the tired reviewer, across company lines; (B) spreads the fatigue around; each reviewer still sees mostly good proposals with nothing to check them against. *PCDV-F only (Chapter 31, not on CCDV-F). Read:* [31.12 What can go wrong](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/what-can-go-wrong/)
 
 </details>
 

@@ -119,7 +119,7 @@ Add a weekly report per company in the portal and as an email draft (not sent): 
 
 - **A.** A precise definition of the billable outcome, including what never counts, agreed with the client.
 - **B.** A longer contract, so the client can't change suppliers while the disputes are settled.
-- **C.** A higher price per candidate, so that disputed candidates are covered by the margin on the rest.
+- **C.** A higher price per candidate, so that disputed candidates are covered by the margin earned on the undisputed rest.
 - **D.** A per-seat price instead, since seats are easier to count than outcomes and cause no disputes.
 
 **2.** A worker bills per closed case. A developer suggests counting outcomes from the worker's final message, which says "case closed" when it finishes. Why is this a poor meter? *Choose one.*
@@ -127,7 +127,7 @@ Add a weekly report per company in the portal and as an email draft (not sent): 
 - **A.** The final message is too long, so parsing it for the word "closed" will be slow on busy days.
 - **B.** The model may close cases in a different language, so the word "closed" will not always appear.
 - **C.** The final message is sent before the case is reviewed, so counting must wait one extra day.
-- **D.** The model's words are not proof; the count should come from the ledger and the other system's confirmation.
+- **D.** The model's words are not proof; count from the ledger and the other system's confirmation.
 
 **3.** A daily job reports each client's new outcomes to a billing meter. The job crashed halfway and was re-run, and some clients were billed twice. What design prevents this? *Choose one.*
 
@@ -136,7 +136,7 @@ Add a weekly report per company in the portal and as an email draft (not sent): 
 - **C.** An idempotency key per outcome sent with each meter event, so a repeated event is counted once.
 - **D.** A job that runs only once a week, so there are fewer runs that can crash and be re-run.
 
-**4.** A pricing analyst finds one client's gross margin is negative while the others are healthy. The client's invoices are long, multi-page scans. Which two figures should the analyst look at first? *Choose two.* *Choose two.*
+**4.** A pricing analyst finds one client's gross margin is negative while the others are healthy. The client's invoices are long, multi-page scans. Which two figures should the analyst look at first? *Choose two.*
 
 - **A.** The number of users the client has signed up to the portal.
 - **B.** The model's token cost per closed outcome for that client.
@@ -154,15 +154,15 @@ Add a weekly report per company in the portal and as an email draft (not sent): 
 
 - **A.** Asks the worker whether it made a mistake, and credits the outcome if it agrees it did.
 - **B.** Reviews the evidence, credits the outcome if the provider was wrong, and records the reason.
-- **C.** Refuses every dispute, since the client accepted the result when it was first delivered.
+- **C.** Credits the outcome only if the client reported the error within the contract's seven-day window.
 - **D.** Refunds every dispute at once without review, since arguing with clients damages the relationship.
 
 **7.** A team stores the billing provider's secret key in the worker's environment, so the worker can call the billing API when it closes a case. What is the better design? *Choose one.*
 
-- **A.** Keep the key in a separate billing job with its own narrow key, and let the worker only write outcomes.
-- **B.** Keep the key in the worker but encrypt it, so it can't be read if the logs are leaked.
-- **C.** Paste the key into the worker's system prompt, so it is always available when a case closes.
-- **D.** Give the worker the billing provider's admin key, so it never fails for lack of permission.
+- **A.** Move the key to a separate billing job with a narrow key; the worker only writes outcomes.
+- **B.** Keep the key in the worker but encrypt it at rest, so it can't be read even if the logs or the environment are leaked.
+- **C.** Put the key in a vault the worker reads at run time, so it never sits in the environment or the code.
+- **D.** Keep the key in the worker, and have the billing job re-check each charge against the ledger.
 
 **8.** A sales lead wants to price a worker at 40% below the client's current cost per case, "so the deal is easy". Which figure should the provider check before agreeing? *Choose one.*
 
@@ -174,9 +174,9 @@ Add a weekly report per company in the portal and as an email draft (not sent): 
 **9.** A client asks why they should pay per outcome when they could buy the same model's subscription for a fixed monthly fee. What is the strongest answer? *Choose one.*
 
 - **A.** The subscription doesn't allow business use, so the client would break its terms by using it.
-- **B.** The provider's model is more capable than the one in the public subscription the client could buy.
+- **B.** The provider's model is more capable than the one in the public subscription, because it is tuned for the client's work.
 - **C.** The outcome price is always cheaper than any subscription, whatever the client's volume.
-- **D.** The outcome price buys finished, checked work with accountability for errors, not access to a model.
+- **D.** The outcome price buys finished, checked work with accountability, not model access.
 
 **10.** A provider's weekly report to each client shows only the number of outcomes billed. Clients keep asking why some cases were not billed. What should the report add? *Choose one.*
 
@@ -200,9 +200,9 @@ Add a weekly report per company in the portal and as an email draft (not sent): 
 
 **5. D.** Cloud threads skip `.claude/settings.json` hooks, permissions and `env`; set variables and secrets in the cloud environment. Checked against Anthropic's docs in December 2026. (A) that file is personal and git-ignored, so not in the clone; (B) memory is notes Claude reads, not variables; (C) instructions are text for Claude, not the shell's environment. *Domain 3, Claude Code Customization and Extension. Read:* [12.7 The same agent outside the app](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/outside-the-app/)
 
-**6. B.** Accountability is part of the price: disputes are reviewed on evidence, and credits are given where the provider was wrong. (A) the worker would be judging its own work; (C) refuses the accountability the outcome price includes; (D) pays out for disputes the evidence doesn't support. *PCDV-F only (From Skills to Income, not on CCDV-F). Read:* [Sell the work, not the software](https://agentfactory.panaversity.org/from-skills-to-income/sell-the-work-not-the-software/)
+**6. B.** Accountability is part of the price: disputes are reviewed on evidence, and credits are given where the provider was wrong. (A) the worker would be judging its own work; (C) decides by a deadline instead of by evidence of whether the provider was wrong; (D) pays out for disputes the evidence doesn't support. *PCDV-F only (From Skills to Income, not on CCDV-F). Read:* [Sell the work, not the software](https://agentfactory.panaversity.org/from-skills-to-income/sell-the-work-not-the-software/)
 
-**7. A.** Credentials go to the narrowest component that needs them; the worker that reads untrusted documents never holds the billing key. (B) the worker can still use it, and a hijacked run can too; (C) a key in a prompt can leak in any output or trace; (D) the widest key in the place most exposed to untrusted text. *Domain 7, API Key and Credential Handling. Read:* [23.9 Who is the worker acting as?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/three-identities-never-one/)
+**7. A.** Credentials go to the narrowest component that needs them; the worker that reads untrusted documents never holds the billing key. (B) the worker can still use it, and a hijacked run can too; (C) the worker still holds the key at run time, so a hijacked run can use it; (D) checks after the fact, while the key stays in the place most exposed to untrusted text. *Domain 7, API Key and Credential Handling. Read:* [23.9 Who is the worker acting as?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/three-identities-never-one/)
 
 **8. B.** Price from the value of the work, and check it against your own cost per outcome so the business survives. (A) features don't show whether the provider makes money; (C) software prices are not the cost of doing the work; (D) headcount does not tell the provider whether the price covers its cost. *Domain 5, Cost Diagnosis and Optimization. Read:* [29.9 Token budgets, and quantifying a saving](https://agentfactory.panaversity.org/building-ai-workers/model-selection-and-cost/token-budgets-and-a-saving/)
 

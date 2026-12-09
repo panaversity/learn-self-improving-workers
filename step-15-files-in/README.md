@@ -108,21 +108,21 @@ Generate 20 sample invoice files in evals/files/, including two poor scans, one 
 
 **1.** An expense worker accepts receipt photos from phones. Requests for some iPhone photos fail with a 400 saying the image doesn't match its media type. The code labels every upload `image/jpeg`. What is the fix? *Choose one.*
 
-- **A.** Label every upload `application/octet-stream`, so the API works out the type of each file by itself.
+- **A.** Label every upload `application/octet-stream`, so the API works out the real type of each file from its bytes by itself.
 - **B.** Retry the failed requests with backoff, since media-type errors often clear on a second attempt.
 - **C.** Switch to a larger model tier, which can read more image formats than the current one supports.
 - **D.** Check each file's real type, convert unsupported ones such as HEIC, and send the type that matches the bytes.
 
 **2.** A worker in the staging workspace sends a file id copied from a production log, and gets a 404. A developer suggests retrying. What is the right response? *Choose one.*
 
-- **A.** Make the production workspace's files public, so that staging can read any file id taken from production.
-- **B.** Upload the file in the workspace that uses it, store each id with that workspace, and never take outside ids.
+- **A.** Make the production workspace's files public, so that staging and every other workspace can read any file id taken from production.
+- **B.** Upload the file in the workspace that uses it, and never take ids from elsewhere.
 - **C.** Copy the production API key into staging, so staging can read the production workspace's files.
 - **D.** Retry with backoff, since a 404 on a file id usually means the file is still being processed.
 
 **3.** A contract worker sends the same 40-page master agreement, encoded inline, in every request of a long review. What should change? *Choose one.*
 
-- **A.** Upload the agreement once through the Files API, and send its file id in each request instead of the whole file.
+- **A.** Upload the agreement once through the Files API, and send its file id in each request.
 - **B.** Convert the PDF to plain text by hand before each session, so that each request carries less data.
 - **C.** Send only the first ten pages in each request, since the key terms of an agreement usually come early.
 - **D.** Send the agreement only in the first request, since the model keeps documents for the whole session.
@@ -144,16 +144,16 @@ Generate 20 sample invoice files in evals/files/, including two poor scans, one 
 **6.** A worker reads totals from scanned invoices. On a blurred scan, it returns a total with no sign of doubt, and the total was wrong. What is the better design? *Choose one.*
 
 - **A.** Retry each scan three times, and keep the total that comes back most often across the three tries.
-- **B.** Ask the model to be more careful with blurred scans, and to double-check its reading of each total.
-- **C.** Ask for a confidence per field, check values against the purchase order, and send doubtful ones to a person.
+- **B.** Ask the model to be more careful with blurred scans, and to double-check its reading of each total before it answers.
+- **C.** Ask for a confidence per field, check values against the order, and route doubts to a person.
 - **D.** Reject every scanned invoice, and ask suppliers to send only digital PDFs from now on.
 
 **7.** A developer's prompt works well when tested in the claude.ai chat app, but in the product, through the API, the worker formats answers differently and misses a rule. Why, and what should the developer do? *Choose one.*
 
 - **A.** The API uses a weaker model than the chat app does, so the product should switch to the app's model.
-- **B.** The API ignores system prompts, so the rule must move into the user message of every single request.
+- **B.** The API ignores system prompts, so the rule must move into the user message of every single request the product sends.
 - **C.** The chat app remembers the developer's earlier chats, so the product must replay those chats too.
-- **D.** Each surface adds its own context; put all the model must know in the request, and treat the app's result as a try.
+- **D.** Each surface adds its own context; put all the model must know in the request, and treat the app's result as a first try.
 
 **8.** A worker receives a 600-page scanned contract bundle and the request fails because it is over the size limit. What should the code do? *Choose one.*
 
@@ -172,8 +172,8 @@ Generate 20 sample invoice files in evals/files/, including two poor scans, one 
 **10.** A clinic's worker uploads scanned referral letters through the Files API to reuse them. A privacy review finds the uploads are never deleted. What should the team have written down, and done? *Choose one.*
 
 - **A.** Nothing, since files uploaded through the API are deleted automatically when the session ends.
-- **B.** For each environment, what is kept and for how long, and delete each uploaded file when its retention ends.
-- **C.** Only that the files are encrypted, since encryption makes keeping them for any length of time safe.
+- **B.** Each environment's retention, written down, and each upload deleted when it ends.
+- **C.** Only that the files are encrypted, since encryption at rest makes keeping them for any length of time safe enough.
 - **D.** Only the file ids, so that a patient can later ask which uploads hold their letter.
 
 ### Answers

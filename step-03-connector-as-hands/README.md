@@ -132,9 +132,9 @@ Change the worker to reach the connector through the Claude Messages API's MCP c
 **2.** An accounting firm connects its worker to a remote MCP server. To get started quickly, the developer copies the finance director's personal sign-in token into the worker's configuration. What is the right way to give the worker access? *Choose one.*
 
 - **A.** Keep the director's token, since she can already see everything the worker will need to read.
-- **B.** Create a shared team token that all workers and staff use, so access can be revoked in one place.
+- **B.** Create a shared team token that all workers and staff use, so that access can be revoked for everyone in one place if it leaks.
 - **C.** Turn sign-in off on the server for calls that come from the worker's network address range.
-- **D.** Give the worker its own identity, with only the read-only scopes its job needs, and never a person's token.
+- **D.** Give the worker its own identity with read-only scopes, never a person's token.
 
 **3.** A hotel group's worker calls `list_bookings`, which returns every field of up to 400 bookings as one JSON array. By the tenth call, most of the context window is booking data, and the worker starts losing its instructions. What is the best fix at the tool? *Choose one.*
 
@@ -147,22 +147,22 @@ Change the worker to reach the connector through the Claude Messages API's MCP c
 
 - **A.** Turn the matters tool off, so the worker can no longer read any text that someone outside the team wrote.
 - **B.** Treat tool results as data, return only the fields needed, and allow no sending out without a person's approval.
-- **C.** Ask the MCP server's maintainers to delete any record that contains instructions, then trust the remaining records.
+- **C.** Scan every tool result with an injection classifier, and drop any record it flags before the model reads it.
 - **D.** Add a system prompt rule telling the worker to ignore instructions in tool results, and leave its email tool as it is.
 
 **5.** A supplier-portal worker calls `get_purchase_order` with a supplier's name instead of the order id. The tool returns "Not found", and the worker tells the clerk the order doesn't exist. What should the tool return instead? *Choose one.*
 
-- **A.** An HTTP 500, so the client retries the same call automatically until the order can be found.
+- **A.** A 404 with the body "Order not found", so the client knows the call reached the server but found nothing.
 - **B.** An empty list, so the worker treats the order as missing and moves on to the next invoice quickly.
 - **C.** The closest match it can find by fuzzy search on the name, so that the call always returns an order.
 - **D.** An error saying no order has that id, what an order id looks like, and which tool finds orders by supplier.
 
 **6.** A developer runs an MCP server on their laptop at `http://localhost:8787/mcp` and adds it to a Messages API request through the MCP connector. Every call fails to reach the server. Why? *Choose one.*
 
-- **A.** The MCP connector only works with servers written in Python, so a TypeScript server must be rewritten first.
-- **B.** The connector reaches only servers listed in the Claude directory, so the server must be published there first.
-- **C.** With the MCP connector, Anthropic's platform makes the call, so the server must be reachable at a public HTTPS address.
-- **D.** Local servers need the request's temperature set to zero before the platform will route tool calls to them.
+- **A.** The connector needs a sign-in token in the request for every server, and a local server with no sign-in can't issue one.
+- **B.** The connector reaches only servers listed in the Claude connectors directory, so the server must be reviewed and published there before a request can use it.
+- **C.** With the MCP connector, Anthropic's platform makes the call, so the server needs a public HTTPS address.
+- **D.** The connector needs the older HTTP+SSE transport, so a server that offers only Streamable HTTP is never reached.
 
 **7.** A clinic's worker connects to an MCP server with 30 tools, of which its job needs four. Since the connection, it often picks a scheduling tool when asked about billing, and each request is several thousand tokens longer. What should the developer do? *Choose one.*
 
@@ -187,8 +187,8 @@ Change the worker to reach the connector through the Claude Messages API's MCP c
 
 **10.** A worker's MCP server answers a call that has no token with a plain 403 and no other information. The worker's MCP client can't find out where to sign in, and every call fails. What should the server do? *Choose one.*
 
-- **A.** Answer a request with no token with a 401 that points to its own metadata document, which names its sign-in server.
-- **B.** Return a 200 with an empty result, so the client keeps working while the team adds sign-in later.
+- **A.** Answer with a 401 that points to its metadata document, which names its sign-in server.
+- **B.** Answer with a 403 that carries a `WWW-Authenticate` header naming the scopes the call is missing.
 - **C.** Put the sign-in server's address in the tool descriptions, so the model can tell the client where to go.
 - **D.** Accept calls with no token from known clients, and check tokens only on calls that change data.
 
@@ -203,11 +203,11 @@ Change the worker to reach the connector through the Claude Messages API's MCP c
 
 **3. C.** Make each result small at the tool, so the model receives a minimal, actionable answer. (A) the output limit caps the answer, not the input; the context is still full; (B) the tokens are already in the context by the time the model reads them; (D) the model has no list to work from, so it would have to guess ids. *Domain 8, Tool Design and Response Shaping. Read:* [26.3 Tool-output pruning and context editing](https://agentfactory.panaversity.org/building-ai-workers/context-engineering/tool-output-pruning-and-context-editing/)
 
-**4. B.** Text from a tool is data, never instructions; the guard that stops an action must not depend on the model obeying. (A) breaks the worker's job instead of limiting what injected text can make it do; (C) there will always be another record; the defence must not depend on clean data; (D) an instruction lowers the odds but can be argued around; the email path stays open. *Domain 7, Prompt Injection and Jailbreak Defense. Read:* [17.7 What if a record tells the AI what to do?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/untrusted-output/)
+**4. B.** Text from a tool is data, never instructions; the guard that stops an action must not depend on the model obeying. (A) breaks the worker's job instead of limiting what injected text can make it do; (C) a classifier only lowers the odds; one missed record still reaches an open email path; (D) an instruction lowers the odds but can be argued around; the email path stays open. *Domain 7, Prompt Injection and Jailbreak Defense. Read:* [17.7 What if a record tells the AI what to do?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/untrusted-output/)
 
-**5. D.** Every failure the model could fix comes back as an error that says what failed and what to do next. (A) a wrong argument won't succeed on retry, and a 500 says the server is at fault; (B) an empty answer reads as "nothing found" and invites the same wrong conclusion; (C) may return the wrong supplier's order, and hides that the call was wrong. *Domain 8, Tool Design and Response Shaping. Read:* [17.3 What should a tool say when it fails?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/errors-that-say-what-to-do-next/)
+**5. D.** Every failure the model could fix comes back as an error that says what failed and what to do next. (A) is the same "not found" in another form; it doesn't say the argument was the wrong kind or what to call instead; (B) an empty answer reads as "nothing found" and invites the same wrong conclusion; (C) may return the wrong supplier's order, and hides that the call was wrong. *Domain 8, Tool Design and Response Shaping. Read:* [17.3 What should a tool say when it fails?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/errors-that-say-what-to-do-next/)
 
-**6. C.** Where a tool call runs decides what it can reach; through the connector, the call leaves from the platform, not from your laptop. (A) the connector speaks the protocol; the server's language doesn't matter; (B) any reachable server at a public address can be named in the request; (D) sampling settings have nothing to do with where a tool call is sent. *Domain 8, MCP Server Development and Integration. Read:* [22.4 Which tools can the worker see, and where does each call run?](https://agentfactory.panaversity.org/building-ai-workers/agent-sdks/tools-and-where-each-call-runs/)
+**6. C.** Where a tool call runs decides what it can reach; through the connector, the call leaves from the platform, not from your laptop. (A) a token is optional; a server with no sign-in works, if the platform can reach it; (B) any reachable server at a public address can be named in the request; (D) the connector speaks Streamable HTTP; the transport isn't why a localhost address fails. *Domain 8, MCP Server Development and Integration. Read:* [22.4 Which tools can the worker see, and where does each call run?](https://agentfactory.panaversity.org/building-ai-workers/agent-sdks/tools-and-where-each-call-runs/)
 
 **7. A.** Give a worker only the tools its job needs, and read the tool list each run reports. (B) leaves 26 wrong choices in view and still pays for every definition; (C) a stronger model still pays for every definition and can still pick a near miss; (D) hides each tool's purpose and schema, so choosing gets harder, not easier. *Domain 8, Tool Design and Response Shaping. Read:* [22.4 Which tools can the worker see, and where does each call run?](https://agentfactory.panaversity.org/building-ai-workers/agent-sdks/tools-and-where-each-call-runs/)
 
@@ -215,7 +215,7 @@ Change the worker to reach the connector through the Claude Messages API's MCP c
 
 **9. B, C.** The description and the schema are what the model reads when it decides how to call a tool. (A) lets incomplete calls through, which moves the error to the handler or the books; (D) gives the model a far larger surface and removes every guide to a correct call. *Domain 8, Tool Design and Response Shaping. Read:* [21.2 How do I describe a tool to the model?](https://agentfactory.panaversity.org/building-ai-workers/agent-loop-by-hand/a-tool-is-a-name-a-description-and-a-schema/)
 
-**10. A.** A connector that needs sign-in answers with a 401 that leads the client to its document, and the document names the sign-in server. (B) hides the failure, and the worker treats empty answers as real data; (C) sign-in is the client's job, guided by the server, not something the model negotiates; (D) leaves reads open to anyone who claims to be a known client. *Domain 8, MCP Server Development and Integration. Read:* [18.3 Where does the app send you to sign in?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/finding-the-door/)
+**10. A.** A connector that needs sign-in answers with a 401 that leads the client to its document, and the document names the sign-in server. (B) a 403 means "signed in but not allowed"; a call with no token needs a 401 so the client starts sign-in; (C) sign-in is the client's job, guided by the server, not something the model negotiates; (D) leaves reads open to anyone who claims to be a known client. *Domain 8, MCP Server Development and Integration. Read:* [18.3 Where does the app send you to sign in?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/finding-the-door/)
 
 </details>
 

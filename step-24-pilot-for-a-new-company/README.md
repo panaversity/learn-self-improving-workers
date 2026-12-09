@@ -111,7 +111,7 @@ Run two simulated weeks of Multan's work: scheduled runs, webhooks, approvals by
 **1.** A provider starts a pilot of its contracts worker at a new law firm. Two weeks later the firm says the pilot "didn't feel right", and the provider has no numbers to argue with. What was missing? *Choose one.*
 
 - **A.** A discount for the pilot period, so the firm judges the worker more kindly.
-- **B.** A demonstration on the provider's own sample contracts, so the firm sees the worker at its best.
+- **B.** A demonstration on the provider's own sample contracts before the pilot, so the firm sees the worker at its very best.
 - **C.** Success criteria agreed with the firm before the pilot started, with the measures that decide it.
 - **D.** A longer pilot of two months, so the firm has more time to get used to the worker.
 
@@ -125,11 +125,11 @@ Run two simulated weeks of Multan's work: scheduled runs, webhooks, approvals by
 **3.** Adding each new client to a multi-tenant worker has meant a code change and a deploy. A third client is signing next week. What approach fits better? *Choose one.*
 
 - **A.** A branch in the repository per client, merged into the main branch whenever the client signs.
-- **B.** Onboarding as data: an organization, roles, policies, a memory store, a budget and a price, set by script.
+- **B.** Onboarding as data, set by script: an organization, roles, policies, memory, a budget and a price.
 - **C.** A feature flag per client in the code, switched on when the client's contract is signed.
-- **D.** A copy of the codebase per client, so each client's changes can't affect anyone else's worker.
+- **D.** A copy of the codebase per client, so that each client's changes can't affect anyone else's worker or its deploys.
 
-**4.** A third company is added to a worker that already serves two. Which two checks should pass before the new company's first real document is processed? *Choose two.* *Choose two.*
+**4.** A third company is added to a worker that already serves two. Which two checks should pass before the new company's first real document is processed? *Choose two.*
 
 - **A.** A review of the model provider's latest release notes.
 - **B.** Its own golden set, run against its own policies and memory.
@@ -139,9 +139,9 @@ Run two simulated weeks of Multan's work: scheduled runs, webhooks, approvals by
 **5.** During a pilot, a new client's supplier sends invoices in two currencies, which the worker has never seen. What should the worker do with these invoices? *Choose one.*
 
 - **A.** Ask the model to guess the client's currency rule from the invoice wording.
-- **B.** Skip them silently, since the pilot is about the common invoices, not the unusual ones.
+- **B.** Close them in the invoice's own currency, and flag them in the weekly pilot report for the client.
 - **C.** Hold them with a clear reason for a person, until a rule or lesson for them is approved.
-- **D.** Convert them at today's rate and close them, since conversion is a simple calculation.
+- **D.** Convert them at today's published rate and close them, since a currency conversion is a simple, exact calculation.
 
 **6.** A client's policy requires two approvers on any payment above a threshold. The worker's other clients need only one. Where should this rule live? *Choose one.*
 
@@ -152,16 +152,16 @@ Run two simulated weeks of Multan's work: scheduled runs, webhooks, approvals by
 
 **7.** A pilot report says "accuracy 97%". The client's finance lead asks what that means. Which report would answer best? *Choose one.*
 
-- **A.** First-time-right rate with its range and sample size, plus held and corrected cases, cost and margin.
+- **A.** First-time-right with its range and sample size, plus held cases, cost and margin.
 - **B.** A selection of the worker's best runs, so the client sees what the worker can do at its best.
-- **C.** The same 97%, repeated with the date range of the pilot so the client knows when it was measured.
+- **C.** The same 97%, repeated with the date range of the pilot, so that the client knows exactly when the figure was measured.
 - **D.** A comparison with the accuracy of a leading public model benchmark on general documents.
 
 **8.** In a pilot, the worker uses the largest model for every step. Accuracy meets the target but cost per outcome is twice the price. What should the team try first? *Choose one.*
 
-- **A.** Try a smaller tier on the simpler steps against the golden set, keeping the large one where needed.
+- **A.** Try a smaller tier on the simpler steps, checked against the golden set.
 - **B.** Remove human review from the pilot, since review is the most expensive part of each case.
-- **C.** Raise the price to twice what the client agreed, since the pilot's accuracy target was met.
+- **C.** Ask the client to accept a lower accuracy target, so the pilot can run on the cheapest tier.
 - **D.** Switch every step to the smallest tier at once, and accept whatever accuracy it gives.
 
 **9.** Your repository's `.mcp.json` adds a Neon MCP server, and local sessions use it. A cloud thread in your Claude project can't see the Neon tools. What gives cloud threads MCP tools? *Choose one.*
@@ -174,7 +174,7 @@ Run two simulated weeks of Multan's work: scheduled runs, webhooks, approvals by
 **10.** At the end of a pilot, the provider found two risks the client had not asked about: one supplier's documents fail half the time, and review cost is higher than planned. What should the pilot report do? *Choose one.*
 
 - **A.** Leave both risks out, since the client didn't ask and the pilot met its targets.
-- **B.** Mention them only in a call, so there is no written record the client could use later.
+- **B.** Put both risks in an appendix for the engineers, and keep the summary to the targets the client set.
 - **C.** Promise both will be fixed before go-live, without saying how or by when.
 - **D.** State both risks plainly, with their evidence and what the provider will do about each.
 
@@ -191,17 +191,17 @@ Run two simulated weeks of Multan's work: scheduled runs, webhooks, approvals by
 
 **4. B, D.** With a new tenant, prove isolation again with everyone present, and prove quality on the new tenant's own work. (A) unrelated to whether this company is set up correctly; (C) useful later, but it does not show the new company is isolated or served well. *Domain 7, Deterministic Guardrails and Least Privilege. Read:* [18.13 How do you prove companies stay apart?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/proving-the-sign-in-keeps-companies-apart/)
 
-**5. C.** New situations are held for a person with a reason. Held cases are evidence for the dream and for the pilot report. (A) a guess is not the client's rule and may move money wrongly; (B) silent skips hide exactly what the pilot needs to show; (D) the client's rule for currency may not be today's rate. *PCDV-F only (Chapter 31, not on CCDV-F). Read:* [31.12 What can go wrong](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/what-can-go-wrong/)
+**5. C.** New situations are held for a person with a reason. Held cases are evidence for the dream and for the pilot report. (A) a guess is not the client's rule and may move money wrongly; (B) moves money under a rule nobody approved, and the review comes a week late; (D) the client's rule for currency may not be today's rate. *PCDV-F only (Chapter 31, not on CCDV-F). Read:* [31.12 What can go wrong](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/what-can-go-wrong/)
 
 **6. D.** Policy is per company and enforced in code; memory and prompts never hold a company's limits. (A) per-client code is the drift that onboarding as data avoids; (B) a prompt rule is not enforced and can leak to other clients; (C) shared memory reaches every client, and memory never sets policy. *PCDV-F only (Chapter 31, not on CCDV-F). Read:* [31.8 Memory never overrides policy](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/memory-never-overrides-policy/)
 
 **7. A.** A pilot report gives the evidence a customer decides on: accuracy with its range, cost, margin, risks and what was learned. (B) cherry-picked runs are not evidence for a decision; (C) one number, still with no range, sample or cost; (D) a benchmark says nothing about the client's own work. *Domain 4, Evaluation Design. Read:* [24.6 Metrics you can defend](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/metrics-you-can-defend/)
 
-**8. A.** Model choice is measured: test a cheaper tier per step on the golden set, and keep quality above the agreed bar. (B) review cost was not the problem, and it protects the client; (C) the client agreed a price; the cost is the provider's to fix; (D) accuracy may fall below the target the pilot must meet. *Domain 5, Model Tier Selection and Release Planning. Read:* [29.3 Tiers: quality, latency and cost](https://agentfactory.panaversity.org/building-ai-workers/model-selection-and-cost/tiers/)
+**8. A.** Model choice is measured: test a cheaper tier per step on the golden set, and keep quality above the agreed bar. (B) review cost was not the problem, and it protects the client; (C) moves the client's bar instead of measuring which steps can use a cheaper tier; (D) accuracy may fall below the target the pilot must meet. *Domain 5, Model Tier Selection and Release Planning. Read:* [29.3 Tiers: quality, latency and cost](https://agentfactory.panaversity.org/building-ai-workers/model-selection-and-cost/tiers/)
 
 **9. C.** Cloud threads skip `.mcp.json`; their MCP tools come from the claude.ai account's connectors. Checked against Anthropic's docs in December 2026. (A) cloud threads don't apply that file either; (B) CLAUDE.md is instructions, not a server list; (D) environment variables are not an MCP server list. *Domain 3, Claude Code Customization and Extension. Read:* [12.7 The same agent outside the app](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/outside-the-app/)
 
-**10. D.** A pilot report includes risks and what was learned, with evidence, because the customer is deciding on the whole service. (A) hiding known risks breaks the trust the service is sold on; (B) an unrecorded risk can't be tracked or fixed; (C) a promise with no plan is not evidence. *PCDV-F only (From Skills to Income, not on CCDV-F). Read:* [From Skills to Income](https://agentfactory.panaversity.org/from-skills-to-income/overview/)
+**10. D.** A pilot report includes risks and what was learned, with evidence, because the customer is deciding on the whole service. (A) hiding known risks breaks the trust the service is sold on; (B) the people deciding read the summary, so the risks are hidden where it matters; (C) a promise with no plan is not evidence. *PCDV-F only (From Skills to Income, not on CCDV-F). Read:* [From Skills to Income](https://agentfactory.panaversity.org/from-skills-to-income/overview/)
 
 </details>
 

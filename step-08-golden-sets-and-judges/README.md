@@ -129,8 +129,8 @@ Give every failure a named cause from a short list we agree on. Run each high-ri
 
 **1.** A tax firm builds a golden set for its return-review worker. To save the senior reviewer's time, the developer runs the current worker on 50 returns and saves its answers as the expected answers. What is wrong with this set? *Choose one.*
 
-- **A.** The expected answers come from the model under test; the expert must write each one before any model runs.
-- **B.** The answers should be saved in a spreadsheet outside the repository, so developers can't edit them.
+- **A.** The expected answers come from the model under test, not from the expert.
+- **B.** The answers should be saved in a spreadsheet outside the repository, so that developers can't edit them to make a release pass.
 - **C.** Fifty cases is too few; a golden set needs at least a thousand returns to be worth running in CI.
 - **D.** The returns should be synthetic, since real returns make the expected answers far too hard to write well.
 
@@ -144,7 +144,7 @@ Give every failure a named cause from a short list we agree on. Run each high-ri
 **3.** A team grades its support worker's answers with an LLM judge. The judge is the same model and prompt that wrote the answers, asked "Is this answer correct? Yes or no." Which change makes the judge more trustworthy? *Choose one.*
 
 - **A.** A larger model from the same family, asked the same yes-or-no question without any rubric at all.
-- **B.** The same model, run three times on each answer, keeping the majority verdict as the final mark.
+- **B.** The same model with a three-point rubric, run three times on each answer, keeping the majority verdict.
 - **C.** The same model, but with a higher temperature, so that it judges each answer with a fresh point of view.
 - **D.** A separate model, a rubric from the expert's reasons, and a verdict that may be "unknown", sent to her.
 
@@ -172,14 +172,14 @@ Give every failure a named cause from a short list we agree on. Run each high-ri
 **7.** A quoting worker's answer mentions a 15 percent discount that isn't in the price list. The developer adds "Never invent discounts" to the prompt. The trace shows the price list was cut off mid-table, so the real discount row never reached the model. What should the developer do? *Choose one.*
 
 - **A.** Lower the temperature, so the model invents less, and re-run only the case that failed to check it.
-- **B.** Fix the truncated tool result, change only that, run the whole suite, and add this case to the golden set.
-- **C.** Keep the new prompt line and add two more like it, so the model is warned more firmly against inventing.
+- **B.** Fix the truncated tool result alone, run the whole suite, and add the case to the golden set.
+- **C.** Keep the new prompt line and add two more like it, so the model is warned more firmly and in more ways against inventing.
 - **D.** Switch to a larger model, which is less likely to invent a discount it cannot see in its context.
 
 **8.** A team's release note says: "The claims worker scored 92 percent." A client asks whether to trust the number. What should the report have given alongside it? *Choose one.*
 
-- **A.** The set, who marked each case, the judge's agreement with the expert, the number of trials, and the failures.
-- **B.** Nothing more; a single overall score is the clearest message for a client who isn't technical.
+- **A.** The set, who marked each case, the judge's agreement with the expert, the trial count, and the failures.
+- **B.** The score's change since the last release, with the number of cases added to and removed from the set.
 - **C.** A comparison with a published benchmark score, so that the client can see how the worker ranks overall.
 - **D.** The model's name and exact version, since a known model is what makes a score of 92 percent meaningful.
 
@@ -206,7 +206,7 @@ Give every failure a named cause from a short list we agree on. Run each high-ri
 
 **2. B.** Report agreement on the expert's passes and fails apart, on held-out answers, and change the rubric, never her marks. (A) change the rubric, never her marks; she is the standard the judge is measured against; (C) an overall figure hides that it misses most of the failures the expert found; (D) a larger set measures the same blind spot more precisely without fixing it. *Domain 4, Evaluation Design. Read:* [24.5 Calibrating the judge against human labels](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/calibrating-the-judge/)
 
-**3. D.** A judge reads only what code can't check, with a rubric from the expert's reasons, a model that didn't write the answer, and room to say "unknown". (A) a stronger judge with no rubric still guesses what "correct" means; (B) repeats one judge's bias three times instead of removing it; (C) still grades its own work with the same blind spots. *Domain 4, Evaluation Design. Read:* [24.4 LLM-as-judge: a rubric and a separate model](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/llm-as-judge/)
+**3. D.** A judge reads only what code can't check, with a rubric from the expert's reasons, a model that didn't write the answer, and room to say "unknown". (A) a stronger judge with no rubric still guesses what "correct" means; (B) a rubric helps, but the model still grades its own work, and repeating it repeats its bias; (C) still grades its own work with the same blind spots. *Domain 4, Evaluation Design. Read:* [24.4 LLM-as-judge: a rubric and a separate model](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/llm-as-judge/)
 
 **4. C, D.** Check with code everything that has one right form or a structure; a judge reads only what code can't check. (A) persuasiveness has no single right form, so a rubric and a judge suit it better; (B) a matter of judgment with no single right form, so it suits a judge. *Domain 4, Evaluation Design. Read:* [24.3 Behavioral checks and regression tests in CI](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/checks-and-regression-tests-in-ci/)
 
@@ -216,7 +216,7 @@ Give every failure a named cause from a short list we agree on. Run each high-ri
 
 **7. B.** Fix the cause the trace shows, change one thing, run the whole suite, and add every live failure to the golden set. (A) hides the cause, and one re-run proves nothing about the rest of the suite; (C) treats the symptom; the model still never sees the real discount row; (D) still answers from a price list missing the row it needs. *Domain 4, Failure-Mode Diagnosis. Read:* [24.9 Recovering by cause, not symptom](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/recovering-by-cause/)
 
-**8. A.** Never report a number alone: give the set, who marked each case, judge agreement and trials, then list what failed. (B) a number alone can't be checked or trusted; (C) a public benchmark doesn't measure this worker's job; (D) one detail among several, and it says nothing about how the cases were marked. *Domain 4, Evaluation Design. Read:* [24.6 Metrics you can defend](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/metrics-you-can-defend/)
+**8. A.** Never report a number alone: give the set, who marked each case, judge agreement and trials, then list what failed. (B) a trend still can't be checked without knowing who marked the cases and how well the judge agrees; (C) a public benchmark doesn't measure this worker's job; (D) one detail among several, and it says nothing about how the cases were marked. *Domain 4, Evaluation Design. Read:* [24.6 Metrics you can defend](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/metrics-you-can-defend/)
 
 **9. B.** Judge any change by the share of runs accepted over many runs, never by one run. (A) assumes a change when sampling alone gives different outputs; (C) load doesn't change a model's answers; sampling does; (D) drops evidence of an inconsistent output the worker really has. *Domain 5, Generation Mechanics and Model Options. Read:* [29.1 Tokens, context windows and why output varies](https://agentfactory.panaversity.org/building-ai-workers/model-selection-and-cost/tokens-and-why-output-varies/)
 

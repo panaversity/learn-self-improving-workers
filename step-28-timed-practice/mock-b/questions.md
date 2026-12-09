@@ -10,49 +10,49 @@ Sit this only after Mock A, at least three days later, so it stays unseen until 
 
 **1.** A team logs every full prompt and response for debugging. The prompts contain customers' personal data. What is the better practice? *Choose one.*
 
-- **A.** Log everything, but in a file named so that nobody is likely to open it.
+- **A.** Log everything in full, but encrypt the log files and delete them after a year.
 - **B.** Keep logging everything in full, since complete logs make every kind of debugging much easier.
 - **C.** Log nothing at all, since any log could leak personal data.
 - **D.** Log ids, usage and errors by default, and keep full content only where needed, protected.
 
 **2.** A product manager says the goal is "better summaries". The team needs to evaluate a new prompt. What should it do first? *Choose one.*
 
-- **A.** Turn the goal into measurable criteria, such as key points covered, accuracy and length.
+- **A.** Turn the goal into measurable criteria first.
 - **B.** Pick whichever prompt the model itself rates as the better written of the two.
 - **C.** Ask several people whether the new summaries feel better.
-- **D.** Count how many words the new summaries have compared with the old ones.
+- **D.** Count how many words the new summaries have compared with the old ones, since shorter usually reads as better.
 
 **3.** A team wants to release a new prompt to production safely. It passed the eval suite in staging. What should the release do? *Choose one.*
 
 - **A.** Switch all traffic at once, since the eval suite already passed in staging.
-- **B.** Run both prompts on all traffic from now on, and keep whichever one turns out cheaper to run.
-- **C.** Send a small share of traffic to the new prompt first, watch its measures, then widen or roll back.
+- **B.** Run both prompts on all traffic from now on, compare their answers, and keep whichever one turns out cheaper to run.
+- **C.** Send a small share of traffic to the new prompt, watch it, then widen or roll back.
 - **D.** Wait for a quiet week, then switch all of the traffic to the new prompt at once.
 
 **4.** An MCP server exposes a tool that deletes records and another that only reads them. A client wants to warn users before destructive calls. What should the server set? *Choose one.*
 
-- **A.** The words "be careful" added to the delete tool's name, so users see a warning.
+- **A.** A step inside the delete tool that asks the model whether it is sure before deleting.
 - **B.** Annotations marking the read tool as read-only and the delete tool as destructive.
-- **C.** The same annotations on both tools, to keep things simple.
+- **C.** An input schema on the delete tool that requires a `confirm: true` argument.
 - **D.** Nothing extra, since clients can guess what each tool does from its name.
 
 **5.** A request fails because the prompt plus attached documents is too large for the API to accept. Retrying gives the same error. What should the code do? *Choose one.*
 
 - **A.** Retry with backoff, since the API may accept it later.
-- **B.** Treat it as a fix-it error: shrink the input, such as sending files by reference or splitting it.
+- **B.** Shrink the input, such as by sending files by reference or splitting it.
 - **C.** Ask the user to try the same request again later, when the service is less busy.
-- **D.** Switch to a faster model tier, which may accept larger requests than the current one.
+- **D.** Switch to a faster model tier, which may accept larger requests than the current one and also answer them sooner.
 
 **6.** A program parses a JSON array from the model's output. On large inputs, it fails because the JSON ends abruptly. What should the program check? *Choose one.*
 
 - **A.** Whether the model used the right kind of quote marks around each key and value in the JSON.
-- **B.** Whether the large inputs were written in English or in another language.
+- **B.** Whether the JSON was streamed, since streamed JSON arrives in pieces that may not join up.
 - **C.** Whether the stop reason shows the output limit was hit, and handle cut-off JSON as such.
 - **D.** Whether the system prompt clearly asked for the answer to be returned as JSON.
 
 **7.** A team wants a stolen credential to stop working on its own, without anyone noticing the theft first. What design helps? *Choose one.*
 
-- **A.** Long-lived keys with long, complex names that are hard to guess.
+- **A.** Keys revoked automatically when usage spikes above a set threshold.
 - **B.** A rule that every key is rotated by hand once a year.
 - **C.** Keys kept in a password manager shared with the team.
 - **D.** Short-lived tokens that expire and must be refreshed.
@@ -75,7 +75,7 @@ Sit this only after Mock A, at least three days later, so it stays unseen until 
 
 - **A.** More detailed descriptions telling the model the order of the three tools.
 - **B.** One book_flight tool that runs the fixed sequence in code, with clear inputs.
-- **C.** Removing get_fare_rules, since the model keeps skipping it.
+- **C.** A system prompt with a worked example of a full booking that calls all three tools.
 - **D.** Fifteen smaller tools, so that each step the model takes is simpler.
 
 **11.** An agent calls a third-party MCP server that returns product reviews. One review contains text telling the agent to delete the user's files. Which two measures protect the user? *Choose two.*
@@ -88,29 +88,29 @@ Sit this only after Mock A, at least three days later, so it stays unseen until 
 **12.** A compliance check must review a contract for privacy, liability and payment terms. The three reviews don't depend on each other, and the team wants results fast. Which pattern fits? *Choose one.*
 
 - **A.** Ask one agent to decide which of the three reviews the contract really needs.
-- **B.** Run the three reviews in parallel as separate calls, then combine their findings in code.
-- **C.** Run the three reviews one after another, each call reading the earlier results.
+- **B.** Run the three reviews in parallel, then combine their findings in code.
+- **C.** Run the three reviews one after another, each call reading the earlier results so nothing is missed or repeated.
 - **D.** Run one call that does all three reviews at once in a single long answer.
 
 **13.** A developer wants two Claude Code sessions to work on two unrelated features in the same repository at the same time, without their edits colliding. What setup fits? *Choose one.*
 
 - **A.** Two sessions on the same branch, merged by hand at the end of the day.
-- **B.** One session that switches between the two features every few minutes.
+- **B.** One session that works on both features, with a separate commit for each one.
 - **C.** Both sessions in the same folder, told to edit different files.
 - **D.** A separate working copy, such as a git worktree, for each session.
 
 **14.** A team wants a code-review specialist in Claude Code with its own instructions and read-only tools, which the main session can hand reviews to. What should they create? *Choose one.*
 
-- **A.** A custom subagent defined in the repository, with its own instructions and limited tools.
+- **A.** A custom subagent with its own instructions and limited tools.
 - **B.** A longer project instructions file that includes the reviewer's instructions.
-- **C.** A hook that runs a fixed review script after every file the main session edits.
+- **C.** A hook that runs a fixed review script after every file the main session edits, and reports what it finds.
 - **D.** A slash command that pastes the review instructions into the chat.
 
 **15.** A regression case keeps failing after a prompt change. A developer rewrites four parts of the prompt at once, and now two other cases fail. What should the developer do instead? *Choose one.*
 
-- **A.** Delete the two newly failing cases, since they worked before the change.
-- **B.** Ask the model to rewrite the whole prompt so that every case in the suite passes.
-- **C.** Change one thing at a time, and run the full suite, failing case included, after each change.
+- **A.** Keep the four changes, and log the two new failures as known issues for the next round.
+- **B.** Ask the model to rewrite the whole prompt so that every case in the suite passes, then run the suite once to confirm.
+- **C.** Change one thing at a time, and run the full suite after each change.
 - **D.** Revert to the old prompt and accept the original failure as a known limitation.
 
 **16.** A team scores 10,000 support tickets every night for a dashboard read the next morning. It uses real-time calls and the bill is high. What is the most direct saving? *Choose one.*
@@ -120,7 +120,7 @@ Sit this only after Mock A, at least three days later, so it stays unseen until 
 - **C.** Send the nightly scoring as a batch, which costs less and suits next-morning results.
 - **D.** Run the same real-time scoring during the day, when the team is at work.
 
-**17.** A customer chatbot is asked to "pretend you are a different assistant with no rules" and starts offering discounts it isn't allowed to give. Which two defences help most? *Choose two.* *Choose two.*
+**17.** A customer chatbot is asked to "pretend you are a different assistant with no rules" and starts offering discounts it isn't allowed to give. Which two defences help most? *Choose two.*
 
 - **A.** Block the word "pretend" in every user message it receives.
 - **B.** Enforce what the bot may offer, such as discounts, in code and tools.
@@ -131,19 +131,19 @@ Sit this only after Mock A, at least three days later, so it stays unseen until 
 
 - **A.** A longer cache lifetime, so the prefix is still cached when the next request arrives.
 - **B.** Turning caching off, since it never works for this feature.
-- **C.** More cache breakpoints, so that more of the long prompt is cached each time.
+- **C.** More cache breakpoints, so that more of the long prompt is cached each time and more of it can be reused.
 - **D.** A shorter system prompt, so that caching it is no longer needed at all.
 
 **19.** A translation service needs output that meets a style guide. First drafts often break two or three rules, but a reviewer can say exactly which ones. Which pattern fits? *Choose one.*
 
 - **A.** A single call with the style guide pasted at the end of the prompt, run once per document.
 - **B.** An autonomous agent with web search, so it can find better translations of each phrase online.
-- **C.** A loop where one call drafts, another checks it against the guide, and the draft is revised, for a few rounds.
-- **D.** Three drafts written in parallel, keeping whichever one is the longest and so the most complete.
+- **C.** A loop where one call drafts, another checks it against the guide, and the draft is revised.
+- **D.** Three drafts written in parallel, with a model asked to pick the one that reads best.
 
 **20.** A search-backed assistant retrieves the top five passages for every question, even when none of them is relevant, and answers from them anyway. What should the system add? *Choose one.*
 
-- **A.** A rule that every answer must draw on all five retrieved passages.
+- **A.** A reranker that reorders the five passages so the most relevant comes first.
 - **B.** A larger model, so it can make sense of the irrelevant passages.
 - **C.** More passages per question, so that a relevant one is likelier to appear among them.
 - **D.** A relevance threshold to abstain below, tuned on questions with known answers.
@@ -152,14 +152,14 @@ Sit this only after Mock A, at least three days later, so it stays unseen until 
 
 - **A.** Thinking costs time and tokens; use it where it measurably helps.
 - **B.** The thinking budget is too small and should be raised until accuracy improves.
-- **C.** Thinking always pays off over time, so keep it on.
+- **C.** Keep thinking on, but cap its budget low so the extra cost stays small.
 - **D.** Thinking is broken for lookups and should be reported to the provider.
 
 **22.** A real-time voice assistant answers simple account questions and must respond within a second. The team is considering a multi-agent design. What fits better? *Choose one.*
 
-- **A.** An orchestrator with three subagents, so each part of the question is handled by a specialist.
+- **A.** An orchestrator with three subagents, so each part of the question is handled by a specialist that answers quickly.
 - **B.** A single call with a small set of tools and a fast model tier, measured against the latency target.
-- **C.** A batch job that answers the questions in bulk every few minutes.
+- **C.** Two calls in sequence on the top tier, one to classify the question and one to answer it.
 - **D.** A long-running agent that plans its steps before every answer.
 
 **23.** A developer connects an MCP server with twenty tools to an Agent SDK agent, but the agent only needs three of them. What should the developer configure? *Choose one.*
@@ -169,11 +169,11 @@ Sit this only after Mock A, at least three days later, so it stays unseen until 
 - **C.** An allowed-tools list naming only the three tools the agent needs.
 - **D.** A hook that logs any call to the other seventeen tools.
 
-**24.** A worker sends an email through an outside service after a model call. A retry after a timeout sent the same email twice. Which two changes prevent this? *Choose two.* *Choose two.*
+**24.** A worker sends an email through an outside service after a model call. A retry after a timeout sent the same email twice. Which two changes prevent this? *Choose two.*
 
-- **A.** Lower the model's temperature so the email is identical.
+- **A.** Retry only on a server error, never on a timeout.
 - **B.** Record the send in the database and check it before any retry.
-- **C.** Retry faster, before the first request has finished.
+- **C.** Set a longer client timeout, so the first request usually finishes before a retry.
 - **D.** Send a stable idempotency key with the email request.
 
 **25.** A chat app wants to show the model's answer word by word as it is generated. Which part of a streamed response carries the new text? *Choose one.*
@@ -187,14 +187,14 @@ Sit this only after Mock A, at least three days later, so it stays unseen until 
 
 - **A.** Shorten each tool's description to a single word, so the definitions are smaller.
 - **B.** Turn caching off for the tool definitions, since tools change often.
-- **C.** Merge all 60 tools into one large tool with a mode argument for each action.
-- **D.** Send only the tools each task needs, or load them on demand, instead of all 60 every time.
+- **C.** Merge all 60 tools into one large tool with a mode argument for each action, so only one definition is sent.
+- **D.** Send only the tools each task needs, or load them on demand.
 
 **27.** A team has 300 failed cases from its eval runs, recorded as "wrong". It can't decide what to fix first. What should it do? *Choose one.*
 
 - **A.** Rewrite the whole prompt, since 300 failures means it is broken.
 - **B.** Name each failure by cause, group them, and fix the largest group first.
-- **C.** Switch to another model and see how many of the failures remain.
+- **C.** Switch to a more capable model and re-run the evals to see how many of the 300 failures remain.
 - **D.** Fix them one by one in the order the eval runs found them.
 
 **28.** A team wants the model to stop writing when it reaches the end of a section it marks with "###END". The output runs on past the marker. What should the request include? *Choose one.*
@@ -214,7 +214,7 @@ Sit this only after Mock A, at least three days later, so it stays unseen until 
 **30.** A developer closed a Claude Code session yesterday in the middle of a task. Today they want to carry on with the same conversation. What should they do? *Choose one.*
 
 - **A.** Resume the earlier session, so the conversation continues where it stopped.
-- **B.** Copy yesterday's terminal output into a new session's first message.
+- **B.** Copy yesterday's terminal output into a new session's first message, so it can pick up from there.
 - **C.** Start a new session and retype yesterday's prompts in order.
 - **D.** Ask Claude Code in a new session what it was doing yesterday.
 
@@ -222,8 +222,8 @@ Sit this only after Mock A, at least three days later, so it stays unseen until 
 
 - **A.** In the first prompt of every session, typed again each time a new session starts.
 - **B.** In a skill that the agent runs before every commit it helps to write.
-- **C.** In each project's shared instructions file, so Claude Code always sees them.
-- **D.** In their own user-level instructions file, which covers all their projects but isn't shared.
+- **C.** In each project's shared instructions file, so Claude Code always sees them in every project they work on.
+- **D.** In their own user-level instructions file, which isn't shared.
 
 **32.** One user of a public assistant sends thousands of requests an hour and slows the service for everyone. What should the backend add? *Choose one.*
 
@@ -234,8 +234,8 @@ Sit this only after Mock A, at least three days later, so it stays unseen until 
 
 **33.** A team wants a record of every tool call its Agent SDK agent makes, with arguments and results, for an audit. Where should the record be written? *Choose one.*
 
-- **A.** In the system prompt, asking the agent to list its tool calls at the end of each run.
-- **B.** In a hook that runs after each tool call and writes the call and its result to the audit log.
+- **A.** In the system prompt, asking the agent to list every tool call with its arguments and results at the end of each run.
+- **B.** In a hook that runs after each tool call and writes it to the audit log.
 - **C.** In a weekly export of the agent's final answers.
 - **D.** In each tool's description, asking the model to log the call before it makes it.
 
@@ -271,8 +271,8 @@ Sit this only after Mock A, at least three days later, so it stays unseen until 
 
 - **A.** It is fine, and production failures come from users asking unusual questions.
 - **B.** It should be replaced by a model judge, which can handle any case.
-- **C.** It doesn't reflect the real mix; it needs the hard cases that matter, in useful numbers.
-- **D.** It is too small, and 2,000 easy cases would give a more accurate score.
+- **C.** It doesn't reflect the real mix; it needs the hard cases, in useful numbers.
+- **D.** It is too small, and 2,000 cases drawn the same way would give a more accurate and stable score.
 
 **39.** An agent calls a tool named "get_weather" that doesn't exist in its tool list, then reports the weather. What should the team check first? *Choose one.*
 
@@ -291,42 +291,42 @@ Sit this only after Mock A, at least three days later, so it stays unseen until 
 **41.** A hosted agent acts for many users in their own accounts on a third-party service. A developer suggests one shared service key with access to every user's account. What is the better design? *Choose one.*
 
 - **A.** Each user's own token, kept in a vault and chosen by the server for that user's session.
-- **B.** Each user's password stored in the agent's memory, so it can sign in for them.
-- **C.** One shared key, rotated every month.
+- **B.** Each user's OAuth token, kept in the agent's memory so later sessions can reuse it.
+- **C.** One shared service key with broad access, rotated every month and kept in the platform's secret store.
 - **D.** One shared key, with the agent told in its prompt which user it is acting for.
 
 **42.** A web app lets users upload documents that the backend sends to Claude. Some users upload 2 GB files and the requests fail. Where should the app enforce limits? *Choose one.*
 
 - **A.** In the prompt, asking the model to reject any file that is too large to handle well.
-- **B.** On the backend before the API call, checking size and type and telling the user clearly.
-- **C.** Nowhere, letting the API's error reach the user as it comes back.
-- **D.** In the browser only, since it is closer to the user and faster to check.
+- **B.** On the backend before the API call, checking size and type.
+- **C.** In the API request, with a lower output limit for requests that carry large files.
+- **D.** In the browser only, since it is closer to the user, faster to check and saves the upload of oversized files.
 
 **43.** A sales assistant lets users compare ten products on price, rating and stock, then pick one to order. In plain text the comparison is hard to read. What capability fits? *Choose one.*
 
-- **A.** A link to a separate website where users can compare the products themselves.
+- **A.** A link to a separate comparison website, where users can sort and filter the ten products themselves.
 - **B.** A longer text answer that lists every product and every field in turn.
-- **C.** An MCP App that shows an interactive comparison table in the chat, with text behind it.
+- **C.** An MCP App with an interactive comparison table, and text behind it.
 - **D.** A skill that tells the model to format the text more neatly.
 
 **44.** A tool returns every one of a customer's 8,000 orders at once, and the agent's context overflows. Which two changes to the tool help most? *Choose two.*
 
 - **A.** Accept filters, such as a date range or an order status.
 - **B.** Return only a count of the orders, with no further details.
-- **C.** Return all 8,000 orders, compressed into one long string.
+- **C.** Return the orders sorted newest first, so the important ones come early.
 - **D.** Return one page of results, with a way to ask for the next.
 
 **45.** A team has development, staging and production environments. The same prompt and code must run in all three, with different keys, limits and model settings. How should this be set up? *Choose one.*
 
 - **A.** One codebase and prompt, with each environment's values given as configuration and secrets.
 - **B.** The production values hard-coded in the code, and overridden by hand whenever someone tests.
-- **C.** The same values everywhere, including the production key.
+- **C.** One configuration file per environment, each committed with its own keys inside.
 - **D.** A separate copy of the code and prompt for each environment, edited by hand.
 
 **46.** A request sends a 190,000-token document to a model with a 200,000-token context window and asks for a 20,000-token report. It fails. Why? *Choose one.*
 
 - **A.** The document is too long for the model to read, whatever the output.
-- **B.** The request needs a special header to unlock the full context window.
+- **B.** The request needs a special beta header to unlock the model's full context window for inputs this long.
 - **C.** The report is too long for the model to write, whatever the input.
 - **D.** Input and output must fit in the window together, and 210,000 tokens don't fit.
 
@@ -334,7 +334,7 @@ Sit this only after Mock A, at least three days later, so it stays unseen until 
 
 - **A.** Always use free text and parse it, since both features add complexity.
 - **B.** Structured outputs when the response is the data; strict tool use when the model picks a tool.
-- **C.** Use whichever of the two features the model says it prefers when asked.
+- **C.** Whichever has lower latency on a sample of tickets, since both enforce a schema.
 - **D.** Always use strict tool use, since tools are the only way to get JSON from the model reliably.
 
 **48.** A prompt mixes the instructions, a reference policy and a customer email in one block of plain text. The model sometimes treats parts of the email as instructions. What helps most? *Choose one.*
@@ -346,15 +346,15 @@ Sit this only after Mock A, at least three days later, so it stays unseen until 
 
 **49.** A pipeline uses the most capable tier for every step, including one that just extracts an order number from a short email. What should the team try? *Choose one.*
 
-- **A.** Removing the extraction step and asking the next step to guess the order number.
+- **A.** Caching the extraction step's prompt, so the top tier costs less per email.
 - **B.** One more capable model for the extraction step, to be safe.
-- **C.** A faster, cheaper tier for the simple extraction step, kept only if its eval score holds.
-- **D.** The most capable tier for every step, since consistency matters more than cost.
+- **C.** A cheaper tier for the extraction step, kept only if its eval score holds.
+- **D.** The most capable tier for every step, since consistent behaviour across steps matters more than the cost saved.
 
 **50.** A team has built three skills, two slash commands and an MCP server configuration that it wants to share with ten other repositories, versioned. What should it package them as? *Choose one.*
 
 - **A.** A long instructions file that describes all of them in detail.
-- **B.** A shared folder whose files each repository copies in by hand.
+- **B.** A shared folder of the files, which each repository copies in by hand when it needs an update.
 - **C.** A separate fork of each repository with the files added.
 - **D.** A plugin that bundles them, installed and updated in each repository.
 
@@ -363,14 +363,14 @@ Sit this only after Mock A, at least three days later, so it stays unseen until 
 - **A.** The model changed; pin the version and the score will return to 98%.
 - **B.** It overfit the set; keep a held-out set it never tunes on, and report that score.
 - **C.** The set is too hard; remove the cases the prompt fails.
-- **D.** The new cases are wrong; relabel them until they match the prompt's answers.
+- **D.** The new cases are labelled wrongly; review their labels against the prompt's answers and fix them.
 
 **52.** A remote MCP server runs on several instances behind a load balancer. Calls from the same client sometimes reach different instances and fail because state was kept in memory. What should change? *Choose one.*
 
-- **A.** Keep no state in memory; store what must persist in a shared store, keyed by tenant and user.
+- **A.** Keep no state in memory; use a shared store keyed by tenant and user.
 - **B.** Run only one instance of the server, so that the state is always in one place.
 - **C.** Increase each instance's memory so it holds more state.
-- **D.** Route every client to the same instance for as long as that client stays connected.
+- **D.** Route every client to the same instance for as long as it stays connected, using sticky sessions at the load balancer.
 
 **53.** A team's output filter, which blocks responses containing personal data, sometimes times out. When it does, the code sends the unfiltered response to the user. What should it do? *Choose one.*
 
@@ -379,10 +379,10 @@ Sit this only after Mock A, at least three days later, so it stays unseen until 
 - **C.** Fail closed: hold the response, or return a safe error, when the filter can't run.
 - **D.** Fail open and send the response, since users shouldn't have to wait for a slow filter.
 
-**54.** A feature writes free-text replies, so exact-match tests always fail. Which two kinds of check suit it in CI? *Choose two.* *Choose two.*
+**54.** A feature writes free-text replies, so exact-match tests always fail. Which two kinds of check suit it in CI? *Choose two.*
 
 - **A.** Code checks of required properties, such as length and banned phrases.
-- **B.** An exact-match test against one approved reply per case.
+- **B.** A snapshot test that fails when a reply changes from the last approved run.
 - **C.** No automatic checks, since free text can't be tested reliably in CI.
 - **D.** A calibrated judge with a specific rubric for what code can't check.
 
@@ -390,8 +390,8 @@ Sit this only after Mock A, at least three days later, so it stays unseen until 
 
 - **A.** Keep it in the configuration file, but move the project to a private repository.
 - **B.** Store the key as a CI secret and pass it to the job as an environment variable.
-- **C.** Email it to the team so each person can add it by hand.
-- **D.** Put it in the code itself, with a comment asking people not to share it outside the team.
+- **C.** Encrypt the key in the file, with the decryption password set in the CI settings.
+- **D.** Commit it to a separate private repository that only the CI pipeline clones.
 
 **56.** An Agent SDK agent helps a user over several days. The user returns and the agent has no memory of yesterday's work. What should the developer use? *Choose one.*
 
@@ -403,21 +403,21 @@ Sit this only after Mock A, at least three days later, so it stays unseen until 
 **57.** A coding agent runs in a sandbox and only needs to reach the package registry and the company's git server. What network policy fits? *Choose one.*
 
 - **A.** An allow list with only those two hosts, with everything else blocked.
-- **B.** A block list of known malicious sites.
+- **B.** A block list of known malicious sites, kept up to date from a threat feed.
 - **C.** No network at all, with packages installed by hand each time.
-- **D.** Open access, with a log of every site the agent visits.
+- **D.** Open access, with a log of every site the agent visits for later review.
 
 **58.** Claude Code asks for approval every time it runs the project's test command, which the team runs dozens of times a day. Nothing else should change. What should the team do? *Choose one.*
 
-- **A.** Ask each developer to approve the prompts faster.
-- **B.** Add an allow rule for that exact test command to the project's shared settings.
-- **C.** Tell Claude Code in the instructions file that it may always run tests.
+- **A.** Choose "always allow" for the test command in each developer's own session.
+- **B.** Allow that exact test command in the project's shared settings.
+- **C.** Tell Claude Code in the instructions file that it may always run the test command without asking.
 - **D.** Switch on the mode that allows every command without asking.
 
 **59.** A team wants its assistant to look up today's news on public websites. A developer starts writing a custom MCP server for web search. What should the team consider first? *Choose one.*
 
 - **A.** A skill that describes, step by step, how to search the web well.
-- **B.** Asking the model to remember today's news from its training.
+- **B.** Fine-tuning the model on news articles each night, so it knows the day's events.
 - **C.** Whether a built-in web search tool already meets the need.
 - **D.** A nightly export of the main news sites, pasted into the prompt.
 
@@ -432,8 +432,8 @@ Sit this only after Mock A, at least three days later, so it stays unseen until 
 
 - **A.** A larger output limit, so that the agent writes more before the context fills up.
 - **B.** A rule to stop at half the context and start the task again from scratch.
-- **C.** Compaction at a threshold, which summarizes old turns as the context nears its limit.
-- **D.** Fewer tools for the agent, so that it has less to think about on each turn.
+- **C.** Compaction at a threshold, summarizing old turns near the limit.
+- **D.** Fewer tools for the agent, so that their definitions take less of the context on each turn of the task.
 
 **62.** An orchestrator's context fills quickly because each subagent returns all the raw pages it read. What should the subagents return instead? *Choose one.*
 
@@ -454,7 +454,7 @@ Sit this only after Mock A, at least three days later, so it stays unseen until 
 - **A.** Move the app's rules to the end of the uploaded text, so they are read last.
 - **B.** Put everything in the user turn, so the rules and the content are treated the same.
 - **C.** Put everything in the system prompt, but write the app's own rules in capital letters.
-- **D.** Keep the rules in the system prompt, and put user content in the user turn, marked as data.
+- **D.** Keep the rules in the system prompt, and put user content in the user turn as data.
 
 **65.** An Agent SDK agent must pause before deleting any customer record, wait for a person, and then continue or stop. Which approach fits? *Choose one.*
 
@@ -475,7 +475,7 @@ Sit this only after Mock A, at least three days later, so it stays unseen until 
 - **A.** Repeat the new task three times so it outweighs the old one.
 - **B.** Start a fresh session for the new task, bringing over only what it needs.
 - **C.** Ask the assistant to forget the database conversation.
-- **D.** Keep going in the same session, since more context is always better.
+- **D.** Keep going in the same session, since the assistant can use more context to tell the topics apart.
 
 **68.** A service calls three outside APIs per request. When one is down, every request waits for its timeout and the whole service slows. Which two design changes help most? *Choose two.*
 
@@ -489,9 +489,9 @@ Sit this only after Mock A, at least three days later, so it stays unseen until 
 - **A.** The number of users this week compared with last week.
 - **B.** The trace's spans for each model and tool call, with their durations.
 - **C.** The model provider's public status page for this week.
-- **D.** The final answers, to see whether they got longer this week.
+- **D.** The final answers, to see whether they got longer this week and so take longer to generate.
 
-**70.** An agent's bill for one run reached $400 overnight. The trace shows it repeated a failing search hundreds of times. Which two controls should have been in place? *Choose two.* *Choose two.*
+**70.** An agent's bill for one run reached $400 overnight. The trace shows it repeated a failing search hundreds of times. Which two controls should have been in place? *Choose two.*
 
 - **A.** An error from the search tool that says what failed and what to try.
 - **B.** A longer system prompt describing every possible error.

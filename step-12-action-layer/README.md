@@ -130,7 +130,7 @@ Coding agents will write most of the changes to this worker from here on, and a 
 
 **1.** A purchasing worker's action service checks an `approvals` table before releasing a payment. The worker's own service account can insert rows into that table. What is the weakness, and the fix? *Choose one.*
 
-- **A.** The table is too slow; cache each approval in the worker's memory so payments release faster.
+- **A.** Approvals last too long; make each one valid for an hour, so a stale approval can't release a payment.
 - **B.** The worker could approve itself; make approval a row only a signed-in person can write.
 - **C.** The rows lack timestamps; add a time column so that every approval can be audited afterwards.
 - **D.** None, since the service account is used only by the worker and nobody else can reach its credentials.
@@ -139,8 +139,8 @@ Coding agents will write most of the changes to this worker from here on, and a 
 
 - **A.** Mark the payment as sent, since most timeouts happen after the bank has already accepted a request.
 - **B.** Mark the payment as failed, and let the next day's run send it again with the other unpaid invoices.
-- **C.** Retry at once with backoff, since a timeout is the service's fault and retrying is the documented response.
-- **D.** Ask the bank whether the payment happened before any retry, and if that can't be confirmed, stop and ask a person.
+- **C.** Retry at once with backoff, since a timeout is a service-side fault and retrying is the documented response to one of those.
+- **D.** Ask the bank whether the payment happened before any retry, and if that can't be confirmed, ask a person.
 
 **3.** An action layer sends a payment, then writes the result to the case record in a separate call. Once, the payment went through but the case-record write failed, and the two records disagreed for a week. What design prevents this? *Choose one.*
 
@@ -153,13 +153,13 @@ Coding agents will write most of the changes to this worker from here on, and a 
 
 - **A.** Rename the tool to `pay`, so that the existing hook matches it without being changed at all.
 - **B.** Move the check into the system prompt, where it applies to every tool whatever its name is.
-- **C.** Name the tool in full in the hook, and put the required action and the deny in one callback, in that order.
-- **D.** Add a second hook that matches every tool, and let it decide when a call looks like a payment.
+- **C.** Name the tool in full in the hook's matcher, and deny the call there when the amount is over $10,000.
+- **D.** Add a second hook that matches every tool, and let it decide from the arguments when a call looks like a payment.
 
 **5.** A team's only guard against unapproved payments is a hook in its Agent SDK worker. A new portal button lets staff ask for payments through another route, and an unapproved payment goes out. Where should the check live? *Choose one.*
 
-- **A.** In the worker's instructions, so the model refuses any payment request it hasn't been told about.
-- **B.** In the action service, which every route passes, with each route's own guards stopping problems earlier.
+- **A.** In the worker's instructions, so the model refuses any payment request that it hasn't been told about by an approver.
+- **B.** In the action service, which every route passes, with route guards as earlier layers.
 - **C.** In the hook only, with a rule that staff must never use the portal button for payments.
 - **D.** In a second hook, added to the portal's code, that copies the first hook's logic exactly.
 
@@ -186,24 +186,24 @@ Coding agents will write most of the changes to this worker from here on, and a 
 
 **9.** An action service inserts a ledger row, then calls the accounting API in the same function. A crash between the two left rows saying "sent" for actions never sent. What is the better design? *Choose one.*
 
-- **A.** Write the action to an outbox with the ledger row, then have a dispatcher deliver it with its idempotency key.
+- **A.** Write the action to an outbox with the ledger row, then let a dispatcher send it with its idempotency key.
 - **B.** Wrap the function in a retry loop, so a crash simply runs the whole function again from the start.
 - **C.** Write the ledger row only at the end of the day, once all the day's actions have been confirmed.
-- **D.** Call the accounting API first, then write the ledger row, so the row only exists if the call worked.
+- **D.** Call the accounting API first, then write the ledger row, so that the row only ever exists once the call has worked.
 
 **10.** To keep the case record tidy, a developer's code updates each case's row in place as the work moves on. An auditor asks how a case reached its current state, and nobody can say. What should the case record be? *Choose one.*
 
-- **A.** A row per case, plus the worker's transcripts, which explain every change it made to the rows.
+- **A.** A row per case, plus the worker's full transcripts, which explain every change it made to the rows and why.
 - **B.** A daily snapshot of every case, kept for a year, so changes can be compared day by day.
 - **C.** A single row per case, with a free-text history field that the worker updates as it works.
-- **D.** Append-only: every step is a new entry, and a correction is a new entry that points to what it corrects.
+- **D.** Append-only: each step a new entry, and each correction a new entry pointing back.
 
 ### Answers
 
 <details>
 <summary>Open the answers only after you have answered all ten</summary>
 
-**1. B.** Make each approval a row that no token the worker holds can write; a person approves as themselves. (A) moves the approval into a store the worker controls; (C) an audit trail of self-approvals is still self-approval; (D) the worker is exactly who must not be able to approve its own payments. *Domain 7, Deterministic Guardrails and Least Privilege. Read:* [28.4 Least privilege for tools, data and network](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/least-privilege/)
+**1. B.** Make each approval a row that no token the worker holds can write; a person approves as themselves. (A) the worker can still write a fresh approval for itself whenever it needs one; (C) an audit trail of self-approvals is still self-approval; (D) the worker is exactly who must not be able to approve its own payments. *Domain 7, Deterministic Guardrails and Least Privilege. Read:* [28.4 Least privilege for tools, data and network](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/least-privilege/)
 
 **2. D.** An action with an unclear outcome is reconciled with the outside system first; one that can't be confirmed goes to a person. (A) assumes success the record can't support, and may leave a supplier unpaid; (B) assumes a failure that may not have happened, and may pay twice tomorrow; (C) a blind retry of an action with an unknown outcome may pay twice. *Domain 2, Integration Resilience. Read:* [31.9 The always-on worker](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/the-always-on-worker/)
 

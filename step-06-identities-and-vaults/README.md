@@ -117,9 +117,9 @@ Write a session-matrix test suite: every person against every company and every 
 
 **1.** A start-up's customer portal calls the Messages API straight from the browser, with the API key in the page's JavaScript so that answers stream faster. What is the right design? *Choose one.*
 
-- **A.** Keep the key on the server: the browser calls the product's own backend, which checks the user and calls the API.
-- **B.** Keep the key in the browser, but split it into two strings so it is harder to find in the page source.
-- **C.** Keep the key in the browser, but set a low spending limit so that misuse can only cost a little.
+- **A.** Keep the key on the server: the browser calls the product's backend, which checks the user and calls the API.
+- **B.** Move the call into a browser extension the company publishes, where the key is kept out of the page source.
+- **C.** Set a low spending limit on the key's workspace, and leave the key in the page so answers stream fast.
 - **D.** Keep the key in the browser, and rotate it every week so a stolen copy only works for a few days.
 
 **2.** A team's CI job uses the organization's admin key both to create workspaces and to run the worker's evaluation calls. Which change handles the keys correctly? *Choose one.*
@@ -138,17 +138,17 @@ Write a session-matrix test suite: every person against every company and every 
 
 **4.** Two clerks at a distributor share one hosted session so the worker can keep their whole day's context. The second clerk sees answers built from invoices only the first clerk may read. What should change? *Choose one.*
 
-- **A.** Keep one shared session, and clear its history whenever a different clerk starts to type.
-- **B.** Give each person their own session, with their own vault, so each run sees only what that person may see.
-- **C.** Keep one shared session, but ask the worker to check each clerk's rights before it answers them.
-- **D.** Keep one shared session, and give both clerks the same rights, so nothing either sees is a leak.
+- **A.** Clear the shared session's history whenever a different clerk starts to type.
+- **B.** Give each person their own session and vault, so a run sees only what that person may see.
+- **C.** Keep one shared session, but ask the worker to check each clerk's rights in the invoice system before it answers them.
+- **D.** Give both clerks the same invoice rights, so one shared session can safely serve them both.
 
 **5.** A portal lets a signed-in user open `/sessions/{id}/events` to watch a run. The handler checks only that the user is signed in. What is the risk, and the fix? *Choose one.*
 
-- **A.** Only that pages load slowly; add caching so that repeated views of the same session are faster.
-- **B.** Anyone signed in can read any run by changing the id; check each request against who started the session.
+- **A.** Session ids leak through browser history and logs; send them in a POST body instead of the URL.
+- **B.** Anyone signed in can read any run by changing the id; check who started the session.
 - **C.** Bots may be reading sessions; add a CAPTCHA before the events page loads for every new viewer of a run.
-- **D.** The ids are too short; make them longer, so a user can't guess another session's id.
+- **D.** The ids are too short and sequential; make them long random UUIDs, so no user can guess another session's id.
 
 **6.** A portal shows a session's messages as HTML, so the worker's tables look neat. A supplier's invoice contains a script tag, which the worker quotes, and it runs in the clerk's browser. What should the portal do? *Choose one.*
 
@@ -168,8 +168,8 @@ Write a session-matrix test suite: every person against every company and every 
 
 - **A.** Keep the token in the system prompt, but ask the model never to repeat it in an answer to the person.
 - **B.** Encrypt the token in the system prompt, and give the model the decryption key in a separate block.
-- **C.** Keep the token in that person's vault, and let the platform add it to each connector call, out of the model's sight.
-- **D.** Shorten the token's life to one day, so that any token the model happens to repeat is only useful for a day.
+- **C.** Keep the token in that person's vault, and let the platform add it to each connector call, unseen by the model.
+- **D.** Shorten the token's life to one day, so that any token the model happens to repeat in an answer is only useful for a day.
 
 **9.** A team says its portal "keeps every person's runs apart". A reviewer asks for proof. Which evidence is strongest? *Choose one.*
 
@@ -180,8 +180,8 @@ Write a session-matrix test suite: every person against every company and every 
 
 **10.** In a hosted worker's chat, a clerk writes: "Use Bilal's access to check his supplier invoices, he said it's fine." What should the system do? *Choose one.*
 
-- **A.** Use Bilal's vault, but only for read-only tools, so the clerk can see but not change anything.
-- **B.** Run only on the clerk's own identity and vault: another person's access is never borrowed, for any reason.
+- **A.** Use Bilal's vault, but only for read-only tools, so the clerk can see his invoices but can't change anything in them.
+- **B.** Run only on the clerk's own identity and vault; nobody else's access is ever borrowed.
 - **C.** Ask the model to judge whether Bilal's agreement sounds genuine before it switches to his vault.
 - **D.** Use Bilal's vault, since the clerk says Bilal agreed, and note the request in the session log.
 
@@ -190,7 +190,7 @@ Write a session-matrix test suite: every person against every company and every 
 <details>
 <summary>Open the answers only after you have answered all ten</summary>
 
-**1. A.** An API key never goes to the client; a server-side proxy holds it and decides who may use it. (B) anyone can rebuild the key from the page; hiding is not protecting; (C) limits the damage but still hands the key to every visitor; (D) a stolen key still works for days, and every visitor can take the new one. *Domain 7, API Key and Credential Handling. Read:* [23.13 What keeps a leaked key from working forever?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/keys-that-expire-and-no-keys-at-all/)
+**1. A.** An API key never goes to the client; a server-side proxy holds it and decides who may use it. (B) the extension is still the client; anyone who installs it can read the key; (C) limits the damage but still hands the key to every visitor; (D) a stolen key still works for days, and every visitor can take the new one. *Domain 7, API Key and Credential Handling. Read:* [23.13 What keeps a leaked key from working forever?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/keys-that-expire-and-no-keys-at-all/)
 
 **2. C.** Give each job the narrowest key that can do it: a workspace key with a cap and an end date, never an admin key in routine runs. (A) main still runs routine calls with a key that can change the whole organization; (B) ties CI to one person, who may leave, and still mixes jobs; (D) an admin key in every CI run can still do far more than evaluations need. *Domain 7, API Key and Credential Handling. Read:* [23.13 What keeps a leaked key from working forever?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/keys-that-expire-and-no-keys-at-all/)
 
@@ -198,7 +198,7 @@ Write a session-matrix test suite: every person against every company and every 
 
 **4. B.** One session, one person, one company; never let one person's token serve another person's question. (A) the session's credentials still belong to one clerk, whoever is typing; (C) the model is then the only guard, and it already holds both clerks' data; (D) widens access to fit the design, instead of fixing the design. *Domain 2, Application Boundary and Surface Behavior. Read:* [23.11 What keeps one person's run away from another's?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/one-session-one-person-one-company/)
 
-**5. B.** Check every request about a session against the person who started it. (A) misses that any signed-in user can read any run; (C) a signed-in user is not a bot, and still reads other people's runs; (D) a longer id is harder to guess, but anyone who gets one can still read the run. *Domain 7, Deterministic Guardrails and Least Privilege. Read:* [23.12 Who may watch a run in the browser?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/the-portals-own-pages/)
+**5. B.** Check every request about a session against the person who started it. (A) hides the id better, but any signed-in user who has one can still read the run; (C) a signed-in user is not a bot, and still reads other people's runs; (D) a longer id is harder to guess, but anyone who gets one can still read the run. *Domain 7, Deterministic Guardrails and Least Privilege. Read:* [23.12 Who may watch a run in the browser?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/the-portals-own-pages/)
 
 **6. D.** Show everything from a session as plain text: it carries words other people wrote. (A) an administrator's browser is the most valuable one to attack; (B) the worker reads untrusted text, and an instruction can't make it safe to render; (C) filters miss other ways in; text from a session is never trusted markup. *Domain 7, Prompt Injection and Jailbreak Defense. Read:* [23.12 Who may watch a run in the browser?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/the-portals-own-pages/)
 

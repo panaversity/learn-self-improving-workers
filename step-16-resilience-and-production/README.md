@@ -137,8 +137,8 @@ Extend my step 14 release script with a fault drill on the canary company, then 
 
 - **A.** Fall back on every error, and log which model answered so the team can review the day afterwards.
 - **B.** Never fall back, and show the user an error for every failed call, so that nothing untested ever answers.
-- **C.** After the SDK's retries, fall back only on overload, a server error or a timeout, and only to a model the suite has run.
-- **D.** Fall back on every error, but to the largest model available, which is least likely to give wrong answers.
+- **C.** After the SDK's retries, fall back only on overload, a server error or timeout, to a model the suite has run.
+- **D.** Fall back on every error, but to the largest model available, which is the least likely of all to give wrong answers.
 
 **4.** At 9 a.m. every weekday, a payroll worker sends a sudden burst of requests and gets 429 errors with code `ramp_limit_exceeded`, though it is under its rate limit. Which TWO responses are right? *Choose two.*
 
@@ -149,22 +149,22 @@ Extend my step 14 release script with a fault drill on the canary company, then 
 
 **5.** A team keeps one configuration file, with the model pin, for development, staging and production. A developer changes the pin to try a new model locally, and production starts using it that night. What should change? *Choose one.*
 
-- **A.** Read the model pin from an environment variable that each developer sets on their own laptop.
+- **A.** Read the model pin from an environment variable that each developer sets on their own laptop and on the servers.
 - **B.** Lock the shared file so that only the team lead can edit it, for every environment at once.
 - **C.** Ask developers not to change the shared file without first telling the rest of the team about it.
-- **D.** Let each run read only the configuration written for it, with each environment's values pinned apart.
+- **D.** Let each run read only its own environment's configuration, pinned apart.
 
 **6.** A prompt change passes the suite on a developer's laptop and is deployed straight to production, where it breaks a client's invoices. What release practice was missing? *Choose one.*
 
 - **A.** A longer test on the laptop, running the whole suite three times before the change is deployed.
-- **B.** A message to the client before each change, asking them to watch their invoices closely that week.
-- **C.** Moving it through development, staging and production, with a gate and a proof at each, keeping the old version.
-- **D.** A rule that changes ship only on Fridays, so there is a weekend to fix any problems they cause.
+- **B.** A message to the client before each change, asking them to watch their invoices closely for a week after the deploy.
+- **C.** Moving it through development, staging and production, with a gate at each, keeping the old version.
+- **D.** A second developer's approval of the prompt diff before each deploy, with the laptop's suite result attached.
 
 **7.** A team runs its Claude evaluation as a pull-request check, with the production API key in the workflow. Anyone can open a pull request from a fork. What is the risk, and the fix? *Choose one.*
 
-- **A.** None, since the key is stored as an encrypted secret and never appears in the workflow logs.
-- **B.** A pull request's code could misuse the key; give pull-request checks no key, beside the required suite.
+- **A.** None, since the key is stored as an encrypted repository secret and is masked whenever it appears in the workflow's logs.
+- **B.** Code from a fork could misuse the key; give pull-request checks no key, and keep the suite required.
 - **C.** The risk is cost, so cap the key's spending at a low amount each month and accept the rest.
 - **D.** The risk is speed, so run the check only on the main branch after each merge.
 
@@ -172,7 +172,7 @@ Extend my step 14 release script with a fault drill on the canary company, then 
 
 - **A.** Cause faults on purpose in staging, such as overloads and timeouts, and follow the runbook to recover.
 - **B.** Ask a second team to read the runbook and say whether the steps look complete and clear.
-- **C.** Wait for the next real outage, and update the runbook with whatever goes wrong at that point.
+- **C.** Run the full test suite against staging, and treat a passing suite as proof the runbook works.
 - **D.** Ask the model to review the runbook against its own knowledge of the platform's errors and limits.
 
 **9.** Claude must never run `npm run pay:live`, which sends real supplier payments, in any local Code tab session on this repository, however a prompt is worded. Which control actually enforces that? *Choose one.*
@@ -184,8 +184,8 @@ Extend my step 14 release script with a fault drill on the canary company, then 
 
 **10.** During an incident, a team can't tell which version of its prompt answered the failing requests, because the prompt was edited twice that day. What should every run record? *Choose one.*
 
-- **A.** Nothing extra; the team should stop editing prompts during working hours to avoid confusion.
-- **B.** The named prompt version and the pinned model id it ran with, so any answer can be traced to what produced it.
+- **A.** The request id of each run, so the team can ask the provider which prompt each request carried.
+- **B.** The named prompt version and the pinned model id, so any answer can be traced to what produced it.
 - **C.** The time of each run, so the team can work out from the deploy log which prompt was live at that moment.
 - **D.** The full prompt text in every trace, so that the team can compare the text across the day's runs.
 
@@ -204,15 +204,15 @@ Extend my step 14 release script with a fault drill on the canary company, then 
 
 **5. D.** Let each run read only the configuration written for it; set every default that loads files to empty and pin what may change. (A) makes production depend on whoever set the variable last; (B) still lets one edit change all three environments together; (C) relies on a habit instead of separating the environments. *Domain 2, Configuration and SDLC Integration. Read:* [30.5 Configuration that travels](https://agentfactory.panaversity.org/building-ai-workers/shipping-claude-applications/configuration-that-travels/)
 
-**6. C.** Move one change column by column, with a gate between columns and a proof in every cell; keep the old version until production has run the new one. (A) still skips staging, where production's configuration is tested; (B) moves the testing onto the client; (D) timing doesn't replace a gate between environments. *Domain 2, Configuration and SDLC Integration. Read:* [30.6 One change, three environments](https://agentfactory.panaversity.org/building-ai-workers/shipping-claude-applications/one-change-three-environments/)
+**6. C.** Move one change column by column, with a gate between columns and a proof in every cell; keep the old version until production has run the new one. (A) still skips staging, where production's configuration is tested; (B) moves the testing onto the client; (D) a review reads the change, but nothing runs it against production's configuration before clients see it. *Domain 2, Configuration and SDLC Integration. Read:* [30.6 One change, three environments](https://agentfactory.panaversity.org/building-ai-workers/shipping-claude-applications/one-change-three-environments/)
 
 **7. B.** Make the check required beside the suite, and give the pull request's checks no key. (A) a pull request's own code can use the key while the job runs; (C) limits spend but still hands a production key to strangers' code; (D) stops checking pull requests, which is what the check is for. *Domain 2, Configuration and SDLC Integration. Read:* [30.7 Claude in CI and the release pipeline](https://agentfactory.panaversity.org/building-ai-workers/shipping-claude-applications/claude-in-ci/)
 
-**8. A.** Faults are planned for by class; the way to know a recovery works is to cause the fault on purpose and run it. (B) reading is not recovering; gaps show up only when the steps are run; (C) learns during the incident the runbook exists to handle; (D) checks the text, not whether the team can recover. *Domain 2, Integration Resilience. Read:* [30.4 Errors by class: retry, fall back or fix](https://agentfactory.panaversity.org/building-ai-workers/shipping-claude-applications/errors-by-class/)
+**8. A.** Faults are planned for by class; the way to know a recovery works is to cause the fault on purpose and run it. (B) reading is not recovering; gaps show up only when the steps are run; (C) a passing suite tests the code, not whether people can follow the runbook through a fault; (D) checks the text, not whether the team can recover. *Domain 2, Integration Resilience. Read:* [30.4 Errors by class: retry, fall back or fix](https://agentfactory.panaversity.org/building-ai-workers/shipping-claude-applications/errors-by-class/)
 
 **9. C.** A `PreToolUse` hook runs before the tool call, and exit code 2 blocks it with the hook's message shown to Claude; a hook is deterministic, an instruction is not. (Threads in a Claude project don't run repository hooks, so this covers local sessions.) Checked against Anthropic's docs in December 2026. (A) it warns once at the start and blocks nothing; (B) it runs after the command has already run; (D) CLAUDE.md is guidance the model reads, not enforcement. *Domain 3, Claude Code Customization and Extension. Read:* [28.5 Hooks as deterministic enforcement](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/hooks-as-deterministic-enforcement/)
 
-**10. B.** A prompt reaches production only as a named version, and the report says which version ran. (A) doesn't make any run traceable; (C) reconstructs the version by guesswork when it could be recorded; (D) stores bulky text instead of a version that can be looked up. *Domain 2, Configuration and SDLC Integration. Read:* [25.1 A prompt is code: versioned, reviewed and tested](https://agentfactory.panaversity.org/building-ai-workers/prompts-and-structured-output/a-prompt-is-code/)
+**10. B.** A prompt reaches production only as a named version, and the report says which version ran. (A) the provider keeps no version name for your prompt; record it yourself; (C) reconstructs the version by guesswork when it could be recorded; (D) stores bulky text instead of a version that can be looked up. *Domain 2, Configuration and SDLC Integration. Read:* [25.1 A prompt is code: versioned, reviewed and tested](https://agentfactory.panaversity.org/building-ai-workers/prompts-and-structured-output/a-prompt-is-code/)
 
 </details>
 

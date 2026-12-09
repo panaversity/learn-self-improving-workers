@@ -125,23 +125,23 @@ Write INCIDENT.md: how an incident is declared, who does what, what customers ar
 - **A.** CPU at 95% instead of 80%, so the alert fires less often and people take it more seriously.
 - **B.** Every error the worker logs, so the team sees each problem the moment it first happens.
 - **C.** What clients feel, such as cases waiting past their promised time or an inbox that keeps growing.
-- **D.** The model provider's status page, since most slowdowns come from the model being overloaded.
+- **D.** The model provider's status page, since most slowdowns in a worker like this come from the model being overloaded.
 
 **2.** A service promises "95% of claims triaged within four business hours". This month it is at 93% with a week to go. Under an error-budget policy, what should the team do? *Choose one.*
 
 - **A.** Lower the promise to 90% for this month, so the service stays inside its objective.
-- **B.** Pause new feature work and put the team on reliability until the service is back within its objective.
+- **B.** Pause feature work and put the team on reliability until the objective is met again.
 - **C.** Add more capacity at once and keep shipping features, since capacity fixes any slowdown.
-- **D.** Carry on with feature work, since 93% is close to 95% and most clients won't notice the gap.
+- **D.** Carry on with feature work, since 93% is close to 95% and the last week usually lifts the month back over the line.
 
 **3.** One client company's documents start failing in the worker because a supplier changed its file format overnight. Other companies are fine. What should the operator do first? *Choose one.*
 
-- **A.** Pause that one company's runs while its inbox keeps collecting events, then drain it in order once fixed.
-- **B.** Let the runs keep failing and retrying, since the retries will succeed once the fix is deployed.
+- **A.** Pause only that company's runs, let its inbox keep filling, and drain it in order once fixed.
+- **B.** Let the runs keep failing and retrying with backoff, since the retries will succeed on their own once the fix is deployed.
 - **C.** Stop the worker for every company until the format problem is understood and fixed.
 - **D.** Delete that company's waiting events, so failed runs stop piling up while the fix is made.
 
-**4.** A worker's calls to the model API sometimes fail. Which two error types should the worker retry with backoff? *Choose two.* *Choose two.*
+**4.** A worker's calls to the model API sometimes fail. Which two error types should the worker retry with backoff? *Choose two.*
 
 - **A.** An invalid-request error saying a parameter is wrong.
 - **B.** An authentication error saying the API key is invalid.
@@ -166,7 +166,7 @@ Write INCIDENT.md: how an incident is declared, who does what, what customers ar
 
 - **A.** It is averaged wrongly: the team should report the mean of all runs instead of the median.
 - **B.** It starts too late: the clock should start when the event arrives in the inbox, not when a run picks it up.
-- **C.** It is too precise: triage time should be rounded to the nearest hour, so small changes don't confuse people.
+- **C.** It ignores retries: runs that were retried should be left out, so only clean runs are timed.
 - **D.** It should use the model's own timing: the API's latency field is a better measure of triage time.
 
 **8.** A provider runs a game day, injecting faults into a staging copy of its worker. Which outcome shows the game day was worth running? *Choose one.*
@@ -178,17 +178,17 @@ Write INCIDENT.md: how an incident is declared, who does what, what customers ar
 
 **9.** A company's users ask the provider during an outage "is it just us?". Support answers each email by hand and falls behind. What should the provider have in place? *Choose one.*
 
-- **A.** A status page per company, updated from the incident record, showing what is affected and what is next.
+- **A.** A status page per company, fed by the incident record: what is affected and what is next.
 - **B.** A shared email address for outage questions, answered by a larger team during an incident.
 - **C.** A message from the worker itself to every user, sent as soon as any run fails anywhere.
-- **D.** A rule that support never confirms an outage until it is fully fixed, to avoid alarming users.
+- **D.** A rule that support never confirms an outage until it is fully understood and fixed, so as not to alarm users early.
 
 **10.** A company is about to reach its monthly model budget on day 20 because of a spike in documents. What should the service do? *Choose one.*
 
-- **A.** Switch the company to the cheapest model for the rest of the month without saying so.
+- **A.** Switch the company to a cheaper tier for the rest of the month, and note it in the monthly report.
 - **B.** Warn the operator and the company early, then follow the plan's agreed rule at the limit.
 - **C.** Keep running past the budget silently, and add the extra cost to next month's invoice.
-- **D.** Stop all runs for the company the moment it hits the limit, without telling anyone.
+- **D.** Stop all runs the moment the company hits the limit, and email the operator that it has stopped.
 
 ### Answers
 
@@ -207,13 +207,13 @@ Write INCIDENT.md: how an incident is declared, who does what, what customers ar
 
 **6. A.** A dead-letter queue is a list of clients waiting; it should never be silently non-empty. (B) a message that fails for a real reason still lands there, later; (C) keeping them longer still leaves clients waiting unseen; (D) three days of waiting is already too long for a weekly report. *Domain 2, Integration Resilience. Read:* [30.4 Errors by class: retry, fall back or fix](https://agentfactory.panaversity.org/building-ai-workers/shipping-claude-applications/errors-by-class/)
 
-**7. B.** A service level is measured from the client's side: from the event's arrival, using the case record and the inbox. (A) the mean of the wrong interval is still the wrong interval; (C) rounding hides the delay instead of measuring it; (D) model latency is one part of the run, not the client's wait. *Domain 4, Evaluation Design. Read:* [24.1 From a quality goal to a measure](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/from-a-quality-goal-to-a-measure/)
+**7. B.** A service level is measured from the client's side: from the event's arrival, using the case record and the inbox. (A) the mean of the wrong interval is still the wrong interval; (C) drops the slowest runs, which are part of what clients wait for; (D) model latency is one part of the run, not the client's wait. *Domain 4, Evaluation Design. Read:* [24.1 From a quality goal to a measure](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/from-a-quality-goal-to-a-measure/)
 
 **8. C.** A game day rehearses an incident on purpose, so gaps in alerts, runbooks and the system are found and fixed calmly. (A) a recording without fixes changes nothing; (B) skipping the hard faults leaves the riskiest gaps unknown; (D) one clean run does not prove the next change is safe. *Domain 4, Failure-Mode Diagnosis. Read:* [24.9 Recovering by cause, not symptom](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/recovering-by-cause/)
 
 **9. A.** Incidents are communicated from the incident record, once, to everyone affected, on a page they can check. (B) still one answer per email, and slower the bigger the outage; (C) a run failure is not an incident, and the message is noise; (D) silence makes users ask more, and they lose trust. *Domain 2, Application Boundary and Surface Behavior. Read:* [23.12 Who may watch a run in the browser?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/the-portals-own-pages/)
 
-**10. B.** A budget is part of the service: near-limit alerts, and a stated rule at the limit that the company agreed to in advance. (A) quality may drop without anyone knowing or agreeing; (C) a surprise bill breaks the plan the company agreed to; (D) cases stop silently and clients wait without knowing why. *Domain 5, Cost Diagnosis and Optimization. Read:* [29.9 Token budgets, and quantifying a saving](https://agentfactory.panaversity.org/building-ai-workers/model-selection-and-cost/token-budgets-and-a-saving/)
+**10. B.** A budget is part of the service: near-limit alerts, and a stated rule at the limit that the company agreed to in advance. (A) quality drops before anyone agreed to it, and the company learns only after the month ends; (C) a surprise bill breaks the plan the company agreed to; (D) the warning comes only after work has stopped, and the company never agreed to that rule. *Domain 5, Cost Diagnosis and Optimization. Read:* [29.9 Token budgets, and quantifying a saving](https://agentfactory.panaversity.org/building-ai-workers/model-selection-and-cost/token-budgets-and-a-saving/)
 
 </details>
 

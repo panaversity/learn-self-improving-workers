@@ -131,8 +131,8 @@ Add tests with a fake model client (no API calls) that prove: a tool_result is s
 
 **2.** A freight broker's worker asks for two tools in one response. The code runs both, then sends two user messages back, each with one tool result. The next request fails with a 400. What is the fix? *Choose one.*
 
-- **A.** Retry the request with exponential backoff, since a 400 during busy hours often clears on a second attempt.
-- **B.** Send one user message that holds both tool results, each matched to its call's id, with the results first in that message.
+- **A.** Retry the request with exponential backoff, since a 400 under heavy load is often a passing fault that clears on a second or third attempt.
+- **B.** Send one user message holding both tool results, each matched to its call's id.
 - **C.** Join the two outputs into one text block and send it as a plain user message, so there is only one message to send.
 - **D.** Run only the first tool call of each response, and let the model ask for the second one again on its next turn.
 
@@ -168,8 +168,8 @@ Add tests with a fake model client (no API calls) that prove: a tool_result is s
 
 - **A.** Return an empty result for that call, so the model sees no data for the shipment and simply moves on.
 - **B.** Drop the failed call from the conversation, and send back only the results of the calls that worked.
-- **C.** Catch the failure and return it as an error result for that call, saying what failed and what the model can try next.
-- **D.** Let the exception end the run, so a person sees the stack trace and corrects the tracking number by hand.
+- **C.** Catch the failure and return it as an error result saying what failed and what to try.
+- **D.** Let the exception end the run, so a person sees the stack trace, corrects the tracking number by hand and restarts the batch.
 
 **8.** A payroll bureau runs the same three steps for every client, always in the same order: read the timesheets, compute pay by fixed rules, and write a report. A developer proposes giving an agent the three steps as tools. What is the better design? *Choose one.*
 
@@ -190,7 +190,7 @@ Add tests with a fake model client (no API calls) that prove: a tool_result is s
 - **A.** Rewrite both descriptions to say what each tool does, when to use it, and when to use the other tool instead.
 - **B.** Add a line to the system prompt asking the model to prefer `get_order` whenever it seems possible.
 - **C.** Remove `search_orders`, so every lookup has to go through `get_order` and the model cannot pick wrongly.
-- **D.** Rename the tools `tool_1` and `tool_2`, so the model stops guessing from their names and reads their schemas.
+- **D.** Add an example call to each tool's input schema, and keep the shared one-line description as it is.
 
 ### Answers
 
@@ -215,7 +215,7 @@ Add tests with a fake model client (no API calls) that prove: a tool_result is s
 
 **9. C.** A refusal comes back with status 200 and its own stop reason; it is an answer to handle, not a failure to retry. (A) a refusal is a normal response, not a fault, so the same request gets the same answer; (B) sampling settings don't turn a refusal into an answer when the request is unchanged; (D) pushes the model to override its own decision without changing what was asked. *Domain 2, Messages API Mechanics. Read:* [21.3 How does my code know why the model stopped?](https://agentfactory.panaversity.org/building-ai-workers/agent-loop-by-hand/one-turn-request-response-and-stop-reason/)
 
-**10. A.** The model picks a tool from its description, so the description says what it does, when to use it and when not to. (B) a general rule is weaker than guidance attached to the tool the model is choosing; (C) breaks the searches that really need it; (D) removes the one clue the model has, and adds no guidance. *Domain 8, Tool Design and Response Shaping. Read:* [21.2 How do I describe a tool to the model?](https://agentfactory.panaversity.org/building-ai-workers/agent-loop-by-hand/a-tool-is-a-name-a-description-and-a-schema/)
+**10. A.** The model picks a tool from its description, so the description says what it does, when to use it and when not to. (B) a general rule is weaker than guidance attached to the tool the model is choosing; (C) breaks the searches that really need it; (D) an example shows the argument shape, but nothing says which tool fits which request. *Domain 8, Tool Design and Response Shaping. Read:* [21.2 How do I describe a tool to the model?](https://agentfactory.panaversity.org/building-ai-workers/agent-loop-by-hand/a-tool-is-a-name-a-description-and-a-schema/)
 
 </details>
 

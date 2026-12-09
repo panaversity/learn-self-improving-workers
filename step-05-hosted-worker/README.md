@@ -118,31 +118,31 @@ Add a test session that asks the worker to fetch a page from a host not on the a
 
 **1.** A small insurer wants its claims worker to run unattended for an hour at a time, in a sandbox, keeping its history if the office's connection drops, without the team running servers of its own. Its tools are all reachable over the internet. Which runtime fits best? *Choose one.*
 
-- **A.** A hand-written loop inside a serverless function, since every call finishes within a few seconds.
+- **A.** A hand-written loop inside a serverless function, since every model call finishes within a few seconds and the function scales by itself.
 - **B.** The Agent SDK on a developer's laptop, started by a scheduled task on that laptop each morning.
 - **C.** A managed, sandboxed agent runtime, with the agent, environment and each session kept as reviewed files.
-- **D.** A chat app's project, where a person pastes each claim in and copies each answer back out.
+- **D.** A container the team runs on a rented virtual machine, with the Agent SDK inside and its disk kept between runs.
 
 **2.** A developer sets up a hosted worker and, to save time, writes the operations manager's API token into the agent definition's instructions and the runtime environment's variables. What is wrong with this, and what should change? *Choose one.*
 
 - **A.** The token is fine, but the environment variables should be encrypted at rest by the platform.
 - **B.** Nothing is wrong if the agent definition is private, since only the team can open it in the console.
 - **C.** The token should move into the system prompt only, where the model can read it when it needs to call a tool.
-- **D.** Secrets and people belong in neither; each session should name the person's vault, and the token stays in that vault.
+- **D.** Secrets and people belong in neither; each session names the person's vault, which keeps the token.
 
 **3.** A portal shows a hosted session's events as they stream. The stream went silent for ten minutes, and the portal marked the task "done". The next morning, the work turned out to be half finished. What should the portal do? *Choose one.*
 
 - **A.** Ask the model to send a "still working" message every minute, so silence always means it has finished.
-- **B.** Never treat a quiet session as finished: read its stop reason, and re-read its full history when the stream drops.
+- **B.** Never treat quiet as finished: read the stop reason, and re-read the history when the stream drops.
 - **C.** Mark a session done after five quiet minutes instead of ten, so that people see the result sooner.
-- **D.** Restart the session from the beginning whenever the stream drops, so the work is always done in full every time.
+- **D.** Restart the session from the beginning whenever the stream drops, so the work is always done in full, however long the silence.
 
 **4.** Two developers change a hosted worker's instructions and tools directly in the console. A week later nobody can say which change made the worker stop citing invoice lines, or undo it. Which practice prevents this? *Choose one.*
 
 - **A.** Keep every resource as a file in the repository, show a plan before every apply, and commit the lock file.
 - **B.** Take a screenshot of the console after each change, and keep the screenshots in a shared folder.
-- **C.** Allow only one developer to edit the console, so there is never more than one person's change at a time.
-- **D.** Ask the model to describe its own instructions at the start of each session, and save the answer.
+- **C.** Allow only one developer to edit the console, so there is never more than one person's change in play at any one time.
+- **D.** Export the agent's configuration from the console each night into the repository, so every change is in git.
 
 **5.** A hosted research worker sometimes spends $30 on one session, and once a month's bill doubled. Which TWO limits should the team set? *Choose two.*
 
@@ -163,7 +163,7 @@ Add a test session that asks the worker to fetch a page from a host not on the a
 - **A.** A platform's judgment replaces the person who must own the export; keep the tool on "ask", or off, until reviewed.
 - **B.** The risk is cost, so set the policy to "allow" instead, which runs the tool faster with no judgment step at all.
 - **C.** There is no risk, since the platform blocks clearly harmful calls; the policy can stay as it is.
-- **D.** The risk is speed, so move the export to the system prompt as an instruction the model follows.
+- **D.** The risk is noise, so keep the platform's judgment but log each export for a weekly review.
 
 **8.** A team moves a plugin to a hosted runtime. The plugin has two skills, a connector, and a hook that blocks any write to a closed accounting period. The hosted runtime runs skills and connectors but not that hook. What should the team do with the hook's check? *Choose one.*
 
@@ -183,7 +183,7 @@ Add a test session that asks the worker to fetch a page from a host not on the a
 
 - **A.** As a script inside the worker's sandbox, holding the accounting system's key so it can call the system directly.
 - **B.** As a built-in tool of the platform, configured with the accounting system's address and key.
-- **C.** As a custom tool that the team's own application carries out, so every call passes the action service first.
+- **C.** As a custom tool the team's application carries out, so every call passes the action service.
 - **D.** As a skill whose instructions tell the worker to check approvals before marking invoices ready.
 
 ### Answers
@@ -191,19 +191,19 @@ Add a test session that asks the worker to fetch a page from a host not on the a
 <details>
 <summary>Open the answers only after you have answered all ten</summary>
 
-**1. C.** Choose where a worker runs from what its work needs: here a sandbox, durable sessions and no servers to run point to a managed runtime. (A) an hour-long run doesn't fit a short-lived function, and the team keeps every limit by hand; (B) ties hour-long runs to one laptop that may sleep, with no sandbox and no durable history; (D) needs a person for every claim, so nothing runs unattended. *Domain 1, Architecture and Runtime Selection. Read:* [23.17 Which extras are worth their cost, and where should the worker run?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/patterns-and-when-to-host-it-yourself/)
+**1. C.** Choose where a worker runs from what its work needs: here a sandbox, durable sessions and no servers to run point to a managed runtime. (A) an hour-long run doesn't fit a short-lived function, and the team keeps every limit by hand; (B) ties hour-long runs to one laptop that may sleep, with no sandbox and no durable history; (D) works, but it is a server the team must run, patch and watch, which the insurer wants to avoid. *Domain 1, Architecture and Runtime Selection. Read:* [23.17 Which extras are worth their cost, and where should the worker run?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/patterns-and-when-to-host-it-yourself/)
 
 **2. D.** Keep secrets and people out of the agent definition and the environment; put the person, the vault and the budget on the session. (A) still shares one person's token with every session of every user; (B) every session of that agent then carries one person's secret, whoever it runs for; (C) puts a secret in front of the model, where it can be repeated or leaked. *Domain 2, Application Boundary and Surface Behavior. Read:* [23.2 What is a hosted worker made of?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/four-resources/)
 
 **3. B.** A session's state comes from its stop reason and its history, not from a quiet stream. (A) makes completion depend on the model remembering to speak; (C) still guesses completion from silence, just sooner; (D) may repeat actions already taken, and ignores what the history says. *Domain 4, Failure-Mode Diagnosis. Read:* [23.3 Why did the session go quiet?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/reading-a-session/)
 
-**4. A.** Resources as code: every change is a reviewed file with a plan and a lock file, never a web-form edit. (B) records what it looked like, not what changed, and can't be applied again; (C) still leaves changes unreviewed and with no history to compare or roll back; (D) the model's description is not the definition, and can be wrong. *Domain 2, Configuration and SDLC Integration. Read:* [23.4 How do I change the worker so that every change is reviewed?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/resources-as-code/)
+**4. A.** Resources as code: every change is a reviewed file with a plan and a lock file, never a web-form edit. (B) records what it looked like, not what changed, and can't be applied again; (C) still leaves changes unreviewed and with no history to compare or roll back; (D) records changes after they happen, unreviewed and with no plan; git holds a copy, not the source. *Domain 2, Configuration and SDLC Integration. Read:* [23.4 How do I change the worker so that every change is reviewed?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/resources-as-code/)
 
 **5. B, C.** Put a budget on every session and bound the month with a workspace limit; expect the last call to cross the session budget. (A) shows the cost after it is spent, without capping it; (D) an instruction is not a limit; the model can't see or stop its own spend. *Domain 5, Cost Diagnosis and Optimization. Read:* [23.5 What stops a run from spending too much?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/a-budget-on-every-run/)
 
 **6. D.** Every host allow list starts empty; a sandbox that can reach anywhere can send data anywhere. (A) any unlisted host can still receive the contracts; (B) an instruction can be overridden by text inside a contract; (C) logging shows a leak after it happens instead of preventing it. *Domain 7, Deterministic Guardrails and Least Privilege. Read:* [23.7 Where can the worker send data?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/the-sandbox-and-its-network/)
 
-**7. A.** Ask by default, allow only tools you reviewed, and never let the platform's judgment stand in for a person who must own the action. (B) runs an unreviewed export with nobody asked at all; (C) an export to the wrong place can look routine; a judgment is not an owner; (D) removes the tool's gate and leaves an instruction in its place. *Domain 7, Deterministic Guardrails and Least Privilege. Read:* [23.8 Which tools may run without asking?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/permission-policies/)
+**7. A.** Ask by default, allow only tools you reviewed, and never let the platform's judgment stand in for a person who must own the action. (B) runs an unreviewed export with nobody asked at all; (C) an export to the wrong place can look routine; a judgment is not an owner; (D) a weekly review finds a bad export days after the data has left. *Domain 7, Deterministic Guardrails and Least Privilege. Read:* [23.8 Which tools may run without asking?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/permission-policies/)
 
 **8. A.** Reuse skills and connectors unchanged, and move every check a hook or settings file made into a policy or the connector. (B) a hook that never runs enforces nothing; (C) the sandbox limits where the worker runs, not which periods it may write to; (D) turns a rule enforced in code into advice the model may skip. *Domain 8, Capability Mechanism Selection. Read:* [23.6 Which parts of my plugin can a hosted worker use?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/what-travels/)
 

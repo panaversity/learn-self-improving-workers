@@ -119,8 +119,8 @@ Add a test that removes the Lahore Traders clerk from their company, then trigge
 
 - **A.** Turn off the accounting system's retries, so each webhook arrives exactly once and is never repeated.
 - **B.** Raise the reply timeout on the accounting system's side to thirty seconds, so it stops retrying slow replies.
-- **C.** Acknowledge quickly, skip repeats by event id, fetch the invoice's current state, and make each result safe to receive twice.
-- **D.** Process webhooks only during office hours, when a person can spot and undo a duplicate run by hand.
+- **C.** Reply at once, skip repeats by event id, fetch the invoice's current state, and make each write safe to repeat.
+- **D.** Queue each webhook, process the queue once an hour, and have a person compare that hour's invoices for duplicates.
 
 **2.** A clinic's worker accepts any POST to its webhook address as a new lab result and starts a run. A security review sends a fake result from a laptop, and the worker files it. What should the endpoint do first? *Choose one.*
 
@@ -133,15 +133,15 @@ Add a test that removes the Lahore Traders clerk from their company, then trigge
 
 - **A.** A "done" that code can check, a check by code, feedback that names what failed, a round limit and a budget.
 - **B.** A higher temperature on the writing step, so that each new draft differs more from the one before.
-- **C.** A line in the writing prompt asking the model to get the report right on its very first attempt.
-- **D.** A stronger model for the review step, so the answer to "is this good?" is more reliable each round.
+- **C.** A rubric in the review prompt listing what a good report contains, so the model's yes or no is better informed.
+- **D.** A stronger model for the review step, so the answer to "is this good?" is more reliable and consistent from round to round.
 
 **4.** A sales assistant's nightly run uses each salesperson's own sign-in. One salesperson left the company; every night since, the refresh of her token is refused, and the run retries it until it times out. What should happen? *Choose one.*
 
 - **A.** Store her password in the vault, so the run can sign in again by itself whenever a refresh fails.
-- **B.** Keep retrying each night, since a refused refresh is usually a short outage at the sign-in server.
+- **B.** Keep retrying each night, since a refused refresh is usually a short outage at the sign-in server that clears by the next run.
 - **C.** Switch her runs to an administrator's token, so that her nightly reports keep arriving on time.
-- **D.** When a refresh is refused for good, stop that vault's schedules, and ask a current member to sign in again.
+- **D.** When a refresh is refused for good, stop her schedules and ask a current member to sign in.
 
 **5.** A worker's morning run is set for "07:00". The team in Karachi gets its report at noon, and after a daylight-saving change, a team in London gets theirs an hour late. What is the fix? *Choose one.*
 
@@ -160,14 +160,14 @@ Add a test that removes the Lahore Traders clerk from their company, then trigge
 **7.** A grant-writing worker's outer loop runs a code check on each draft and, when it fails, sends back only "Check failed, try again." The model often repeats the same mistake for all five rounds. What should change? *Choose one.*
 
 - **A.** Lower the temperature, so each attempt is more consistent with the attempt that came before it.
-- **B.** Raise the round limit to twenty, so the model has more attempts to find the fix by trial and error.
-- **C.** Send feedback that names the check that failed, the part of the draft it failed on and what the check expects.
+- **B.** Raise the round limit to twenty, so the model has more attempts to find the fix by trial and error before the run gives up.
+- **C.** Name the check that failed, where in the draft it failed, and what it expects.
 - **D.** Remove the code check, and ask the model to review its own draft against the rules instead.
 
 **8.** A team launched a hosted worker without writing down its retention, network or budget settings. Months later they find sessions kept far longer than their client contract allows. What practice would have prevented this? *Choose one.*
 
 - **A.** Writing the design down, one row per discipline, each held in a file or a check, so no default decides.
-- **B.** Asking the client to tell them which settings matter before every change to the worker's design.
+- **B.** Asking the client to confirm which settings matter to them before every change to the worker's design goes to production.
 - **C.** Keeping the hosted worker small, since a small worker has fewer settings that need decisions.
 - **D.** Reading the platform's release notes every week, so any change to a default is noticed when it ships.
 
@@ -182,7 +182,7 @@ Add a test that removes the Lahore Traders clerk from their company, then trigge
 
 - **A.** Short-lived access tokens, and refresh tokens that rotate on every use.
 - **B.** No refresh tokens at all, so each person signs in again every morning.
-- **C.** Access tokens valid for a year, so that people need to sign in less often.
+- **C.** Keep 90-day access tokens, and revoke them all when anyone leaves.
 - **D.** One shared token per company, which an administrator renews each quarter.
 
 ### Answers
@@ -194,7 +194,7 @@ Add a test that removes the Lahore Traders clerk from their company, then trigge
 
 **2. B.** Check every webhook before acting on it; a payload proves nothing until its signature does. (A) a leaked address still accepts anything sent to it; (C) anyone can copy the shape of a real message; (D) leaves the trust decision to a model reading attacker-written text. *Domain 7, Deterministic Guardrails and Least Privilege. Read:* [23.15 How does work start and report with nobody there?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/schedules-and-webhooks/)
 
-**3. A.** Design the loop, not only the prompt: a trigger, a checkable "done", a check by code, specific feedback, a round limit and a budget. (B) more variety doesn't tell the loop what to fix or when to stop; (C) an instruction doesn't create a check, a stop or any feedback; (D) a stronger judge of a vague question still has no checkable definition of done. *Domain 1, Agent Pattern Diagnosis. Read:* [23.16 Who checks the work when nobody is watching?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/loops-check-feedback-and-stop/)
+**3. A.** Design the loop, not only the prompt: a trigger, a checkable "done", a check by code, specific feedback, a round limit and a budget. (B) more variety doesn't tell the loop what to fix or when to stop; (C) a rubric helps the judge, but there is still no check by code, no feedback to the writer, no round limit and no budget; (D) a stronger judge of a vague question still has no checkable definition of done. *Domain 1, Agent Pattern Diagnosis. Read:* [23.16 Who checks the work when nobody is watching?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/loops-check-feedback-and-stop/)
 
 **4. D.** Keep access tokens short and refresh tokens rotating; when a refresh is refused for good, stop the schedules and ask for a new sign-in. (A) a worker never holds passwords, and her access has ended on purpose; (B) a refusal for good won't clear, so each night wastes a run and hides the problem; (C) lets one person's access stand in for another's after she has gone. *Domain 7, API Key and Credential Handling. Read:* [23.14 What happens when a person's access ends?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/when-a-refresh-is-refused/)
 
@@ -208,7 +208,7 @@ Add a test that removes the Lahore Traders clerk from their company, then trigge
 
 **9. C, D.** Make every result safe to receive twice: a stable id with an idempotency key, or a check of the provider's state before a retry. (A) fewer crashes still leave the next one unsafe to rerun; (B) relies on people never making a mistake, and leaves the night's work undone. *Domain 2, Integration Resilience. Read:* [31.9 The always-on worker](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/the-always-on-worker/)
 
-**10. A.** Keep access tokens short and refresh tokens rotating. (B) safe, but it breaks the nightly runs the worker exists for; (C) a stolen token stays useful for a year; (D) can't say who called, and one leak exposes the company. *Domain 7, API Key and Credential Handling. Read:* [23.14 What happens when a person's access ends?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/when-a-refresh-is-refused/)
+**10. A.** Keep access tokens short and refresh tokens rotating. (B) safe, but it breaks the nightly runs the worker exists for; (C) a stolen token still works for up to 90 days, and refresh tokens are never replaced; (D) can't say who called, and one leak exposes the company. *Domain 7, API Key and Credential Handling. Read:* [23.14 What happens when a person's access ends?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/when-a-refresh-is-refused/)
 
 </details>
 

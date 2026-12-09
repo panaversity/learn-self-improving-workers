@@ -121,14 +121,14 @@ Add the acceptance check from my design call. At least, it refuses to hand over 
 
 **1.** A bookkeeping firm's worker runs on the Claude Agent SDK. Policy says every call to `post_journal_entry` must first write an audit line. The rule is in the system prompt, and a review found eleven postings with no audit line. What is the most reliable fix? *Choose one.*
 
-- **A.** A check at the end of each month that lists postings with no audit line, for a person to fix by hand.
+- **A.** A check at the end of each month that lists every posting with no audit line, so a person can add the missing lines by hand.
 - **B.** A firmer system prompt, with the rule in capitals and an example of a posting that has its audit line.
 - **C.** A second agent that reads each finished run and writes any audit lines the first agent missed.
-- **D.** A `PreToolUse` hook on `post_journal_entry` that writes the audit line, and denies the call if the write fails.
+- **D.** A `PreToolUse` hook that writes the audit line, and denies the posting if that write fails.
 
 **2.** A developer moves a claims worker to the Agent SDK. Permission prompts keep interrupting test runs, so they set the permission mode to `bypassPermissions` and plan to ship it that way. What should they do instead? *Choose one.*
 
-- **A.** Keep `bypassPermissions` in production, and have someone review the full run log for anything harmful each morning.
+- **A.** Keep `bypassPermissions` in production, and have someone review the full run log each morning for anything harmful or unexpected.
 - **B.** Keep `bypassPermissions`, but add a system prompt telling the worker to ask before any tool that has an effect.
 - **C.** Name the `default` mode, let only read-only tools run unasked, and send each tool with an effect through one tested rule.
 - **D.** Switch to the plan mode in production, so the worker only ever plans and never runs a tool at all.
@@ -144,7 +144,7 @@ Add the acceptance check from my design call. At least, it refuses to hand over 
 
 - **A.** Read how each run ended from the result's fields, and treat a run stopped by a limit as unfinished.
 - **B.** Trust the final text, since the SDK produced it after the run, so it reflects whatever work was completed.
-- **C.** Ignore the result message, because it holds only billing data that the finance team reads each month.
+- **C.** Re-run the job with the same prompt and compare the two final messages, treating matching text as done.
 - **D.** Raise the turn limit to 100, so runs like this one always reach a natural end before they stop.
 
 **5.** Before Claude touches the SDK worker, you want it to read the code, list which files the new approval hook would change, and wait for your agreement. Which Code tab permission mode fits this first pass? *Choose one.*
@@ -163,9 +163,9 @@ Add the acceptance check from my design call. At least, it refuses to hand over 
 
 **7.** An Agent SDK worker behaves differently in CI than on the developer's laptop. On the laptop it picks up a personal settings file and a CLAUDE.md from the home folder; in CI there are none. What should the team do? *Choose one.*
 
-- **A.** Set every option that loads files from the machine to empty, and give each environment only its own configuration.
+- **A.** Set every option that loads files from the machine to empty, and give each environment its own configuration.
 - **B.** Copy the developer's personal files into the CI image, so both environments load the same set of files.
-- **C.** Run the worker in CI with a stronger model, so it no longer depends on the extra guidance the files gave.
+- **C.** Run the worker in CI with a stronger model, so it no longer depends on the extra guidance the personal files were giving it.
 - **D.** Commit the home-folder files to the repository, so every developer loads the same personal settings too.
 
 **8.** An AP worker on the Agent SDK needs only four read-only lookups from its connector. A review finds it can also run shell commands, write files and fetch web pages through the SDK's built-in tools. Which change follows least privilege? *Choose one.*
@@ -184,10 +184,10 @@ Add the acceptance check from my design call. At least, it refuses to hand over 
 
 **10.** A clinic's worker runs on an agent SDK whose tracing is on by default. A privacy review finds full prompts, patient names included, in the vendor's tracing dashboard. What should the team have done before the first run? *Choose one.*
 
-- **A.** Shortened the prompts, so that each trace holds less text and less personal data overall.
-- **B.** Decided where traces go, kept the default off until agreeing what may leave, and used a store they control.
+- **A.** Masked patient names in the prompts with a regular expression, and kept the vendor's dashboard as it was.
+- **B.** Decided where traces go, kept tracing off until then, and used a store they control.
 - **C.** Asked the model not to include patient names in its answers, so the traces would hold none of them.
-- **D.** Moved to a model that doesn't log prompts, since the model itself decides what each trace records.
+- **D.** Moved to a model that doesn't log prompts, since the model itself decides what each trace records and sends to the vendor.
 
 ### Answers
 
@@ -200,7 +200,7 @@ Add the acceptance check from my design call. At least, it refuses to hand over 
 
 **3. B.** The allow list is for tools that may run without asking; a tool with an effect stays off it, so your rule gets the final say. (A) the callback is asked before the tool runs, when nothing else has decided the call; (C) custom tools go through the same permission chain as built-in ones; (D) the model never sees or overrides a permission decision; code makes it. *Domain 1, Agent SDK Construction and Hooks. Read:* [22.5 Who decides whether a tool may run?](https://agentfactory.panaversity.org/building-ai-workers/agent-sdks/who-may-run-a-tool/)
 
-**4. A.** Read what each run was given and how it ended, in whichever form the SDK reports it. (B) the last text can sound finished when the run was cut off; (C) the result message says how the run ended; that is the first thing to read; (D) hides the signal without checking whether the work is done, at four times the possible cost. *Domain 4, Failure-Mode Diagnosis. Read:* [22.3 What does an SDK tell me about a run?](https://agentfactory.panaversity.org/building-ai-workers/agent-sdks/one-run-start-to-finish/)
+**4. A.** Read what each run was given and how it ended, in whichever form the SDK reports it. (B) the last text can sound finished when the run was cut off; (C) two runs that hit the same limit can end with the same text; the result fields say how each run ended; (D) hides the signal without checking whether the work is done, at four times the possible cost. *Domain 4, Failure-Mode Diagnosis. Read:* [22.3 What does an SDK tell me about a run?](https://agentfactory.panaversity.org/building-ai-workers/agent-sdks/one-run-start-to-finish/)
 
 **5. C.** Plan mode reads and proposes but does not edit source; you change mode once the plan is agreed. Checked against Anthropic's docs in December 2026. (A) the classifier lets safe edits through with no plan for you to agree; (B) it starts editing at once; you judge single changes, not a plan; (D) it edits files before you have agreed to anything. *Domain 3, Claude Code Operation. Read:* [12.3 Permissions, and plan before you act](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/permissions-and-plan/)
 
@@ -212,7 +212,7 @@ Add the acceptance check from my design call. At least, it refuses to hand over 
 
 **9. C, D.** An SDK runs the loop, not your runtime: what the process inherits, where files and traces go, spend and upgrades stay yours. (A) the loop itself is exactly what an SDK takes over; (B) the SDK now runs the loop, including returning results with their ids. *Domain 1, Agent SDK Construction and Hooks. Read:* [22.9 What does an SDK still leave to me?](https://agentfactory.panaversity.org/building-ai-workers/agent-sdks/what-an-sdk-still-leaves-to-you/)
 
-**10. B.** Decide where traces go before the first run, and turn the default off until you have agreed what may leave. (A) less text is still personal data sent to a place nobody chose; (C) the names are in the inputs the trace records, not only in the answers; (D) the SDK's tracing setting decides what is exported, not the model. *Domain 2, Application Boundary and Surface Behavior. Read:* [22.8 Where do traces go?](https://agentfactory.panaversity.org/building-ai-workers/agent-sdks/where-traces-go/)
+**10. B.** Decide where traces go before the first run, and turn the default off until you have agreed what may leave. (A) a pattern misses names it doesn't expect, and the rest of the record still goes to a place nobody chose; (C) the names are in the inputs the trace records, not only in the answers; (D) the SDK's tracing setting decides what is exported, not the model. *Domain 2, Application Boundary and Surface Behavior. Read:* [22.8 Where do traces go?](https://agentfactory.panaversity.org/building-ai-workers/agent-sdks/where-traces-go/)
 
 </details>
 

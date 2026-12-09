@@ -121,7 +121,7 @@ Write RELEASE.md and a release script: run the golden set, injection set and cro
 
 - **A.** Remove the effort setting entirely, and lower the temperature to keep the results steady instead.
 - **B.** Set the effort to the maximum on every step, so that no loan file is ever reviewed with too little thinking.
-- **C.** Set effort and `max_tokens` in code, the same on every request of a step, and change them only on a measured result.
+- **C.** Set effort and `max_tokens` in code, the same on every request of a step, changed only on a measured result.
 - **D.** Let the model choose its own effort on each request, since it knows best how hard each loan file is.
 
 **2.** A developer tries a smaller model tier on three invoices, sees good answers, and switches the extraction step to it. A week later accuracy has dropped. What should the comparison have been? *Choose one.*
@@ -136,7 +136,7 @@ Write RELEASE.md and a release script: run the golden set, injection set and cro
 - **A.** Choose the cheaper tier, since cost is the first thing any client asks about in a review.
 - **B.** Name the binding constraint, three seconds, and the measurement showing which tier meets it accurately enough.
 - **C.** Choose the larger tier, since accuracy matters more than speed for medical data in every situation there is.
-- **D.** Let each receptionist choose a tier in the portal, depending on how busy the front desk is.
+- **D.** Use the larger tier, and stream its answer so the receptionist sees the first fields within three seconds.
 
 **4.** A new version of the model a worker uses is released, with better benchmark scores. How should the team move to it? *Choose one.*
 
@@ -148,7 +148,7 @@ Write RELEASE.md and a release script: run the golden set, injection set and cro
 **5.** An agency's worker bill doubled this month. Its log records each model call's tokens but not which step or client it belonged to. What should the team do first? *Choose one.*
 
 - **A.** Cap each client at last month's spend, so that no single client can double the bill again.
-- **B.** Tag each call with its step and company, check the total against the Console, and divide spend by accepted results.
+- **B.** Tag each call with its step and company, reconcile with the Console, and divide spend by accepted results.
 - **C.** Move every step to the smallest tier, since cutting the price per token is the quickest way to halve any bill.
 - **D.** Turn on caching for every request, since cache misses are the most common reason a bill doubles.
 
@@ -164,7 +164,7 @@ Write RELEASE.md and a release script: run the golden set, injection set and cro
 - **A.** Keep realtime requests, but send them in parallel, so the whole night's run finishes in a few minutes.
 - **B.** Use a batch, and match results to invoices by their order in the response file.
 - **C.** Use a batch, and retry every request that didn't succeed by putting it into a new batch at 8:30 the next morning.
-- **D.** Send it as a batch at half price, match results by `custom_id`, and run errored or expired ones in realtime.
+- **D.** Send it as a batch, match results by `custom_id`, and rerun failures in realtime.
 
 **8.** A team made three changes in one month, caching, a smaller tier for one step and a shorter prompt, and reports "costs fell 30 percent". The client asks what each change saved. What should the report have done? *Choose one.*
 
@@ -177,7 +177,7 @@ Write RELEASE.md and a release script: run the golden set, injection set and cro
 
 - **A.** Count characters instead of words, since characters map to tokens the same way on every model.
 - **B.** Ask the model how many tokens a request uses before sending it, and trust its estimate.
-- **C.** Count tokens on the model they will use, since the same text can tokenize differently on another model.
+- **C.** Count tokens on the model they will use; tokenizers differ between models.
 - **D.** Keep the 1.3 rule, but add a 10 percent margin, since tokenizers usually differ only slightly between models.
 
 **10.** A team writes the release gate for moving a step to a new model version. Which TWO belong in the gate? *Choose two.*
@@ -196,7 +196,7 @@ Write RELEASE.md and a release script: run the golden set, injection set and cro
 
 **2. D.** Compare tiers on one step's suite cases, with only the tier changed; keep a candidate only if its lowest trial matches the current model's. (A) measures someone else's tasks, not this step's; (B) still a tiny sample that says nothing about the rest of the cases; (C) tests on real customers and measures complaints, not accuracy. *Domain 5, Model Tier Selection and Release Planning. Read:* [29.3 Tiers: quality, latency and cost](https://agentfactory.panaversity.org/building-ai-workers/model-selection-and-cost/tiers/)
 
-**3. B.** For each step, name the one requirement a cheaper choice must still meet, and write the choice as one line with that constraint and its measurement. (A) picks on a habit, not on the step's binding constraint; (C) ignores the requirement the cheaper choice must still meet; (D) moves a design decision to the front desk, with no measurement. *Domain 5, Model Tier Selection and Release Planning. Read:* [29.4 The binding constraint, and writing the justification](https://agentfactory.panaversity.org/building-ai-workers/model-selection-and-cost/the-binding-constraint/)
+**3. B.** For each step, name the one requirement a cheaper choice must still meet, and write the choice as one line with that constraint and its measurement. (A) picks on a habit, not on the step's binding constraint; (C) ignores the requirement the cheaper choice must still meet; (D) streaming shows text sooner, but the full extraction still takes six seconds, past the constraint. *Domain 5, Model Tier Selection and Release Planning. Read:* [29.4 The binding constraint, and writing the justification](https://agentfactory.panaversity.org/building-ai-workers/model-selection-and-cost/the-binding-constraint/)
 
 **4. A.** Pin the full id, run the suite cases and one recorded day on the candidate, switch one step at a time, and keep the old id. (B) changes every step together, so a regression can't be traced; (C) tests on customers instead of on the suite; (D) leaves no time to compare, and changes everything under a deadline. *Domain 5, Model Tier Selection and Release Planning. Read:* [29.5 Release planning](https://agentfactory.panaversity.org/building-ai-workers/model-selection-and-cost/release-planning/)
 

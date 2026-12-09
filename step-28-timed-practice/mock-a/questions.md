@@ -11,14 +11,14 @@ Sit Mock A first. Keep [Mock B](../mock-b/questions.md) unseen until at least th
 **1.** A developer keeps typing the same 12-line instruction for writing database migrations in Claude Code. Teammates want the same procedure. What should the developer create? *Choose one.*
 
 - **A.** A personal text snippet that each teammate pastes when they need it.
-- **B.** A skill in the repository, with the procedure, that Claude Code loads when a migration is needed.
+- **B.** A skill in the repository that Claude Code loads when a migration is needed.
 - **C.** A hook that runs before every tool call and inserts the procedure into the context.
-- **D.** A longer project instructions file containing the procedure, loaded into every session.
+- **D.** A longer project instructions file containing the full procedure, so it is loaded into every session automatically.
 
 **2.** An agent has two tools: search_customers returns full customer records with 40 fields, and the agent only ever needs names and ids to pick the next step. What change helps most? *Choose one.*
 
 - **A.** Return all 40 fields but tell the model to ignore the ones it doesn't need.
-- **B.** Split the tool into 40 smaller tools, one for each field of the record.
+- **B.** Keep all 40 fields, and cache the results so repeated lookups cost fewer tokens.
 - **C.** Return the records as a single long text string so they take fewer tokens.
 - **D.** Return only the fields needed, with a way to fetch one customer's full details.
 
@@ -29,7 +29,7 @@ Sit Mock A first. Keep [Mock B](../mock-b/questions.md) unseen until at least th
 - **C.** Call the token-counting endpoint with the same model, system prompt, tools and messages.
 - **D.** Divide the prompt's character count by four, since that is the usual ratio for English text.
 
-**4.** A long Claude Code session has drifted: it has forgotten early decisions and repeats work. The developer wants to keep going on the same task. Which two actions help most? *Choose two.* *Choose two.*
+**4.** A long Claude Code session has drifted: it has forgotten early decisions and repeats work. The developer wants to keep going on the same task. Which two actions help most? *Choose two.*
 
 - **A.** Compact the conversation, keeping a summary of what matters.
 - **B.** Paste the entire previous transcript into a brand new session.
@@ -43,9 +43,9 @@ Sit Mock A first. Keep [Mock B](../mock-b/questions.md) unseen until at least th
 - **C.** An MCP tool that returns the whole style guide when called.
 - **D.** The style guide in the project instructions, loaded in every session.
 
-**6.** An Agent SDK agent for an operations team can read logs freely but must ask a person before it restarts a service. Which two settings achieve this? *Choose two.* *Choose two.*
+**6.** An Agent SDK agent for an operations team can read logs freely but must ask a person before it restarts a service. Which two settings achieve this? *Choose two.*
 
-- **A.** Give the agent the same permissions as the team's administrator account.
+- **A.** Add a PostToolUse hook that logs each restart for a person to review.
 - **B.** Route the restart tool through a permission check that asks a person.
 - **C.** Allow the log-reading tools to run without asking.
 - **D.** Remove the restart tool and ask the agent to describe restarts instead.
@@ -71,7 +71,7 @@ Sit Mock A first. Keep [Mock B](../mock-b/questions.md) unseen until at least th
 - **C.** A subagent that reviews each command and tells the main agent whether it looks safe.
 - **D.** A line in the system prompt listing the denied commands and asking the agent to avoid them.
 
-**10.** A developer moves a hand-written agent loop to an agent SDK. A colleague says "now the SDK handles everything". Which two things does the developer still own? *Choose two.* *Choose two.*
+**10.** A developer moves a hand-written agent loop to an agent SDK. A colleague says "now the SDK handles everything". Which two things does the developer still own? *Choose two.*
 
 - **A.** Keeping the conversation history between turns of one run.
 - **B.** Sending tool results back to the model in the right format.
@@ -89,17 +89,17 @@ Sit Mock A first. Keep [Mock B](../mock-b/questions.md) unseen until at least th
 
 - **A.** Ask the model in the system prompt to think harder before choosing a tool.
 - **B.** Rename the tools with numbers, so the model can tell them apart by number.
-- **C.** Remove all but one of the tools, and make that one tool do everything the five did.
-- **D.** Describe what each tool does, what it returns, and when to use it instead of the others.
+- **C.** Remove all but one of the tools, and make that one tool do everything the five did, so there is nothing to choose.
+- **D.** Describe what each tool does, what it returns, and when to use it.
 
 **13.** A team shares one API key across development, staging and production, and a test script in development used up the production rate limit. What should it change? *Choose one.*
 
 - **A.** A separate key per environment, each with its own limits, stored as a secret.
 - **B.** One key, but with the test script told to run only at night.
-- **C.** One key, kept in a shared document so that everyone knows which one is in use.
+- **C.** One key, with a workspace spending limit so the test script can't run up costs.
 - **D.** One key per developer, each of them with full production access.
 
-**14.** A program parses the model's JSON output and sometimes crashes when a field is missing or a value has the wrong type. Which two changes make the output dependable? *Choose two.* *Choose two.*
+**14.** A program parses the model's JSON output and sometimes crashes when a field is missing or a value has the wrong type. Which two changes make the output dependable? *Choose two.*
 
 - **A.** Validate the parsed output against the schema before use.
 - **B.** Ask the model, in the prompt, to always produce valid JSON.
@@ -108,7 +108,7 @@ Sit Mock A first. Keep [Mock B](../mock-b/questions.md) unseen until at least th
 
 **15.** An application retries every failed Claude API call five times immediately. During a busy period, its rate-limit errors get worse, not better. What should it do instead? *Choose one.*
 
-- **A.** Retry ten times immediately instead of five, so more requests get through before giving up.
+- **A.** Retry at fixed one-second intervals, so each request waits its turn before trying again.
 - **B.** Retry with exponential backoff and jitter, respecting the retry-after time the API sends.
 - **C.** Switch to a different API key for each retry, so the rate limit applies to each key separately.
 - **D.** Stop retrying entirely and show users an error whenever any request fails.
@@ -122,37 +122,37 @@ Sit Mock A first. Keep [Mock B](../mock-b/questions.md) unseen until at least th
 
 **17.** A team builds an MCP server that will be used by many people from different clients over the internet. Which transport fits? *Choose one.*
 
-- **A.** A shared folder that clients poll for new requests and responses.
+- **A.** HTTP with server-sent events, the older MCP transport.
 - **B.** Standard input and output, with each user running the server on their own machine.
-- **C.** Email, with requests and responses sent as attachments.
+- **C.** WebSockets, with one open connection per client session.
 - **D.** Streamable HTTP, served from a remote endpoint with authentication.
 
 **18.** A tool call fails because a date is in the wrong format. The tool returns "Error 400". The agent retries with the same date three times. What should the tool return? *Choose one.*
 
-- **A.** The full stack trace, so the agent has every detail of what went wrong.
-- **B.** Nothing at all, so the agent times out and tries a different approach.
+- **A.** The full stack trace, so the agent has every detail of what went wrong and can work out the fix.
+- **B.** A 500 status, so the client treats it as a server fault and retries later.
 - **C.** An error that says what was wrong and how to fix it, such as the date format expected.
-- **D.** A success message with empty data, so the agent can move on to the next step.
+- **D.** A success message with empty data, so the agent stops retrying and can move on to the next step of its task.
 
 **19.** A research assistant must read 40 long reports and answer one question that draws on all of them. Running it in one context fills the window and the answers get worse. Which architecture fits? *Choose one.*
 
 - **A.** A fixed pipeline that summarizes each report to one line, then answers from the forty lines.
-- **B.** An orchestrator that gives each subagent a few reports and a narrow task, and combines their short findings.
-- **C.** Forty agents that each answer the full question from one report, with the most common answer kept.
+- **B.** An orchestrator that gives each subagent a few reports and a narrow task, and merges their findings.
+- **C.** Forty agents that each answer the full question from one report, with the most common answer kept as final.
 - **D.** One agent with a larger context window, so all 40 reports fit at once in a single conversation.
 
 **20.** The primary model a service depends on returns overloaded errors for twenty minutes. The service's answers are time-sensitive. Which design keeps it working? *Choose one.*
 
-- **A.** After a bounded retry, fall back to a tested alternative model or tier, and record that it did.
+- **A.** After a bounded retry, fall back to a tested alternative model, and record it.
 - **B.** Queue every request until the next day, when the service is likely to be quieter.
 - **C.** Retry indefinitely with backoff until the primary model is available again.
-- **D.** Return a cached answer from a different user's similar request while the model is busy.
+- **D.** Return a cached answer from another user's similar request while the model is busy, so nobody waits for a reply.
 
 **21.** A team runs the same extraction prompt twice on the same document and gets slightly different wording, though the extracted values match. A manager calls this a bug. What is the best explanation? *Choose one.*
 
 - **A.** The document changed between the two runs without anyone noticing.
-- **B.** Output is sampled, so wording can vary between runs; the code should check values, not exact text.
-- **C.** The model has a fault that makes it random, which a support ticket to the provider will fix.
+- **B.** Output is sampled, so wording varies; check values, not exact text.
+- **C.** The model has a fault that makes it random on repeated runs, which a support ticket to the provider will fix.
 - **D.** The second run used cached text from the first, which altered its wording.
 
 **22.** An app sets a high output limit "just in case" for a feature whose answers are always a few lines. What does the limit actually change? *Choose one.*
@@ -164,17 +164,17 @@ Sit Mock A first. Keep [Mock B](../mock-b/questions.md) unseen until at least th
 
 **23.** A mobile app calls the Claude API directly from the phone, with the API key built into the app. What is the right architecture? *Choose one.*
 
-- **A.** The app calls the company's backend, which holds the key and calls the API on the user's behalf.
+- **A.** The app calls the company's backend, which holds the key and calls the API.
 - **B.** The key is encrypted in the app with a password that the app itself also contains.
-- **C.** Each user gets a copy of the company key after signing in, kept in the phone's secure storage.
+- **C.** Each user gets a copy of the company key after signing in, kept in the phone's secure storage so other apps can't read it.
 - **D.** The key is split into two halves stored in different places in the app and joined at run time.
 
 **24.** A team wants Claude Code to run in a nightly job that updates dependency files and writes a report, with nobody at the keyboard. How should it be run? *Choose one.*
 
 - **A.** From a developer's laptop, using their personal account and settings.
-- **B.** With every permission allowed, so the job never stops to ask for approval.
+- **B.** With every permission allowed, so the job never stops at night to ask for an approval nobody is there to give.
 - **C.** In the desktop app, left open overnight with a prompt typed in before everyone goes home.
-- **D.** Non-interactively from the command line, with a prompt and only the permissions the job needs.
+- **D.** Non-interactively from the command line, with only the permissions it needs.
 
 **25.** A team scores its extraction feature only with a model judge. Most fields are dates, amounts and ids with exact expected values. What should the team change? *Choose one.*
 
@@ -193,25 +193,25 @@ Sit Mock A first. Keep [Mock B](../mock-b/questions.md) unseen until at least th
 **27.** A team wants to measure whether a new prompt improves its contract-summary feature. Which approach gives a result the team can trust? *Choose one.*
 
 - **A.** Ship the new prompt and wait to see whether customer complaints go down.
-- **B.** Try the new prompt on a few contracts the team picks, and keep it if the summaries look better.
-- **C.** Run old and new prompts on the same fixed set of real cases with expected results, scored the same way.
+- **B.** Try the new prompt on a few contracts the team picks, and keep it if the summaries look clearly better to the reviewers.
+- **C.** Run both prompts on the same fixed set of real cases, scored the same way.
 - **D.** Ask the model which of the two prompts it thinks is better written.
 
 **28.** A team uses a model alias that always points to the newest version. After a silent upgrade, its extraction accuracy drops. What should the team have done? *Choose one.*
 
 - **A.** Asked users to report any drop in quality so the team can roll back quickly.
-- **B.** Used the alias in production and a pinned version in testing, so tests always match a known model.
-- **C.** Removed the eval suite, since the provider tests every new model version before release.
-- **D.** Pinned a specific model version in production, and moved to a new one only after the eval suite passed.
+- **B.** Used the alias in production and a pinned version in testing, so that tests always run against a known, stable model.
+- **C.** Added a monitor that alerts when accuracy drops, and rolled back by hand when it fired.
+- **D.** Pinned a model version, and moved only after the eval suite passed.
 
 **29.** An agent that drafts contracts often finishes with a confident summary, but the files it claims to have saved are missing. Which change makes this failure visible? *Choose one.*
 
-- **A.** A higher temperature, so the agent explores more ways of saving the files.
-- **B.** A second agent that reads the first agent's summary and decides whether it sounds believable.
-- **C.** An outer check in code that confirms the files exist and are valid before the run counts as done.
+- **A.** A retry of the whole run whenever the summary doesn't name the files it saved.
+- **B.** A second agent that reads the first agent's summary and decides whether its claims sound believable before it is accepted.
+- **C.** A check in code that the files exist and are valid before the run counts as done.
 - **D.** A stronger instruction in the prompt telling the agent never to claim work it hasn't done.
 
-**30.** A team's judge rubric says "rate the answer's quality from 1 to 10". Scores vary a lot between runs on the same answer. Which two changes make the judge more reliable? *Choose two.* *Choose two.*
+**30.** A team's judge rubric says "rate the answer's quality from 1 to 10". Scores vary a lot between runs on the same answer. Which two changes make the judge more reliable? *Choose two.*
 
 - **A.** Run the judge on the same model as the feature that it grades.
 - **B.** Check the judge's verdicts against a set of answers people have labelled.
@@ -230,7 +230,7 @@ Sit Mock A first. Keep [Mock B](../mock-b/questions.md) unseen until at least th
 - **A.** In the prompt, which tells the model never to refuse and always to return a list.
 - **B.** In the application, which checks the response before showing it and falls back gracefully.
 - **C.** In the model settings, by lowering the temperature to zero so responses are always the same.
-- **D.** In the browser, which shows whatever text comes back exactly as the model returned it.
+- **D.** In the output limit, raised so that lists are never cut off part way through.
 
 **33.** An agent sometimes stops mid-task and asks the user to continue. The trace shows these runs end with a stop reason meaning the server paused a long turn. What should the code do? *Choose one.*
 
@@ -241,10 +241,10 @@ Sit Mock A first. Keep [Mock B](../mock-b/questions.md) unseen until at least th
 
 **34.** A team wants every pull request that changes a prompt to be reviewed by a model as well as a person, with the model's comments posted on the pull request. Which setup fits? *Choose one.*
 
-- **A.** Ask each developer to paste the diff into a chat and copy the model's comments into the review.
+- **A.** Ask each developer to paste the diff into a chat and copy the model's comments into the pull request review by hand.
 - **B.** Run the model review once a month across every change merged in that month.
-- **C.** Give the model write access to the main branch so it can fix prompt problems directly.
-- **D.** Run Claude in the CI pipeline on each pull request, with a narrow token and the repository's review rules.
+- **C.** Add a pre-commit hook that runs Claude on each developer's machine and blocks the commit on problems.
+- **D.** Run Claude in CI on each pull request, with a narrow token and the review rules.
 
 **35.** A team puts a long document and the question in one message. The question comes first, then 50 pages. Answers often address the wrong part of the document. Which revision helps most? *Choose one.*
 
@@ -267,7 +267,7 @@ Sit Mock A first. Keep [Mock B](../mock-b/questions.md) unseen until at least th
 - **C.** A way to say a field couldn't be read, such as a null value or a status field.
 - **D.** More required fields, so the model has to look harder at each scan.
 
-**38.** A reporting agent only needs to read sales tables, but it connects to the database with the owner account. Which two changes apply least privilege? *Choose two.* *Choose two.*
+**38.** A reporting agent only needs to read sales tables, but it connects to the database with the owner account. Which two changes apply least privilege? *Choose two.*
 
 - **A.** Only read-only tools exposed, with no write or delete tools.
 - **B.** A prompt telling the agent never to change any of the data.
@@ -299,7 +299,7 @@ Sit Mock A first. Keep [Mock B](../mock-b/questions.md) unseen until at least th
 
 - **A.** Opened a new session for each file, so each change is small enough to review on its own.
 - **B.** Turned off all of Claude Code's file permissions, so it can only describe what it would do.
-- **C.** Asked Claude Code to undo all its changes once it finishes, then start again more slowly.
+- **C.** Written a detailed CLAUDE.md for the module first, so the edits follow the team's patterns.
 - **D.** Used plan mode, so Claude Code proposes a plan to approve before it changes any file.
 
 **43.** A chatbot sends only the user's latest message to the Messages API on each turn. Users complain it forgets what they said a minute ago. What is the cause? *Choose one.*
@@ -314,7 +314,7 @@ Sit Mock A first. Keep [Mock B](../mock-b/questions.md) unseen until at least th
 - **A.** Add a rule in capital letters telling the model never to make that mistake.
 - **B.** Add a few varied examples, including the edge case, showing the correct label.
 - **C.** Rewrite the whole prompt from scratch in a different style.
-- **D.** Switch the classification to a regular expression, since models are unreliable.
+- **D.** Lower the temperature to zero, so the edge case gets the same label every time.
 
 **45.** The model's response ends with a stop reason meaning it declined the request, but the code tries to parse the response as data anyway. What should the parser do? *Choose one.*
 
@@ -327,8 +327,8 @@ Sit Mock A first. Keep [Mock B](../mock-b/questions.md) unseen until at least th
 
 - **A.** Add a note to the system prompt about that country's refund policy, and move on.
 - **B.** Lower the temperature, so the model gives the same answer every time.
-- **C.** Add the failing case to the regression suite in CI, so any change that brings it back fails.
-- **D.** Ask a tester to check that country's refunds by hand before each release.
+- **C.** Add the failing case to the regression suite that runs in CI.
+- **D.** Ask a tester to check that country's refunds by hand before each release, and sign off in the release notes.
 
 **47.** An application's calls start failing with an authentication error after a key rotation. Its retry logic keeps retrying them for an hour. What should the logic do with this class of error? *Choose one.*
 
@@ -339,9 +339,9 @@ Sit Mock A first. Keep [Mock B](../mock-b/questions.md) unseen until at least th
 
 **48.** A team's agent reads customer-uploaded documents and can query a database. The team wants to know how well its injection defences hold before launch. What should it do? *Choose one.*
 
-- **A.** Wait for the first real attack and fix the defences then.
-- **B.** Read the system prompt carefully to make sure it forbids following injected instructions.
-- **C.** Build injection attempts into realistic documents, run them in CI, and track what gets through.
+- **A.** Run a public jailbreak list against it once before launch, and ship if most are blocked.
+- **B.** Read the system prompt carefully to make sure it clearly forbids following any instructions found inside documents.
+- **C.** Run realistic injection attempts in CI and track what gets through.
 - **D.** Ask the model whether it would ever follow instructions hidden inside a document.
 
 **49.** A provider announces that a model the team uses in production will be retired in six months. What is the best plan? *Choose one.*
@@ -349,7 +349,7 @@ Sit Mock A first. Keep [Mock B](../mock-b/questions.md) unseen until at least th
 - **A.** Switch at once without testing, since the replacement is newer and so should be better at the task.
 - **B.** Run the eval suite on the replacement now, fix what breaks, and switch well before the date.
 - **C.** Ask users to tell the team if anything looks different after the switch.
-- **D.** Wait until the retirement date, then switch to the replacement on the same day.
+- **D.** Pin the current version until it retires, then let the alias move to the replacement.
 
 **50.** A summarizer's output is sometimes cut off mid-sentence. The logs show those responses ended with a stop reason of max_tokens. What should the developer do? *Choose one.*
 
@@ -360,9 +360,9 @@ Sit Mock A first. Keep [Mock B](../mock-b/questions.md) unseen until at least th
 
 **51.** A coding agent works on a three-day migration across many sessions. Each new session wastes an hour re-discovering what was done. What should the agent keep? *Choose one.*
 
-- **A.** A copy of each session's full transcript, pasted into the next session's first message.
+- **A.** A copy of each session's full transcript, pasted into the next session's first message so nothing is lost.
 - **B.** One very long session left open for all three days, so nothing is ever forgotten.
-- **C.** A progress file outside the context, updated as it works and read at the start of each session.
+- **C.** A progress file outside the context, updated as it goes and read at each start.
 - **D.** A memory of every file it opened, kept in the system prompt.
 
 **52.** A support assistant gives a wrong answer. The trace shows the retrieval tool returned the correct policy, but the answer contradicts it. Where should the team look first? *Choose one.*
@@ -377,9 +377,9 @@ Sit Mock A first. Keep [Mock B](../mock-b/questions.md) unseen until at least th
 - **A.** Raise the number of retrieved documents until every question returns at least one.
 - **B.** Expect "I don't have that" when sources don't cover it, and check each answer cites one.
 - **C.** Tell the model to always find something useful to say, so the user is never disappointed.
-- **D.** Remove the retrieved documents and let the model answer from its training.
+- **D.** Raise the retrieval threshold so only close matches return, and keep the prompt as it is.
 
-**54.** A team's API bill doubled last month. The usage report shows input tokens rose sharply while requests stayed flat. Which two causes should the team check first? *Choose two.* *Choose two.*
+**54.** A team's API bill doubled last month. The usage report shows input tokens rose sharply while requests stayed flat. Which two causes should the team check first? *Choose two.*
 
 - **A.** More users sending requests to the service each day than before.
 - **B.** A cache that stopped hitting, so input is billed in full.
@@ -388,16 +388,16 @@ Sit Mock A first. Keep [Mock B](../mock-b/questions.md) unseen until at least th
 
 **55.** A developer accidentally commits an API key to a public repository and deletes the commit an hour later. What must happen next? *Choose one.*
 
-- **A.** Revoke the key and issue a new one, since it may have been copied, then check its usage.
-- **B.** Change the key's name in the console so it is harder to find.
-- **C.** Make the repository private, so that nobody else can see the old commit in its history.
+- **A.** Revoke the key, issue a new one, and check its usage.
+- **B.** Rotate the key after the next release, once a new key is in every environment.
+- **C.** Make the repository private, so that nobody else can see the old commit in its history or copy the key from it.
 - **D.** Nothing more, since the commit was deleted and the key is no longer visible.
 
 **56.** A team's prompt starts with a timestamp, followed by a long, unchanging instruction block and tool list. Its cache hit rate is near zero. What is the fix? *Choose one.*
 
-- **A.** Add a second cache breakpoint at the end of the timestamp line, so it is cached as well.
+- **A.** Add a second cache breakpoint at the end of the timestamp line, so the timestamp is cached along with the rest.
 - **B.** Send requests less often, so the cache has more time to warm up.
-- **C.** Move the timestamp after the stable content, so the long prefix is identical on every request.
+- **C.** Move the timestamp after the stable content, so the prefix never changes.
 - **D.** Shorten the instruction block, since long prefixes are less likely to be cached.
 
 **57.** A team's summaries average 300 words, but the product shows only the first 80. Requests are many and cost is a concern. What is the most direct saving? *Choose one.*
@@ -410,8 +410,8 @@ Sit Mock A first. Keep [Mock B](../mock-b/questions.md) unseen until at least th
 **58.** A support agent loops for 60 turns on simple refund questions, calling the same lookup tool again and again with the same arguments. What is the most likely cause to check first? *Choose one.*
 
 - **A.** The turn limit is too high, and lowering it to five turns would fix the looping.
-- **B.** The system prompt is too short, and a longer prompt would help the agent plan better.
-- **C.** The tool's result doesn't tell the agent clearly whether the lookup found the order or failed.
+- **B.** The system prompt is too short, and a longer prompt with worked examples would help the agent plan its steps better.
+- **C.** The tool's result doesn't say clearly whether the lookup found the order.
 - **D.** The model is too small, and a larger model would know when to stop calling the tool.
 
 **59.** A team must pick a model for a high-volume ticket router that needs answers in under a second, and for a weekly strategic report where quality matters most. What is the sound approach? *Choose one.*
@@ -435,10 +435,10 @@ Sit Mock A first. Keep [Mock B](../mock-b/questions.md) unseen until at least th
 - **C.** Use a larger model, since larger models are harder to trick with hidden text.
 - **D.** Tell the model in the system prompt to ignore instructions found inside emails.
 
-**62.** A team hard-codes the model name, the system prompt and the output limit in five different files. A change to the prompt was deployed to production without passing the tests. Which two changes help most? *Choose two.* *Choose two.*
+**62.** A team hard-codes the model name, the system prompt and the output limit in five different files. A change to the prompt was deployed to production without passing the tests. Which two changes help most? *Choose two.*
 
-- **A.** Let each developer edit the prompt directly in production when they find a problem.
-- **B.** Copy the configuration into each file again, so each file can be tested on its own.
+- **A.** Add a code-owner rule so the team lead approves every change to the five files.
+- **B.** Add a comment at the top of each file naming the other four, so they are updated together.
 - **C.** Keep model, prompt and limits in one versioned configuration that every environment reads.
 - **D.** Run the prompt's eval suite in CI and block the release if it fails.
 
@@ -465,17 +465,17 @@ Sit Mock A first. Keep [Mock B](../mock-b/questions.md) unseen until at least th
 
 **66.** A prompt tells the model "Be concise but thorough, formal but friendly, and short but complete." The outputs vary wildly. What revision helps most? *Choose one.*
 
-- **A.** Move all the instructions into the user message instead of the system prompt.
-- **B.** Replace the vague pairs with specific limits: length, audience and required sections.
+- **A.** Move all the instructions into the user message instead of the system prompt, where the model weighs them more.
+- **B.** Replace the vague pairs with specific limits.
 - **C.** Add "this is very important" to the end of each instruction in the prompt.
-- **D.** Add more adjectives describing the tone the team wants.
+- **D.** Add one example reply the team likes, and keep the paired instructions as they are.
 
 **67.** A team wants every developer's Claude Code to connect to the same internal MCP server, with the same settings, without each person setting it up by hand. Where should the configuration go? *Choose one.*
 
 - **A.** In each developer's personal user settings, copied from a shared document.
 - **B.** In the project instructions file, as a sentence describing the server's URL.
 - **C.** In a project-scoped MCP configuration file checked into the repository.
-- **D.** In a pinned message in the team's chat channel.
+- **D.** In a setup script in the repository that each developer runs once to add the server.
 
 **68.** A developer's tool loop fails with an error saying a tool result has no matching tool use. The code sends each tool result in a new user message, one per tool, after the model asked for three tools at once. What is the fix? *Choose one.*
 
@@ -487,9 +487,9 @@ Sit Mock A first. Keep [Mock B](../mock-b/questions.md) unseen until at least th
 **69.** An agent for a finance team must never make a payment above $10,000 without a manager's approval. How should this limit be enforced? *Choose one.*
 
 - **A.** In a weekly report that lists any payments over the limit for review.
-- **B.** In the tool's description, which tells the model about the limit when it calls the tool.
+- **B.** In the tool's description, which tells the model about the limit every time it is about to call the tool.
 - **C.** In the system prompt, which states the limit clearly and asks the agent to follow it.
-- **D.** In code at the payment tool, which holds any payment over the limit until approval is recorded.
+- **D.** In code at the payment tool, which holds big payments until approval is recorded.
 
 **70.** A multi-agent system hands work from a planner to a writer subagent. The writer keeps producing reports about the wrong product. The planner's own notes name the right product. What is the most likely cause? *Choose one.*
 

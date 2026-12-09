@@ -118,10 +118,10 @@ Run the golden set through the PaymentRun Workflow and compare it with step 10's
 
 **1.** A lender processes mortgage files in fixed steps: check identity, pull the credit file, compute ratios by formula, and file the result. About one file in twenty has an exception that needs open-ended investigation. Which architecture fits? *Choose one.*
 
-- **A.** A workflow in code for the fixed steps, and an agent only for exceptions, with its own stop, boundary and check.
+- **A.** A workflow in code for the fixed steps, and an agent only for exceptions, with its own stop and check.
 - **B.** A workflow for every file, with each exception sent back to the start of the workflow until it passes.
 - **C.** One agent per step, coordinated by an orchestrator agent that decides the order for each file.
-- **D.** One agent for every file, so that the same design handles both the usual files and the exceptions.
+- **D.** One agent for every file, so that the same design and the same tests handle both the usual files and the exceptions.
 
 **2.** A help desk sends each ticket to one of three handlers written in code. A model reads the ticket and picks one of the three by name. A colleague calls this an agent. What is it? *Choose one.*
 
@@ -134,13 +134,13 @@ Run the golden set through the PaymentRun Workflow and compare it with step 10's
 
 - **A.** Add a sixth subagent to check the other five, which should raise accuracy to justify the cost.
 - **B.** Move every subagent to a smaller model, so the split costs the same as the single agent did.
-- **C.** Keep all five, since splitting work across subagents is good design whatever the measurements say.
+- **C.** Keep all five, but cache each subagent's system prompt so the extra calls cost far less.
 - **D.** Keep a subagent only where a measurement shows it is worth its cost, and fold the rest back.
 
 **4.** An orchestrator hands each supplier dispute to a subagent. The subagents keep approving price differences above the company's 2 percent tolerance, which is in the orchestrator's system prompt. What is the fix? *Choose one.*
 
 - **A.** Run the subagents on the orchestrator's model, so that they share what the orchestrator already knows.
-- **B.** Put every rule the subagent needs, the tolerance included, in its own definition, and read its brief in the trace.
+- **B.** Put every rule it needs, the tolerance included, in the subagent's own definition, and check its brief.
 - **C.** Ask the orchestrator to remind each subagent of the tolerance in the middle of its task.
 - **D.** Review every dispute the subagents approve, and reverse the ones above the tolerance later on by hand.
 
@@ -160,9 +160,9 @@ Run the golden set through the PaymentRun Workflow and compare it with step 10's
 
 **7.** In a claims system, a triage agent passes a disputed claim to a review agent, which passes it back as "needs triage", over and over until the budget runs out. What is the right diagnosis and fix? *Choose one.*
 
-- **A.** Name the failure, find where it began, and give that hand-off one owner and a stop, written in code.
+- **A.** Find where the loop began and give that hand-off one owner and a stop, in code.
 - **B.** Merge both agents into one larger agent, so there is nobody else to hand the claim back to.
-- **C.** Give both agents a larger budget, so that one of them eventually resolves the claim on its own.
+- **C.** Give both agents a larger budget, so that one of them eventually resolves the claim on its own after enough rounds.
 - **D.** Ask both agents in their prompts to try not to send claims back to the other agent.
 
 **8.** You run two Code tab sessions on one repository at once: one builds the orchestrator, the other a subagent's tools. Both need the git-ignored `.env` file. Which two steps keep them apart and both working? *Choose two.*
@@ -183,8 +183,8 @@ Run the golden set through the PaymentRun Workflow and compare it with step 10's
 
 - **A.** Run the subagents one after another, so their writes are always in order.
 - **B.** Let subagents only return their answers, and have the orchestrator alone write the record.
-- **C.** Let each subagent write, but have them retry whenever they detect an overwrite.
-- **D.** Give each subagent its own copy of the record, and merge the copies once a week.
+- **C.** Let each subagent write directly, but have it retry its write whenever it detects an overwrite.
+- **D.** Give each subagent its own copy of the record, and merge the copies into the case record once a week.
 
 ### Answers
 
@@ -195,7 +195,7 @@ Run the golden set through the PaymentRun Workflow and compare it with step 10's
 
 **2. C.** In a workflow, a model's answer may choose among the arrows your code drew; drawing a new arrow is an agent's job. (A) a model choosing among fixed paths is routing, a workflow pattern; (B) the handlers are code, not agents; (D) the next step is always one of three known handlers. *Domain 1, Architecture and Runtime Selection. Read:* [27.2 Workflow patterns](https://agentfactory.panaversity.org/building-ai-workers/agent-architecture/workflow-patterns/)
 
-**3. D.** Let the model split work only inside limits your code holds, and keep a subagent only when a measurement says it is worth its cost. (A) adds cost again without evidence it helps; (B) changes quality to rescue a split that added nothing; (C) design choices are kept for what they measurably add. *Domain 1, Architecture and Runtime Selection. Read:* [27.3 An orchestrator and its subagents](https://agentfactory.panaversity.org/building-ai-workers/agent-architecture/an-orchestrator-and-its-subagents/)
+**3. D.** Let the model split work only inside limits your code holds, and keep a subagent only when a measurement says it is worth its cost. (A) adds cost again without evidence it helps; (B) changes quality to rescue a split that added nothing; (C) trims the cost of a split that adds nothing measurable, instead of removing it. *Domain 1, Architecture and Runtime Selection. Read:* [27.3 An orchestrator and its subagents](https://agentfactory.panaversity.org/building-ai-workers/agent-architecture/an-orchestrator-and-its-subagents/)
 
 **4. B.** A subagent sees only its own window: fix what you can in its definition, and read the brief it got in the trace. (A) models share nothing; a subagent sees only what it is given; (C) leaves a required rule to the orchestrator's memory on each hand-off; (D) fixes the damage afterwards instead of giving the subagent the rule. *Domain 1, Agent Pattern Diagnosis. Read:* [27.4 What a subagent gets, and what it hands back](https://agentfactory.panaversity.org/building-ai-workers/agent-architecture/what-a-subagent-gets/)
 

@@ -125,15 +125,15 @@ Run the long golden set three ways: everything in context, context editing, and 
 **2.** A legal research worker's sessions slow down and cost more each hour. Before changing anything, what should the developer do? *Choose one.*
 
 - **A.** Switch to a model with a larger context window, so the session has room to keep everything.
-- **B.** Read in a trace which part of the context is large, such as tool results or instructions, before deciding what to cut.
-- **C.** Halve the system prompt, since instructions are usually the largest part of any long session's context.
+- **B.** Read in a trace which part of the context is large, such as tool results, before deciding what to cut.
+- **C.** Halve the system prompt, since instructions are usually the largest part of any long session's context and the easiest to cut.
 - **D.** Start a fresh session every ten minutes, whatever the session is doing at that moment.
 
 **3.** To save tokens, a developer's loop deletes old `tool_result` blocks from its own conversation array before each call. The API now rejects some requests, and the model sometimes calls the same tool again. What is the better approach? *Choose one.*
 
 - **A.** Replace each old result with the text "result removed", so that every tool call still has an answer.
 - **B.** Keep deleting results, but add a system prompt line telling the model not to repeat earlier tool calls.
-- **C.** Make each result small at the tool, and let the API clear old tool results, without editing your own copy of the conversation.
+- **C.** Make each result small at the tool, and let the API clear old tool results instead of editing the array.
 - **D.** Delete both the old tool calls and their results from the array, so that every call still has its matching result.
 
 **4.** A support worker's session is compacted when it reaches a token threshold. Afterwards, it forgets a rule the customer gave in the first message: "never call me, email only." What would have prevented this? *Choose one.*
@@ -145,17 +145,17 @@ Run the long golden set three ways: everything in context, context editing, and 
 
 **5.** A due-diligence worker researches each supplier's news coverage in the middle of its main task. The search results fill its context, and it loses track of the checklist it was working through. What is the best fix? *Choose one.*
 
-- **A.** Keep the research in the main loop, but ask the model to summarise each search result as it arrives.
+- **A.** Keep the research in the main loop, but ask the model to summarise each search result as it arrives and drop the raw text.
 - **B.** Raise the main session's context window, so the research and the checklist both fit together.
-- **C.** Give the research its own subagent, with every rule it needs in its own prompt, and ask for a short answer back.
+- **C.** Give the research its own subagent, with every rule it needs, returning a short answer.
 - **D.** Run the research only after the checklist is finished, so it can't disturb the checklist part.
 
 **6.** A tutor-scheduling worker has been corrected twice in the same session about a timetable rule and still gets it wrong. Its progress file and instructions are up to date. What should the operator do? *Choose one.*
 
-- **A.** Raise the effort level for the rest of the session, so the model reasons harder about the rule.
+- **A.** Raise the effort level for the rest of the session, so the model reasons harder about the rule before each answer it gives.
 - **B.** Paste the rule into the conversation ten times, so it outweighs the earlier mistaken turns.
 - **C.** Correct it a third time, more firmly, since repeated correction usually works in the end.
-- **D.** Start a fresh session from the instructions and the progress file, rather than correcting it a third time.
+- **D.** Start a fresh session from the instructions and the progress file.
 
 **7.** A payroll worker keeps one progress file for all its runs. A run for one client reads a note about another client's pending adjustment and applies it. Where should progress be kept? *Choose one.*
 
@@ -173,8 +173,8 @@ Run the long golden set three ways: everything in context, context editing, and 
 
 **9.** A worker's long run ends with stop reason `model_context_window_exceeded`. The developer proposes raising `max_tokens`. What is the better response? *Choose one.*
 
-- **A.** Ask the model to write shorter answers, since its own words are what fill the context window fastest.
-- **B.** Manage what the run keeps: smaller tool results, cleared old ones, or a fresh session from a progress file.
+- **A.** Ask the model to write shorter answers, since its own words are what fill the context window fastest in a long run like this.
+- **B.** Manage what the run keeps: smaller results, cleared old ones, or a fresh session.
 - **C.** Raise `max_tokens` as proposed, since a larger output limit gives the context more room.
 - **D.** Retry the same request with backoff, since the error clears once the service is less busy.
 

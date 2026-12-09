@@ -114,16 +114,16 @@ Simulate four weeks for both companies on the step-20 branch, two with memory fr
 **1.** A logistics firm's claims worker runs on a schedule. A customer's reply arrives at 10:05, but the next run is at 14:00, and some replies get lost between runs. Which design fixes this? *Choose one.*
 
 - **A.** A shorter schedule, so the worker runs every five minutes and is less likely to miss a reply.
-- **B.** A larger context window, so each run can read back further through the customer's mail history.
+- **B.** A larger context window, so each run can read back further through the customer's mail history and catch late replies.
 - **C.** A rule in the system prompt telling the worker to check for replies it may have missed.
-- **D.** An event inbox that records every webhook, timer and reply, which each run reads as its list of work.
+- **D.** An event inbox recording every webhook, timer and reply, read by each run as its work list.
 
 **2.** Two runs of an always-on worker pick up the same supplier dispute at the same moment, and both send the supplier an email. Which mechanism stops this happening again? *Choose one.*
 
-- **A.** A prompt rule telling each run to check the sent folder before it writes to a supplier.
-- **B.** A lease on each case, so only the run that holds it may work on that case until it ends or expires.
+- **A.** A prompt rule telling each run to check the sent folder for an email to that supplier before it writes to them.
+- **B.** A lease per case, so only the run holding it may work on it until it ends or expires.
 - **C.** A longer delay between runs, so one run has usually finished before the next one starts.
-- **D.** A daily report listing duplicate emails, so the team can apologize to the suppliers involved.
+- **D.** An idempotency key on each email, built from the case id and the run id, so the mail service drops repeats.
 
 **3.** A worker sends a payment instruction to a bank API. The request times out, and the worker doesn't know whether it went through. What should it do before retrying? *Choose one.*
 
@@ -134,7 +134,7 @@ Simulate four weeks for both companies on the step-20 branch, two with memory fr
 
 **4.** An always-on worker promises a customer an update "by Thursday". Nothing in the system reminds it, and Thursday passes with no update. What should the worker have used? *Choose one.*
 
-- **A.** A note in its memory saying to follow up on Thursday, read at the start of every run.
+- **A.** A note in its memory saying to follow up on Thursday, which every run reads at the start of its work.
 - **B.** A longer session that stays open until Thursday, so the worker remembers its promise.
 - **C.** A tool that sets a follow-up timer, which puts the case back in the inbox when it falls due.
 - **D.** A line in the reply asking the customer to write again on Thursday if nothing has arrived.
@@ -149,11 +149,11 @@ Simulate four weeks for both companies on the step-20 branch, two with memory fr
 **6.** A team writes the worker's job as a long paragraph in its system prompt: "you may approve credits up to $200, never pay a new supplier, report each morning". Which change makes the job dependable? *Choose one.*
 
 - **A.** Put the job in capital letters and add "this is critical" to every line of the paragraph.
-- **B.** Write the job as a definition and enforce each line in code and policy, keeping only guidance in the prompt.
+- **B.** Write the job as a definition and enforce each line in code and policy, leaving guidance in the prompt.
 - **C.** Move the job into the worker's memory, so it is read on every run like any other lesson.
-- **D.** Repeat the job paragraph at the start and at the end of the prompt, so the model sees it twice.
+- **D.** Repeat the job paragraph at the start and at the end of the prompt, so the model sees every rule in it twice.
 
-**7.** A team wants to show a client that their worker's learning paid off. Which two measures, compared before and after learning, make the strongest case? *Choose two.* *Choose two.*
+**7.** A team wants to show a client that their worker's learning paid off. Which two measures, compared before and after learning, make the strongest case? *Choose two.*
 
 - **A.** The share of cases closed without a person's correction.
 - **B.** The average length of the worker's replies to customers.
@@ -188,7 +188,7 @@ Simulate four weeks for both companies on the step-20 branch, two with memory fr
 
 **1. D.** The inbox is the true list of what is waiting. Webhooks, due timers and people's answers all land there, so no event is lost. (A) replies can still be lost between runs; nothing records them; (B) the problem is that events are not recorded, not that the run can't read far enough; (C) a prompt can't recover an event nobody stored. *PCDV-F only (Chapter 31, not on CCDV-F). Read:* [31.9 The always-on worker](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/the-always-on-worker/)
 
-**2. B.** One writer per case: a lease gives one run the case at a time, and its expiry frees a case whose run died. (A) two runs can both check and both send in the same instant; (C) makes overlap rarer, not impossible; (D) it reports the harm instead of preventing it. *Domain 1, Architecture and Runtime Selection. Read:* [31.9 The always-on worker](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/the-always-on-worker/)
+**2. B.** One writer per case: a lease gives one run the case at a time, and its expiry frees a case whose run died. (A) two runs can both check and both send in the same instant; (C) makes overlap rarer, not impossible; (D) two runs have different run ids, so their keys differ and both emails go out. *Domain 1, Architecture and Runtime Selection. Read:* [31.9 The always-on worker](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/the-always-on-worker/)
 
 **3. A.** Never act twice: a stable id per action, the state checked before any retry, and a stop to ask when the state is unclear. (B) waiting does not tell the worker whether the payment happened; (C) if the first request went through, a new id pays twice; (D) the next run may resend the payment with no record of the first. *Domain 2, Integration Resilience. Read:* [31.9 The always-on worker](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/the-always-on-worker/)
 

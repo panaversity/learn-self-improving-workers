@@ -144,9 +144,9 @@ Take the Lahore Traders supplier-credit candidate through every stage: show me t
 
 **4.** A team wants to test candidate lessons on real-shaped data without any risk of paying a supplier or emailing a customer. Which setup fits best? *Choose one.*
 
-- **A.** The production database with all write permissions switched off for the duration of the test.
+- **A.** The production database with every write permission switched off for the length of the test, then switched back on.
 - **B.** A run in production on one small customer first, rolled back if anything looks wrong.
-- **C.** A short-lived database branch per candidate, with outside services mocked and test credentials only.
+- **C.** A short-lived database branch per candidate, with mocked services and test credentials.
 - **D.** A spreadsheet of past results, compared by hand against what the candidate says it would do.
 
 **5.** A worker's candidate lesson is narrow in scope and easy to reverse, but it would change how payments are released to suppliers. How is its approval tier decided? *Choose one.*
@@ -154,7 +154,7 @@ Take the Lahore Traders supplier-credit candidate through every stage: show me t
 - **A.** By the dream's confidence score, since a confident proposal needs less human review.
 - **B.** By the average of its factors, so two low factors and one high factor give a medium tier.
 - **C.** By the most restrictive of its factors, so payment impact puts it in a high tier despite the rest.
-- **D.** By its scope alone, since a narrow lesson touches few cases and so needs a lighter review.
+- **D.** By its scope alone, since a narrow lesson touches few cases, so any mistake stays small and a light review is enough.
 
 **6.** Which two rules should hold for every candidate lesson, whatever tier its factors give it? *Choose two.*
 
@@ -166,9 +166,9 @@ Take the Lahore Traders supplier-credit candidate through every stage: show me t
 **7.** A low-tier lesson was published on Monday. By Wednesday the monitor shows a case type that used to pass now failing in live runs. What is the right first move? *Choose one.*
 
 - **A.** Leave it for a week to see whether the failures settle down as the worker adapts to it.
-- **B.** Roll back to the previous published version in one step, then let a new dream look at the failure.
+- **B.** Roll back to the previous version in one step, then let a new dream study the failure.
 - **C.** Pause the worker for every company until someone finds the cause of the failures.
-- **D.** Edit the published lesson in place to handle the failing case, then keep watching the runs.
+- **D.** Edit the published lesson in place to handle the failing case, then keep watching the live runs for the rest of the week.
 
 **8.** This repository's CLAUDE.md has grown to 600 lines, and a third of it is rules for the portal's React pages. Claude now follows the rules less reliably everywhere. What is the best fix? *Choose one.*
 
@@ -188,8 +188,8 @@ Take the Lahore Traders supplier-credit candidate through every stage: show me t
 
 - **A.** The chat channel itself, searched by keyword whenever an auditor asks a question about a lesson.
 - **B.** A log line printed by the worker whenever it starts using a newly published lesson.
-- **C.** An approval row per lesson stage, with the company, approver, time and evidence, under row-level security.
-- **D.** A shared document where approvers write their names under each lesson they read and approved.
+- **C.** An approval row per stage, with company, approver, time and evidence, under row-level security.
+- **D.** A shared document where approvers write their names and the date under each lesson they have read and approved.
 
 ### Answers
 
