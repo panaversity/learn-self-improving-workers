@@ -115,7 +115,7 @@ Write RELEASE.md and a release script: run the golden set, injection set and cro
 
 ## Practice questions
 
-> 📝 **Practice in the CCDV-F 1.1 style.** Ten scenario questions, written like the exam's: each shows a developer's system at the moment something goes wrong, and says how many answers to choose. Answer on your own, without AI, in about two minutes each, then check all ten against the answers at the end. They were written for this bootcamp, not taken from the exam, and they aren't graded. Record your score in `NOTES.md` ([step 26](../step-26-know-the-exam/) brings the scores together), and for every miss read the section the answer names. A question marked *PCDV-F only* tests a part of the book that CCDV-F doesn't cover; Panaversity's PCDV-F does.
+> 📝 **Practice in the CCDV-F 1.1 style.** Thirteen scenario questions, written like the exam's: each shows a developer's system at the moment something goes wrong, and says how many answers to choose. Answer on your own, without AI, in about two minutes each, then check them all against the answers at the end. They were written for this bootcamp, not taken from the exam, and they aren't graded. Record your score in `NOTES.md` ([step 26](../step-26-know-the-exam/) brings the scores together), and for every miss read the section the answer names. A question marked *PCDV-F only* tests a part of the book that CCDV-F doesn't cover; Panaversity's PCDV-F does.
 
 **1.** A loan-review worker's results vary more than its suite allows. The code sets the effort level from a config file that different developers edit, so requests in the same step run at different effort levels. What should change? *Choose one.*
 
@@ -187,10 +187,31 @@ Write RELEASE.md and a release script: run the golden set, injection set and cro
 - **C.** The vendor's announced benchmark gain for the new model version.
 - **D.** A developer's impression from a dozen chats with the new model version.
 
+**11.** A reviewer asks why an invoice worker's triage step uses the largest model tier. The developer answers: "It's the best model." What should the answer be instead? *Choose one.*
+
+- **A.** The vendor's benchmark ranking for each tier, showing the largest one ahead on reasoning tasks.
+- **B.** A promise to try a smaller tier later, once the worker has been in production for a few months.
+- **C.** A note that the largest tier is safest, since a wrong triage decision would cost the client money.
+- **D.** The binding constraint, and each tier's measured accuracy and cost on that step's own golden set.
+
+**12.** A team released a new prompt to all 40 client companies at once. It broke one client's invoices, and going back took a day of work. What release plan prevents both problems? *Choose one.*
+
+- **A.** Release to every company on a Friday evening, when fewer invoices arrive, and fix any problems over the weekend.
+- **B.** Release to one canary company, compare, then widen, keeping the old release for a one-step rollback.
+- **C.** Test the prompt more thoroughly on a developer's laptop, so that no release ever needs rolling back.
+- **D.** Release to every company behind one global switch, and turn it off if any client's error rate rises.
+
+**13.** One client company's month-end spike used up the worker's whole shared monthly API budget, and runs for every other company stopped. What should the worker have? *Choose one.*
+
+- **A.** A monthly budget per company, checked before each run, with a clear message when one is reached.
+- **B.** A larger shared budget, set at twice the busiest month so far, so that a spike never reaches it.
+- **C.** A rule that no company's runs may start after the 25th of the month, when spikes usually happen.
+- **D.** An alert to the team when the shared budget is half spent, so they can pause the busiest companies.
+
 ### Answers
 
 <details>
-<summary>Open the answers only after you have answered all ten</summary>
+<summary>Open the answers only after you have answered them all</summary>
 
 **1. C.** Set effort and the output cap in code, the same on every request of a step, and change either only on a measured result. (A) drops a setting you should fix in code, and sampling doesn't replace it; (B) pays for maximum effort everywhere without checking it helps; (D) makes cost and behaviour vary from request to request with nothing measured. *Domain 5, Generation Mechanics and Model Options. Read:* [29.2 Thinking and effort](https://agentfactory.panaversity.org/building-ai-workers/model-selection-and-cost/thinking-and-effort/)
 
@@ -212,6 +233,12 @@ Write RELEASE.md and a release script: run the golden set, injection set and cro
 
 **10. A, B.** Plan for behaviour change across releases with regression evaluations, and compare cost per accepted result step by step. (C) measures general tasks, not this step's job; (D) an impression is not a measurement the gate can apply. *Domain 5, Model Tier Selection and Release Planning. Read:* [29.5 Release planning](https://agentfactory.panaversity.org/building-ai-workers/model-selection-and-cost/release-planning/)
 
+**11. D.** A model choice is justified by the constraint that binds this step and by measurements on its own cases. (A) a general benchmark isn't this step's work; (B) puts off the measurement that should decide now; (C) safety is claimed, not measured, and a smaller tier may be just as accurate. *Domain 5, Model Tier Selection and Release Planning. Read:* [29.4 The binding constraint, and writing the justification](https://agentfactory.panaversity.org/building-ai-workers/model-selection-and-cost/the-binding-constraint/)
+
+**12. B.** A canary limits a bad release to one company, and keeping the previous release makes going back one step. (A) still reaches every company, just at a quieter time; (C) no test removes the need for a rollback; (D) makes going back quick, but only after the bad release has reached every company. *Domain 5, Model Tier Selection and Release Planning. Read:* [29.5 Release planning](https://agentfactory.panaversity.org/building-ai-workers/model-selection-and-cost/release-planning/)
+
+**13. A.** A budget per company keeps one company's spike from stopping the others, and a clear message tells that company why its work waits. (B) a bigger shared pool only moves the point where one company starves the rest; (C) stops ordinary month-end work for everyone; (D) a person reacting to an alert is slower than a check in code, and picks by hand. *Domain 5, Cost Diagnosis and Optimization. Read:* [23.5 What stops a run from spending too much?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/a-budget-on-every-run/)
+
 </details>
 
 ## Submission checklist
@@ -227,7 +254,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] The release script refuses a set-up below target, releases to a canary first, and rolls back in one step
 - [ ] Tenant isolation: budgets and costs are per company, and one company's spend can never be billed to another
 - [ ] `run.md` and `trace.png` show a run on the released set-up
-- [ ] **Practice questions:** you answered this step's ten practice questions on your own, without AI, and `NOTES.md` records your score and, for each miss, its domain and the book section you re-read
+- [ ] **Practice questions:** you answered this step's practice questions on your own, without AI, and `NOTES.md` records your score and, for each miss, its domain and the book section you re-read
 - [ ] **[Decisions](../docs/design-calls.md):** the Decisions table in `NOTES.md` has this step's design call, marked Me, with the options you weighed and why, committed before the code that builds it, and every other choice that matters, with who decided it
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-14-done` and pushed

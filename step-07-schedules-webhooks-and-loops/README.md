@@ -113,7 +113,7 @@ Add a test that removes the Lahore Traders clerk from their company, then trigge
 
 ## Practice questions
 
-> 📝 **Practice in the CCDV-F 1.1 style.** Ten scenario questions, written like the exam's: each shows a developer's system at the moment something goes wrong, and says how many answers to choose. Answer on your own, without AI, in about two minutes each, then check all ten against the answers at the end. They were written for this bootcamp, not taken from the exam, and they aren't graded. Record your score in `NOTES.md` ([step 26](../step-26-know-the-exam/) brings the scores together), and for every miss read the section the answer names. A question marked *PCDV-F only* tests a part of the book that CCDV-F doesn't cover; Panaversity's PCDV-F does.
+> 📝 **Practice in the CCDV-F 1.1 style.** Twelve scenario questions, written like the exam's: each shows a developer's system at the moment something goes wrong, and says how many answers to choose. Answer on your own, without AI, in about two minutes each, then check them all against the answers at the end. They were written for this bootcamp, not taken from the exam, and they aren't graded. Record your score in `NOTES.md` ([step 26](../step-26-know-the-exam/) brings the scores together), and for every miss read the section the answer names. A question marked *PCDV-F only* tests a part of the book that CCDV-F doesn't cover; Panaversity's PCDV-F does.
 
 **1.** A courier company's worker starts a run for every "invoice received" webhook from its accounting system. The system retries a webhook when it doesn't get a reply in five seconds, and some invoices were processed twice. What is the best fix? *Choose one.*
 
@@ -185,10 +185,24 @@ Add a test that removes the Lahore Traders clerk from their company, then trigge
 - **C.** Keep 90-day access tokens, and revoke them all when anyone leaves.
 - **D.** One shared token per company, which an administrator renews each quarter.
 
+**11.** A webhook handler puts each event on a queue. The consumer reads the company id from the event's body, which the sender's system wrote, and then starts a session. What should change? *Choose one.*
+
+- **A.** Validate the company id in the body against a list of the company ids that the system knows about.
+- **B.** Set the tenant envelope from the verified sender, and re-check it in the consumer before any data.
+- **C.** Ask the worker, at the start of each session, to confirm which company the event belongs to.
+- **D.** Encrypt the event body on the queue, so nobody can change the company id once it was received.
+
+**12.** A webhook from a supplier portal says "invoice INV-7710 updated, amount $9,800". The worker records the new amount from the webhook body. A week later, the portal shows $8,900. What rule was missing? *Choose one.*
+
+- **A.** Store every webhook body exactly as it arrived, so the team can compare the amounts later on.
+- **B.** Ask the supplier to confirm each changed amount by email before the worker records the update.
+- **C.** Treat the webhook as a notice only, and fetch the current record from the source before acting.
+- **D.** Accept an amount from a webhook only when it differs from the stored amount by under ten percent.
+
 ### Answers
 
 <details>
-<summary>Open the answers only after you have answered all ten</summary>
+<summary>Open the answers only after you have answered them all</summary>
 
 **1. C.** Delivery is at least once: check each webhook, skip repeats, fetch the current state, and make results safe to receive twice. (A) a lost webhook is then never delivered, and duplicates can still arrive; (B) makes duplicates rarer, but any retry still processes the invoice twice; (D) delays the work and still relies on a person to catch duplicates. *Domain 2, Integration Resilience. Read:* [23.15 How does work start and report with nobody there?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/schedules-and-webhooks/)
 
@@ -210,6 +224,10 @@ Add a test that removes the Lahore Traders clerk from their company, then trigge
 
 **10. A.** Keep access tokens short and refresh tokens rotating. (B) safe, but it breaks the nightly runs the worker exists for; (C) a stolen token still works for up to 90 days, and refresh tokens are never replaced; (D) can't say who called, and one leak exposes the company. *Domain 7, API Key and Credential Handling. Read:* [23.14 What happens when a person's access ends?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/when-a-refresh-is-refused/)
 
+**11. B.** The company comes from what your code verified (the signed sender), travels in the tenant envelope with the user and request id, and is re-checked before any data is touched. (A) a known id can still be the wrong company's; (C) the model can be told any company by the text it reads; (D) encryption protects the body on the queue, but doesn't make the sender's claim true. *Domain 7, Deterministic Guardrails and Least Privilege. Read:* [23.15 How does work start and report with nobody there?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/schedules-and-webhooks/)
+
+**12. C.** Fetch, don't trust: a webhook says that something changed, and the source's own record says what is true now. (A) keeping the body helps afterwards, but the wrong amount was still recorded; (B) adds days and a manual step, and an email can be forged too; (D) a threshold still records wrong amounts, just smaller ones. *Domain 2, Integration Resilience. Read:* [23.15 How does work start and report with nobody there?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/schedules-and-webhooks/)
+
 </details>
 
 ## Submission checklist
@@ -224,7 +242,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] Authority at run time: a removed clerk's next run stops before any tool call, with a recorded reason
 - [ ] `run.md`, `trace.png` and `portal.png` show a webhook-started run checked by the outer loop
 - [ ] **Project defence** recorded and linked in NOTES.md (milestone 2)
-- [ ] **Practice questions:** you answered this step's ten practice questions on your own, without AI, and `NOTES.md` records your score and, for each miss, its domain and the book section you re-read
+- [ ] **Practice questions:** you answered this step's practice questions on your own, without AI, and `NOTES.md` records your score and, for each miss, its domain and the book section you re-read
 - [ ] **[Decisions](../docs/design-calls.md):** the Decisions table in `NOTES.md` has this step's design call, marked Me, with the options you weighed and why, committed before the code that builds it, and every other choice that matters, with who decided it
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-07-done` and pushed

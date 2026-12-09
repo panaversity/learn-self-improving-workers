@@ -117,7 +117,7 @@ Extend my step 14 release script with a fault drill on the canary company, then 
 
 ## Practice questions
 
-> 📝 **Practice in the CCDV-F 1.1 style.** Ten scenario questions, written like the exam's: each shows a developer's system at the moment something goes wrong, and says how many answers to choose. Answer on your own, without AI, in about two minutes each, then check all ten against the answers at the end. They were written for this bootcamp, not taken from the exam, and they aren't graded. Record your score in `NOTES.md` ([step 26](../step-26-know-the-exam/) brings the scores together), and for every miss read the section the answer names. A question marked *PCDV-F only* tests a part of the book that CCDV-F doesn't cover; Panaversity's PCDV-F does.
+> 📝 **Practice in the CCDV-F 1.1 style.** Thirteen scenario questions, written like the exam's: each shows a developer's system at the moment something goes wrong, and says how many answers to choose. Answer on your own, without AI, in about two minutes each, then check them all against the answers at the end. They were written for this bootcamp, not taken from the exam, and they aren't graded. Record your score in `NOTES.md` ([step 26](../step-26-know-the-exam/) brings the scores together), and for every miss read the section the answer names. A question marked *PCDV-F only* tests a part of the book that CCDV-F doesn't cover; Panaversity's PCDV-F does.
 
 **1.** A support app streams answers to the page and ends when `message_stop` arrives. Under heavy load, some answers stop part-way and are shown as complete; the stream had sent an `error` event saying the service was overloaded. What is the defect? *Choose one.*
 
@@ -189,10 +189,31 @@ Extend my step 14 release script with a fault drill on the canary company, then 
 - **C.** The time of each run, so the team can work out from the deploy log which prompt was live at that moment.
 - **D.** The full prompt text in every trace, so that the team can compare the text across the day's runs.
 
+**11.** A distributor's accounting API is down for two hours. Meanwhile, the worker keeps deciding invoices using the purchase-order details it read yesterday. What should it do instead? *Choose one.*
+
+- **A.** Stop all companies' runs until the accounting API is back, and discard the events that arrive meanwhile.
+- **B.** Keep deciding invoices from yesterday's data, and mark each decision so it can be checked later.
+- **C.** Retry each call to the accounting API in a tight loop until it answers, so no time is lost on recovery.
+- **D.** Hold affected invoices with a clear reason, keep the events queued, and resume when the API returns.
+
+**12.** A payment step crashed after sending the payment but before recording it. On restart, the runtime replays the step from its last checkpoint. What must happen before the payment is sent again? *Choose one.*
+
+- **A.** Nothing, since the runtime's checkpoint knows exactly which steps finished before the crash.
+- **B.** Check the case record and the ledger, and the bank by the idempotency key, for what happened.
+- **C.** Wait an hour, so that any payment that was in flight has time to appear in the bank's statement.
+- **D.** Ask the worker whether it remembers sending the payment before the crash, and act on its answer.
+
+**13.** After a fault drill, a team reports: "No errors in the logs, so nothing was lost." A reviewer isn't convinced. What evidence should the drill produce? *Choose one.*
+
+- **A.** A query showing each invoice in exactly one known state: none doubled, lost or unapproved.
+- **B.** A longer log, at debug level, showing every step the worker took during the drill from start to end.
+- **C.** A statement from the engineer on duty that the worker behaved as expected throughout the drill.
+- **D.** A count of the faults that were injected, matched against the count of the alerts that fired.
+
 ### Answers
 
 <details>
-<summary>Open the answers only after you have answered all ten</summary>
+<summary>Open the answers only after you have answered them all</summary>
 
 **1. A.** Stream text as it arrives, and handle an error at any point in the stream. (B) hides the defect and gives up streaming, without handling the error; (C) the stream failed on overload, not on the output limit; (D) that event closes one block, not the message, and errors can come later. *Domain 2, Integration Resilience. Read:* [21.11 How do I read an answer that arrives in pieces?](https://agentfactory.panaversity.org/building-ai-workers/agent-loop-by-hand/streaming/)
 
@@ -214,6 +235,12 @@ Extend my step 14 release script with a fault drill on the canary company, then 
 
 **10. B.** A prompt reaches production only as a named version, and the report says which version ran. (A) the provider keeps no version name for your prompt; record it yourself; (C) reconstructs the version by guesswork when it could be recorded; (D) stores bulky text instead of a version that can be looked up. *Domain 2, Configuration and SDLC Integration. Read:* [25.1 A prompt is code: versioned, reviewed and tested](https://agentfactory.panaversity.org/building-ai-workers/prompts-and-structured-output/a-prompt-is-code/)
 
+**11. D.** Graceful degradation: do less, clearly; hold the work with a reason and lose nothing, rather than guess or fail. (A) stops companies the outage doesn't touch, and loses events; (B) acts on stale data, which is guessing; (C) hammers a failing service and slows its recovery. *Domain 2, Integration Resilience. Read:* [30.4 Errors by class: retry, fall back or fix](https://agentfactory.panaversity.org/building-ai-workers/shipping-claude-applications/errors-by-class/)
+
+**12. B.** Recovery starts from the record, never from the runtime's memory of where it was. (A) the checkpoint was taken before the send, so it can't know the payment went; (C) waiting is a guess, and a payment may not show on a statement that day; (D) the model's memory isn't a record, and it may be gone. *PCDV-F only (Chapter 31, not on CCDV-F). Read:* [31.9 The always-on worker](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/the-always-on-worker/)
+
+**13. A.** The drill passes only if every invoice ends settled, held, waiting or failed, once, as the records show. (B) a log shows what ran, not the state each invoice ended in; (C) a statement isn't evidence; (D) alerts firing shows detection, not that nothing was lost or doubled. *Domain 2, Integration Resilience. Read:* [30.4 Errors by class: retry, fall back or fix](https://agentfactory.panaversity.org/building-ai-workers/shipping-claude-applications/errors-by-class/)
+
 </details>
 
 ## Submission checklist
@@ -229,7 +256,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] Tenant isolation: a fault at one company pauses only that company, and the cross-tenant suite passes
 - [ ] `eval-report.md`, `run.md` and `trace.png` show a run that recovered from a fault
 - [ ] **Project defence** recorded and linked in NOTES.md (milestone 4)
-- [ ] **Practice questions:** you answered this step's ten practice questions on your own, without AI, and `NOTES.md` records your score and, for each miss, its domain and the book section you re-read
+- [ ] **Practice questions:** you answered this step's practice questions on your own, without AI, and `NOTES.md` records your score and, for each miss, its domain and the book section you re-read
 - [ ] **[Decisions](../docs/design-calls.md):** the Decisions table in `NOTES.md` has this step's design call, marked Me, with the options you weighed and why, committed before the code that builds it, and every other choice that matters, with who decided it
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-16-done` and pushed

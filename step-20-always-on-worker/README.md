@@ -109,7 +109,7 @@ Simulate four weeks for both companies on the step-20 branch, two with memory fr
 
 ## Practice questions
 
-> 📝 **Practice in the CCDV-F 1.1 style.** Ten scenario questions, written like the exam's: each shows a developer's system at the moment something goes wrong, and says how many answers to choose. Answer on your own, without AI, in about two minutes each, then check all ten against the answers at the end. They were written for this bootcamp, not taken from the exam, and they aren't graded. Record your score in `NOTES.md` ([step 26](../step-26-know-the-exam/) brings the scores together), and for every miss read the section the answer names. A question marked *PCDV-F only* tests a part of the book that CCDV-F doesn't cover; Panaversity's PCDV-F does.
+> 📝 **Practice in the CCDV-F 1.1 style.** Twelve scenario questions, written like the exam's: each shows a developer's system at the moment something goes wrong, and says how many answers to choose. Answer on your own, without AI, in about two minutes each, then check them all against the answers at the end. They were written for this bootcamp, not taken from the exam, and they aren't graded. Record your score in `NOTES.md` ([step 26](../step-26-know-the-exam/) brings the scores together), and for every miss read the section the answer names. A question marked *PCDV-F only* tests a part of the book that CCDV-F doesn't cover; Panaversity's PCDV-F does.
 
 **1.** A logistics firm's claims worker runs on a schedule. A customer's reply arrives at 10:05, but the next run is at 14:00, and some replies get lost between runs. Which design fixes this? *Choose one.*
 
@@ -181,10 +181,24 @@ Simulate four weeks for both companies on the step-20 branch, two with memory fr
 - **C.** Run each company only once a day, so the number of runs and the bill both fall a lot.
 - **D.** Remove the morning report, since it is the longest output the worker writes each day.
 
+**11.** An always-on worker starts a run directly from each due follow-up timer. At month-end, 500 timers fall due at once, and two runs work on the same case. What should change? *Choose one.*
+
+- **A.** Spread the timers out by adding a random delay of up to an hour to each one, so fewer fall due together.
+- **B.** Let a run started by a timer skip the lease, since the timer was set by the worker for that same case.
+- **C.** Keep timers in their own store, and put each due timer in the inbox, where it is worked under a lease.
+- **D.** Allow only one timer per company, and drop any later timer that the worker sets for that company.
+
+**12.** A run holding the lease on a supplier dispute crashed. Three days later the case is still locked, and the supplier is still waiting. What was missing from the lease? *Choose one.*
+
+- **A.** An expiry the working run renews, so a crashed run's lease lapses and another run can take the case.
+- **B.** A second lease on the same case, so a backup run can work on it alongside the first run at all times.
+- **C.** A rule that only a person may take over a locked case, after reading the crashed run's whole trace.
+- **D.** A longer lease, so that a run has enough time to finish even the slowest dispute before it is released.
+
 ### Answers
 
 <details>
-<summary>Open the answers only after you have answered all ten</summary>
+<summary>Open the answers only after you have answered them all</summary>
 
 **1. D.** The inbox is the true list of what is waiting. Webhooks, due timers and people's answers all land there, so no event is lost. (A) replies can still be lost between runs; nothing records them; (B) the problem is that events are not recorded, not that the run can't read far enough; (C) a prompt can't recover an event nobody stored. *PCDV-F only (Chapter 31, not on CCDV-F). Read:* [31.9 The always-on worker](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/the-always-on-worker/)
 
@@ -206,6 +220,10 @@ Simulate four weeks for both companies on the step-20 branch, two with memory fr
 
 **10. A.** The inbox tells you when there is work. Runs that start from due events cost nothing when nothing is waiting. (B) a larger model usually costs more per run, and empty runs remain; (C) events would then wait up to a day, so service suffers; (D) it is one message a day; the waste is the empty runs. *Domain 5, Cost Diagnosis and Optimization. Read:* [31.9 The always-on worker](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/the-always-on-worker/)
 
+**11. C.** A timer never starts a run: a due timer becomes an inbox event, and each event is worked under the case's lease like any other. (A) spreading reduces collisions but doesn't prevent them; (B) skipping the lease is how two runs end up on one case; (D) drops real follow-ups. *PCDV-F only (Chapter 31, not on CCDV-F). Read:* [31.9 The always-on worker](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/the-always-on-worker/)
+
+**12. A.** A lease is a claim with a time limit: renewed while the work goes on, it lapses by itself when the run dies. (B) two runs on one case is what the lease exists to prevent; (C) makes every crash wait for a person; (D) a longer lease means a longer wait after a crash. *PCDV-F only (Chapter 31, not on CCDV-F). Read:* [31.9 The always-on worker](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/the-always-on-worker/)
+
 </details>
 
 ## Submission checklist
@@ -223,7 +241,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] Authority at run time: a follow-up for a clerk who has left stops before acting
 - [ ] `eval-report.md`, `run.md`, `trace.png` and `portal.png` are committed
 - [ ] **Project defence** recorded and linked in NOTES.md (milestone 5)
-- [ ] **Practice questions:** you answered this step's ten practice questions on your own, without AI, and `NOTES.md` records your score and, for each miss, its domain and the book section you re-read
+- [ ] **Practice questions:** you answered this step's practice questions on your own, without AI, and `NOTES.md` records your score and, for each miss, its domain and the book section you re-read
 - [ ] **[Decisions](../docs/design-calls.md):** the Decisions table in `NOTES.md` has this step's design call, marked Me, with the options you weighed and why, committed before the code that builds it, and every other choice that matters, with who decided it
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-20-done` and pushed

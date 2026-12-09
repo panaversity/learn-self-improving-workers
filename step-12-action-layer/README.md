@@ -126,7 +126,7 @@ Coding agents will write most of the changes to this worker from here on, and a 
 
 ## Practice questions
 
-> 📝 **Practice in the CCDV-F 1.1 style.** Ten scenario questions, written like the exam's: each shows a developer's system at the moment something goes wrong, and says how many answers to choose. Answer on your own, without AI, in about two minutes each, then check all ten against the answers at the end. They were written for this bootcamp, not taken from the exam, and they aren't graded. Record your score in `NOTES.md` ([step 26](../step-26-know-the-exam/) brings the scores together), and for every miss read the section the answer names. A question marked *PCDV-F only* tests a part of the book that CCDV-F doesn't cover; Panaversity's PCDV-F does.
+> 📝 **Practice in the CCDV-F 1.1 style.** Twelve scenario questions, written like the exam's: each shows a developer's system at the moment something goes wrong, and says how many answers to choose. Answer on your own, without AI, in about two minutes each, then check them all against the answers at the end. They were written for this bootcamp, not taken from the exam, and they aren't graded. Record your score in `NOTES.md` ([step 26](../step-26-know-the-exam/) brings the scores together), and for every miss read the section the answer names. A question marked *PCDV-F only* tests a part of the book that CCDV-F doesn't cover; Panaversity's PCDV-F does.
 
 **1.** A purchasing worker's action service checks an `approvals` table before releasing a payment. The worker's own service account can insert rows into that table. What is the weakness, and the fix? *Choose one.*
 
@@ -198,10 +198,24 @@ Coding agents will write most of the changes to this worker from here on, and a 
 - **C.** A single row per case, with a free-text history field that the worker updates as it works.
 - **D.** Append-only: each step a new entry, and each correction a new entry pointing back.
 
+**11.** A manager approved a $14,000 payment on Monday and was removed from the company's approvers on Tuesday. On Wednesday the action layer releases the payment, citing Monday's approval. What should it have done? *Choose one.*
+
+- **A.** Released it, since the approval was valid when it was given and the approval row was made correctly.
+- **B.** Re-checked the approver's current role at the moment of the write, and held it for a new approval.
+- **C.** Asked the worker whether the approval still looked right, given what it knew about the company.
+- **D.** Released it and emailed the removed manager, so that they can object within a day if it was wrong.
+
+**12.** A developer adds a new tool that calls the accounting API directly from the worker's code, skipping the action layer, "just for credit notes". How should the team stop this kind of change? *Choose one.*
+
+- **A.** A line in the contributing guide asking developers to send every write through the action layer.
+- **B.** A prompt rule telling the worker to use only action-layer tools when it changes anything in accounting.
+- **C.** A monthly audit in which a person reads all new tools and removes any that skip the action layer.
+- **D.** A check in CI that fails any code outside the action layer that imports the accounting API client.
+
 ### Answers
 
 <details>
-<summary>Open the answers only after you have answered all ten</summary>
+<summary>Open the answers only after you have answered them all</summary>
 
 **1. B.** Make each approval a row that no token the worker holds can write; a person approves as themselves. (A) the worker can still write a fresh approval for itself whenever it needs one; (C) an audit trail of self-approvals is still self-approval; (D) the worker is exactly who must not be able to approve its own payments. *Domain 7, Deterministic Guardrails and Least Privilege. Read:* [28.4 Least privilege for tools, data and network](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/least-privilege/)
 
@@ -223,6 +237,10 @@ Coding agents will write most of the changes to this worker from here on, and a 
 
 **10. D.** The case record is append-only: where each piece of work stands, and how it got there. (A) transcripts say what the model said, not what changed and who changed it; (B) misses every step between snapshots; (C) the worker can rewrite its own history in that field. *PCDV-F only (Chapter 31, not on CCDV-F). Read:* [31.11 From agent to AI worker](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/from-agent-to-ai-worker/)
 
+**11. B.** Authority is checked at the moment of each write, not when the work began; if the right is gone, the action stops with a recorded reason. (A) is the stale-authority mistake this step tests; (C) the model's view isn't the authority on who may approve; (D) the manager no longer has the authority, and the money would already have moved. *PCDV-F only (Chapter 31, not on CCDV-F). Read:* [Chapter 31 reference: self-improving AI workers, in detail](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/reference/#how-does-one-action-stay-safe)
+
+**12. D.** A boundary holds only if something deterministic enforces it, so the build fails on any change that crosses it. (A) a guide is read once and forgotten, and a coding agent may never read it; (B) the prompt governs the model, not the developer's code; (C) a monthly audit finds the bypass after it has run in production. *Domain 7, Deterministic Guardrails and Least Privilege. Read:* [28.5 Hooks as deterministic enforcement](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/hooks-as-deterministic-enforcement/)
+
 </details>
 
 ## Submission checklist
@@ -239,7 +257,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] Tenant isolation: actions, approvals, outbox rows and case events are per company under forced row-level security, and a manager can't approve for another company
 - [ ] Authority at run time: a demoted manager's approval is refused at the moment of the write
 - [ ] `eval-report.md`, `run.md`, `trace.png` and `portal.png` show one approved action and its case history
-- [ ] **Practice questions:** you answered this step's ten practice questions on your own, without AI, and `NOTES.md` records your score and, for each miss, its domain and the book section you re-read
+- [ ] **Practice questions:** you answered this step's practice questions on your own, without AI, and `NOTES.md` records your score and, for each miss, its domain and the book section you re-read
 - [ ] **[Decisions](../docs/design-calls.md):** the Decisions table in `NOTES.md` has this step's design call, marked Me, with the options you weighed and why, committed before the code that builds it, and every other choice that matters, with who decided it
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-12-done` and pushed

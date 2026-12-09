@@ -125,7 +125,7 @@ Give every failure a named cause from a short list we agree on. Run each high-ri
 
 ## Practice questions
 
-> 📝 **Practice in the CCDV-F 1.1 style.** Ten scenario questions, written like the exam's: each shows a developer's system at the moment something goes wrong, and says how many answers to choose. Answer on your own, without AI, in about two minutes each, then check all ten against the answers at the end. They were written for this bootcamp, not taken from the exam, and they aren't graded. Record your score in `NOTES.md` ([step 26](../step-26-know-the-exam/) brings the scores together), and for every miss read the section the answer names. A question marked *PCDV-F only* tests a part of the book that CCDV-F doesn't cover; Panaversity's PCDV-F does.
+> 📝 **Practice in the CCDV-F 1.1 style.** Fourteen scenario questions, written like the exam's: each shows a developer's system at the moment something goes wrong, and says how many answers to choose. Answer on your own, without AI, in about two minutes each, then check them all against the answers at the end. They were written for this bootcamp, not taken from the exam, and they aren't graded. Record your score in `NOTES.md` ([step 26](../step-26-know-the-exam/) brings the scores together), and for every miss read the section the answer names. A question marked *PCDV-F only* tests a part of the book that CCDV-F doesn't cover; Panaversity's PCDV-F does.
 
 **1.** A tax firm builds a golden set for its return-review worker. To save the senior reviewer's time, the developer runs the current worker on 50 returns and saves its answers as the expected answers. What is wrong with this set? *Choose one.*
 
@@ -197,10 +197,38 @@ Give every failure a named cause from a short list we agree on. Run each high-ri
 - **C.** It runs, because `.claude/settings.local.json` sits higher than the shared file and so its allow rule wins.
 - **D.** It is still blocked: deny rules are checked first, and an allow can't make an exception to a deny.
 
+**11.** A team has tuned its claims worker's prompt against the same golden set for three months. The score rose from 71 to 93 percent, but clients see no fewer errors. What would have shown this sooner? *Choose one.*
+
+- **A.** A larger golden set, built by adding each new case after the prompt that handles it has been tuned.
+- **B.** A second model judge grading the same golden set, so the two judges' scores can be compared each month.
+- **C.** A sealed holdout set of checked cases that no change is ever tuned on, run only to report the score.
+- **D.** Running the golden set every day instead of weekly, so that each drop in the score is seen sooner.
+
+**12.** A team's eval runs each night and posts the score to a chat channel. A prompt change that dropped the score six points was merged and released the same day. What should change? *Choose one.*
+
+- **A.** Post the score to a channel the whole company reads, so a drop gets more attention the next morning.
+- **B.** Ask each developer to run the eval on their laptop before merging, and note the score in the pull request.
+- **C.** Run the eval weekly on production traffic instead, so the score reflects the live work of the worker.
+- **D.** Run the eval in CI on every change, and fail the build whenever the score falls below its set target.
+
+**13.** A client tells a provider: "The worker must be accurate." The developer starts building an eval. What should come first? *Choose one.*
+
+- **A.** Turn the goal into a measure with the client: which decisions, what counts as right, and the target.
+- **B.** Pick the industry's usual accuracy target, such as 95 percent, and measure every answer against it.
+- **C.** Have a model judge rate each answer from one to ten for accuracy, and report the average to the client.
+- **D.** Collect a month of live answers first, and let the client say afterwards which ones look accurate.
+
+**14.** A golden-set case in which the worker once approved a duplicate payment passes after a prompt fix. The developer marks it fixed after one passing run. What should the team require? *Choose one.*
+
+- **A.** A second person to read the passing answer and agree that the fix is right, before it is marked fixed.
+- **B.** Several runs of the case, judged by its pass rate against the target set for high-risk cases like it.
+- **C.** A lower temperature on the worker for every case, so the one passing answer repeats every time.
+- **D.** One more passing run on the next day, to show that the fix holds over time as well as on the first try.
+
 ### Answers
 
 <details>
-<summary>Open the answers only after you have answered all ten</summary>
+<summary>Open the answers only after you have answered them all</summary>
 
 **1. A.** The expert writes each expected answer before any model runs; a set copied from the model can only confirm the model. (B) a set belongs in the repository, versioned with the code it tests; (C) size isn't the flaw; a large set copied from the model is just as circular; (D) real cases, usual and hard, are what a golden set needs. *Domain 4, Evaluation Design. Read:* [24.2 Golden sets, written with the expert](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/golden-sets/)
 
@@ -222,6 +250,14 @@ Give every failure a named cause from a short list we agree on. Run each high-ri
 
 **10. D.** Rules are evaluated deny, then ask, then allow, and the first match wins whatever its specificity, so an allow can't carve an exception out of a deny. Checked against Anthropic's docs in December 2026. (A) specificity doesn't change the deny, ask, allow order; (B) rules don't cancel; the deny matches first; (C) file precedence doesn't let an allow beat a deny. *Domain 3, Claude Code Customization and Extension. Read:* [12.3 Permissions, and plan before you act](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/permissions-and-plan/)
 
+**11. C.** Tuning on one set teaches the worker that set; only cases kept apart from all development show whether it does better on new work. (A) cases added after tuning are tuned on too; (B) a second judge grades the same over-tuned set; (D) running more often measures the same over-tuned set more often. *PCDV-F only (Chapter 31, not on CCDV-F). Read:* [Chapter 31 reference: How do you know it works?](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/reference/#how-do-you-know-it-works)
+
+**12. D.** A regression check belongs in CI, where a drop blocks the merge instead of being reported after the release. (A) a louder report still arrives after the change has shipped; (B) a check people may skip or misreport is not a gate; (C) weekly is later still, and production traffic isn't a fixed set to compare against. *Domain 4, Evaluation Design. Read:* [24.3 Behavioral checks and regression tests in CI](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/checks-and-regression-tests-in-ci/)
+
+**13. A.** A quality goal becomes a measure only once it says which outputs count, what right means and the target, agreed with the person who owns the work. (B) a borrowed target says nothing about which decisions matter to this client; (C) a score from one to ten with no definition of right is not a measure anyone can defend; (D) judging after the fact lets the definition drift to fit the answers. *Domain 4, Evaluation Design. Read:* [24.1 From a quality goal to a measure](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/from-a-quality-goal-to-a-measure/)
+
+**14. B.** The same case can pass once and fail the next time, so a high-risk case is judged by its pass rate over repeated runs. (A) a person agreeing with one answer doesn't show the next answer will be the same; (C) a lower temperature reduces the variation but doesn't remove it, and it changes the worker for every case; (D) two runs are still too few to judge a rate. *Domain 4, Evaluation Design. Read:* [29.1 Tokens, context windows and why output varies](https://agentfactory.panaversity.org/building-ai-workers/model-selection-and-cost/tokens-and-why-output-varies/)
+
 </details>
 
 ## Submission checklist
@@ -238,7 +274,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] The CI workflow runs the eval and fails below your target, and runs a secret scan that fails on any committed key or token
 - [ ] Tenant isolation: each case runs for one company only, and a case that asks about the other company's invoice is refused
 - [ ] `run.md` and `trace.png` show one eval case end to end
-- [ ] **Practice questions:** you answered this step's ten practice questions on your own, without AI, and `NOTES.md` records your score and, for each miss, its domain and the book section you re-read
+- [ ] **Practice questions:** you answered this step's practice questions on your own, without AI, and `NOTES.md` records your score and, for each miss, its domain and the book section you re-read
 - [ ] **[Decisions](../docs/design-calls.md):** the Decisions table in `NOTES.md` has this step's design call, marked Me, with the options you weighed and why, committed before the code that builds it, and every other choice that matters, with who decided it
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-08-done` and pushed

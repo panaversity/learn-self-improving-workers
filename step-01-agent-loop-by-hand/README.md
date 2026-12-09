@@ -120,7 +120,7 @@ Add tests with a fake model client (no API calls) that prove: a tool_result is s
 
 ## Practice questions
 
-> 📝 **Practice in the CCDV-F 1.1 style.** Ten scenario questions, written like the exam's: each shows a developer's system at the moment something goes wrong, and says how many answers to choose. Answer on your own, without AI, in about two minutes each, then check all ten against the answers at the end. They were written for this bootcamp, not taken from the exam, and they aren't graded. Record your score in `NOTES.md` ([step 26](../step-26-know-the-exam/) brings the scores together), and for every miss read the section the answer names. A question marked *PCDV-F only* tests a part of the book that CCDV-F doesn't cover; Panaversity's PCDV-F does.
+> 📝 **Practice in the CCDV-F 1.1 style.** Thirteen scenario questions, written like the exam's: each shows a developer's system at the moment something goes wrong, and says how many answers to choose. Answer on your own, without AI, in about two minutes each, then check them all against the answers at the end. They were written for this bootcamp, not taken from the exam, and they aren't graded. Record your score in `NOTES.md` ([step 26](../step-26-know-the-exam/) brings the scores together), and for every miss read the section the answer names. A question marked *PCDV-F only* tests a part of the book that CCDV-F doesn't cover; Panaversity's PCDV-F does.
 
 **1.** A clinic's intake worker runs its own loop on the Messages API. The loop ends as soon as a response contains a text block. Traces show the model often writes "Let me check the patient's coverage" together with a tool call, and the loop then ends without running the tool. Which change fixes the loop? *Choose one.*
 
@@ -192,10 +192,31 @@ Add tests with a fake model client (no API calls) that prove: a tool_result is s
 - **C.** Remove `search_orders`, so every lookup has to go through `get_order` and the model cannot pick wrongly.
 - **D.** Add an example call to each tool's input schema, and keep the shared one-line description as it is.
 
+**11.** An events company's quoting worker treats any response without a `tool_use` block as its final answer. Some quotes end mid-sentence, and the trace shows the stop reason `max_tokens`. What should the loop do with that stop reason? *Choose one.*
+
+- **A.** Retry the same request unchanged, as a cut-off reply is usually a passing fault on the service's side.
+- **B.** Treat the reply as unfinished: raise the limit or let the model continue, never accept it as final.
+- **C.** Add "keep every quote short" to the system prompt, and accept whatever text arrives as the final answer.
+- **D.** Move to a larger model tier, which finishes its answers more reliably within the same output limit.
+
+**12.** A building-supplies distributor's `match_invoice` tool reports a match when an invoice's amount equals its purchase order's. Last month it passed an invoice for 200 bags of cement when the warehouse had received 120. Which check was missing? *Choose one.*
+
+- **A.** A second model call that reviews each purchase order's amount before the worker can report a match.
+- **B.** A check that the supplier's bank details are the same as on the last payment made to that supplier.
+- **C.** A rule that every invoice above a set amount waits in a queue until a manager has looked at it.
+- **D.** A check that the invoice agrees with the goods received as well, not only with the purchase order.
+
+**13.** A developer's loop saves only the text of each assistant reply into the conversation array, dropping the `tool_use` blocks, then adds the tool results. The next request fails with a 400 error. What is the fix? *Choose one.*
+
+- **A.** Append the assistant's content unchanged, tool_use blocks included, before the matching tool results.
+- **B.** Put the tool results inside the assistant's message, so each result sits next to the text it answers.
+- **C.** Send the tool results as plain text in a new user message, without the ids that refer to earlier calls.
+- **D.** Start a new conversation for each tool call, so no earlier block can conflict with the results sent.
+
 ### Answers
 
 <details>
-<summary>Open the answers only after you have answered all ten</summary>
+<summary>Open the answers only after you have answered them all</summary>
 
 **1. C.** The stop reason says why the model stopped; a response can hold text and tool calls together, and only "wants a tool" means loop again. (A) forces a tool call even when the work is finished, so the loop can never end on its own; (B) relies on the model to follow a rule the API doesn't require, and the loop still reads content instead of the stop reason; (D) throws away content that must go back unchanged, and still decides by content rather than by the stop reason. *Domain 2, Messages API Mechanics. Read:* [21.3 How does my code know why the model stopped?](https://agentfactory.panaversity.org/building-ai-workers/agent-loop-by-hand/one-turn-request-response-and-stop-reason/)
 
@@ -217,6 +238,12 @@ Add tests with a fake model client (no API calls) that prove: a tool_result is s
 
 **10. A.** The model picks a tool from its description, so the description says what it does, when to use it and when not to. (B) a general rule is weaker than guidance attached to the tool the model is choosing; (C) breaks the searches that really need it; (D) an example shows the argument shape, but nothing says which tool fits which request. *Domain 8, Tool Design and Response Shaping. Read:* [21.2 How do I describe a tool to the model?](https://agentfactory.panaversity.org/building-ai-workers/agent-loop-by-hand/a-tool-is-a-name-a-description-and-a-schema/)
 
+**11. B.** `max_tokens` means the reply hit the output limit, so the answer was cut off, not finished. (A) the same request hits the same limit again, and it isn't a fault on the service's side; (C) a shorter-answer instruction doesn't make a cut reply complete, and the cut quote is still accepted; (D) the request sets the limit, not the tier, so a larger model is cut off in the same place. *Domain 2, Messages API Mechanics. Read:* [21.3 How does my code know why the model stopped?](https://agentfactory.panaversity.org/building-ai-workers/agent-loop-by-hand/one-turn-request-response-and-stop-reason/)
+
+**12. D.** A three-way match checks the invoice against the purchase order and against what was actually received; matching only the first two pays for goods that never arrived. (A) the purchase order's amount was right, so reviewing it again finds nothing; (B) guards against changed bank details, a different fraud, not a short delivery; (C) catches only large invoices, and a manager without the receipt would miss this one too. *Domain 8, Tool Design and Response Shaping. Read:* [Lab 21](https://agentfactory.panaversity.org/building-ai-workers/agent-loop-by-hand/lab/)
+
+**13. A.** Each `tool_result` answers a `tool_use` block by its id, in the assistant turn just before it, so the assistant's content goes back unchanged. (B) tool results belong in the next user message, not in the assistant's; (C) plain text loses the link to each call, so the model can't tell which result answers which request; (D) throws away the conversation the model needs, and the API keeps nothing between calls. *Domain 2, Messages API Mechanics. Read:* [21.4 What do I send back after I run a tool?](https://agentfactory.panaversity.org/building-ai-workers/agent-loop-by-hand/running-the-tools-and-sending-back-the-results/)
+
 </details>
 
 ## Submission checklist
@@ -230,7 +257,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] `run.md` records one real triage, with its request ids, and the triage finds at least two of the planted problems
 - [ ] `trace.png` shows the run's printed turns (real traces start in step 2)
 - [ ] NOTES.md says, in your own words, where your loop makes each of its three decisions: which tools run, what is kept, and when to stop
-- [ ] **Practice questions:** you answered this step's ten practice questions on your own, without AI, and `NOTES.md` records your score and, for each miss, its domain and the book section you re-read
+- [ ] **Practice questions:** you answered this step's practice questions on your own, without AI, and `NOTES.md` records your score and, for each miss, its domain and the book section you re-read
 - [ ] **[Decisions](../docs/design-calls.md):** the Decisions table in `NOTES.md` has this step's design call, marked Me, with the options you weighed and why, committed before the code that builds it, and every other choice that matters, with who decided it
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-01-done` and pushed

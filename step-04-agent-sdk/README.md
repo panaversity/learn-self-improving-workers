@@ -117,7 +117,7 @@ Add the acceptance check from my design call. At least, it refuses to hand over 
 
 ## Practice questions
 
-> 📝 **Practice in the CCDV-F 1.1 style.** Ten scenario questions, written like the exam's: each shows a developer's system at the moment something goes wrong, and says how many answers to choose. Answer on your own, without AI, in about two minutes each, then check all ten against the answers at the end. They were written for this bootcamp, not taken from the exam, and they aren't graded. Record your score in `NOTES.md` ([step 26](../step-26-know-the-exam/) brings the scores together), and for every miss read the section the answer names. A question marked *PCDV-F only* tests a part of the book that CCDV-F doesn't cover; Panaversity's PCDV-F does.
+> 📝 **Practice in the CCDV-F 1.1 style.** Thirteen scenario questions, written like the exam's: each shows a developer's system at the moment something goes wrong, and says how many answers to choose. Answer on your own, without AI, in about two minutes each, then check them all against the answers at the end. They were written for this bootcamp, not taken from the exam, and they aren't graded. Record your score in `NOTES.md` ([step 26](../step-26-know-the-exam/) brings the scores together), and for every miss read the section the answer names. A question marked *PCDV-F only* tests a part of the book that CCDV-F doesn't cover; Panaversity's PCDV-F does.
 
 **1.** A bookkeeping firm's worker runs on the Claude Agent SDK. Policy says every call to `post_journal_entry` must first write an audit line. The rule is in the system prompt, and a review found eleven postings with no audit line. What is the most reliable fix? *Choose one.*
 
@@ -189,10 +189,31 @@ Add the acceptance check from my design call. At least, it refuses to hand over 
 - **C.** Asked the model not to include patient names in its answers, so the traces would hold none of them.
 - **D.** Moved to a model that doesn't log prompts, since the model itself decides what each trace records and sends to the vendor.
 
+**11.** A team moved its AP worker from a hand-written loop to an agent SDK. A month later nobody can say whether the old loop's $2 cost cap still applies. What should they have made during the move? *Choose one.*
+
+- **A.** A table that maps each line of the old loop to its new home, and flags any line left with no home.
+- **B.** A copy of the old loop kept running beside the SDK version, so the two can be compared at any time.
+- **C.** A note in the README saying the SDK handles limits, so readers know where to look for each setting.
+- **D.** A test that the SDK version gives the same answers as the old loop on the last week of invoices.
+
+**12.** A developer wants each SDK run's cost, number of turns and the way it ended, for the run record. Which source should they use? *Choose one.*
+
+- **A.** The model's last message, after asking it in the prompt to report its own cost and turns at the end.
+- **B.** The provider's monthly invoice, divided by the number of runs that the worker made in that month.
+- **C.** A count of the lines in the run's log, which grows by about the same amount with each turn of the run.
+- **D.** The SDK's final result message, adding yourself any fact that your SDK leaves out, such as the cost.
+
+**13.** An SDK worker for a travel agency once ran 180 turns on one booking. The developer had assumed the SDK sets a sensible turn limit by default. What should they do? *Choose one.*
+
+- **A.** Tell the model in the system prompt to finish every booking within twenty turns at the most.
+- **B.** Set the SDK's turn and budget limits explicitly, and test that each one really does stop a run.
+- **C.** Keep the defaults and alert the team whenever a run passes one hundred turns, to stop it by hand.
+- **D.** Switch to a faster model, so that a long run of many turns finishes before anyone notices the cost.
+
 ### Answers
 
 <details>
-<summary>Open the answers only after you have answered all ten</summary>
+<summary>Open the answers only after you have answered them all</summary>
 
 **1. D.** A hook runs at a fixed moment in code, so a required action happens every time, not when the model remembers. (A) finds the failures weeks later and enforces nothing at the moment of the call; (B) still leaves a required action to the model's discretion, which is what failed eleven times; (C) records the gap after the posting, instead of making the audit happen first. *Domain 1, Agent SDK Construction and Hooks. Read:* [28.5 Hooks as deterministic enforcement](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/hooks-as-deterministic-enforcement/)
 
@@ -214,6 +235,12 @@ Add the acceptance check from my design call. At least, it refuses to hand over 
 
 **10. B.** Decide where traces go before the first run, and turn the default off until you have agreed what may leave. (A) a pattern misses names it doesn't expect, and the rest of the record still goes to a place nobody chose; (C) the names are in the inputs the trace records, not only in the answers; (D) the SDK's tracing setting decides what is exported, not the model. *Domain 2, Application Boundary and Surface Behavior. Read:* [22.8 Where do traces go?](https://agentfactory.panaversity.org/building-ai-workers/agent-sdks/where-traces-go/)
 
+**11. A.** The map records where every line of your own loop went: an SDK option, a hook, a callback or your own code. A line with no home, such as the cap, then shows. (B) running two versions doubles the cost and still doesn't say where the cap lives; (C) assumes the SDK took over a limit it may not enforce; (D) the same answers on ordinary invoices say nothing about a limit that matters only on a runaway run. *Domain 1, Agent SDK Construction and Hooks. Read:* [22.2 Where did each line of my loop go?](https://agentfactory.panaversity.org/building-ai-workers/agent-sdks/the-map/)
+
+**12. D.** The SDK's last message says how the run ended (its subtype) and often its turns and cost; where an SDK leaves a fact out, you add it, as your own loop did. (A) the model can't see its own cost, so it will guess; (B) an average hides each run, and the invoice arrives a month late; (C) log lines are a poor stand-in and say nothing about cost or how the run ended. *Domain 1, Agent SDK Construction and Hooks. Read:* [22.3 What does an SDK tell me about a run?](https://agentfactory.panaversity.org/building-ai-workers/agent-sdks/one-run-start-to-finish/)
+
+**13. B.** The limits that stop a run are yours: set them yourself and prove each one fires, rather than trusting a default. (A) the model doesn't stop itself for cost, and a prompt is not a limit; (C) a person watching for alerts is slower than a limit in code; (D) a faster model still runs every turn, and every turn still costs money. *Domain 1, Agent SDK Construction and Hooks. Read:* [22.6 What ends a run, and is its answer good enough?](https://agentfactory.panaversity.org/building-ai-workers/agent-sdks/what-counts-as-done/)
+
 </details>
 
 ## Submission checklist
@@ -228,7 +255,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] `propose_ready_to_pay` is denied for any invoice that isn't a full match, and allowed calls wait for your approval
 - [ ] `run.md` and `trace.png` show one run with one approval and one rejection
 - [ ] **Project defence** recorded and linked in NOTES.md (milestone 1)
-- [ ] **Practice questions:** you answered this step's ten practice questions on your own, without AI, and `NOTES.md` records your score and, for each miss, its domain and the book section you re-read
+- [ ] **Practice questions:** you answered this step's practice questions on your own, without AI, and `NOTES.md` records your score and, for each miss, its domain and the book section you re-read
 - [ ] **[Decisions](../docs/design-calls.md):** the Decisions table in `NOTES.md` has this step's design call, marked Me, with the options you weighed and why, committed before the code that builds it, and every other choice that matters, with who decided it
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-04-done` and pushed

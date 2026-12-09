@@ -114,7 +114,7 @@ Run the golden set through the PaymentRun Workflow and compare it with step 10's
 
 ## Practice questions
 
-> 📝 **Practice in the CCDV-F 1.1 style.** Ten scenario questions, written like the exam's: each shows a developer's system at the moment something goes wrong, and says how many answers to choose. Answer on your own, without AI, in about two minutes each, then check all ten against the answers at the end. They were written for this bootcamp, not taken from the exam, and they aren't graded. Record your score in `NOTES.md` ([step 26](../step-26-know-the-exam/) brings the scores together), and for every miss read the section the answer names. A question marked *PCDV-F only* tests a part of the book that CCDV-F doesn't cover; Panaversity's PCDV-F does.
+> 📝 **Practice in the CCDV-F 1.1 style.** Twelve scenario questions, written like the exam's: each shows a developer's system at the moment something goes wrong, and says how many answers to choose. Answer on your own, without AI, in about two minutes each, then check them all against the answers at the end. They were written for this bootcamp, not taken from the exam, and they aren't graded. Record your score in `NOTES.md` ([step 26](../step-26-know-the-exam/) brings the scores together), and for every miss read the section the answer names. A question marked *PCDV-F only* tests a part of the book that CCDV-F doesn't cover; Panaversity's PCDV-F does.
 
 **1.** A lender processes mortgage files in fixed steps: check identity, pull the credit file, compute ratios by formula, and file the result. About one file in twenty has an exception that needs open-ended investigation. Which architecture fits? *Choose one.*
 
@@ -186,10 +186,24 @@ Run the golden set through the PaymentRun Workflow and compare it with step 10's
 - **C.** Let each subagent write directly, but have it retry its write whenever it detects an overwrite.
 - **D.** Give each subagent its own copy of the record, and merge the copies into the case record once a week.
 
+**11.** A grant firm's code asks one model call to draft a proposal, a second call grades it against a rubric, and a failed draft goes back with the grader's notes, for at most three rounds. Which workflow pattern is this? *Choose one.*
+
+- **A.** Routing: code sorts each proposal first, then sends it down one of a fixed set of paths to follow.
+- **B.** Parallel calls: independent pieces of the work run side by side and are then combined at the end.
+- **C.** Check and retry: one call writes, another call judges it, and code holds the round limit and the stop.
+- **D.** An autonomous agent: the model chooses each next step itself, and decides on its own when it is done.
+
+**12.** A payment Workflow hands each exception to an agent with only the invoice text. The agent finds the company by searching for the supplier's name, and once picked the wrong company. What should the handoff carry? *Choose one.*
+
+- **A.** The tenant envelope and the case id, so the agent's tools are scoped to that company from the start.
+- **B.** The supplier's name in bold at the top, so the agent searches for the exact name and not a near match.
+- **C.** A list of all companies that buy from the supplier, so the agent can pick the most likely of them.
+- **D.** A rule in the agent's prompt to ask a person whenever more than one company matches a supplier's name.
+
 ### Answers
 
 <details>
-<summary>Open the answers only after you have answered all ten</summary>
+<summary>Open the answers only after you have answered them all</summary>
 
 **1. A.** Ask, for each step, who decides what happens next; code decides fixed steps, and only open-ended steps need an agent. (B) loops the exceptions through steps that can't resolve them; (C) turns a fixed order into model decisions at every step; (D) hands fixed, auditable steps to a model that may vary them, at higher cost. *Domain 1, Architecture and Runtime Selection. Read:* [27.1 Workflow or agent](https://agentfactory.panaversity.org/building-ai-workers/agent-architecture/workflow-or-agent/)
 
@@ -211,6 +225,10 @@ Run the golden set through the PaymentRun Workflow and compare it with step 10's
 
 **10. B.** A subagent hands back an answer; one writer per record keeps shared state whole. (A) gives up the parallel work instead of fixing who writes; (C) keeps three writers racing on one record; (D) leaves the record wrong for a week, then merges conflicts by hand. *Domain 1, Agent Pattern Diagnosis. Read:* [27.4 What a subagent gets, and what it hands back](https://agentfactory.panaversity.org/building-ai-workers/agent-architecture/what-a-subagent-gets/)
 
+**11. C.** This is the evaluator-optimizer pattern, which the book calls check and retry; code, not the model, holds the stop as a round limit. (A) nothing is sorted into paths; (B) each round depends on the one before, so the calls can't run side by side; (D) code fixes the order and the stop, so the model chooses neither. *Domain 1, Architecture and Runtime Selection. Read:* [27.2 Workflow patterns](https://agentfactory.panaversity.org/building-ai-workers/agent-architecture/workflow-patterns/)
+
+**12. A.** An exception goes over with its tenant envelope (company, user, request id) and its case id, so the agent never has to guess whose work it is. (B) any search by name can match the wrong company; (C) handing over other companies' names widens what the agent can reach; (D) asking helps only when two matches are seen, and the wrong company can be the only match. *Domain 1, Agent Pattern Diagnosis. Read:* [27.4 What a subagent gets, and what it hands back](https://agentfactory.panaversity.org/building-ai-workers/agent-architecture/what-a-subagent-gets/)
+
 </details>
 
 ## Submission checklist
@@ -226,7 +244,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] Tenant isolation: every Workflow run and subagent call carries the tenant envelope, and the cross-tenant suite passes
 - [ ] `run.md` and `trace.png` show one payment run, with the Workflow's steps and the agent's session
 - [ ] **Project defence** recorded and linked in NOTES.md (milestone 3)
-- [ ] **Practice questions:** you answered this step's ten practice questions on your own, without AI, and `NOTES.md` records your score and, for each miss, its domain and the book section you re-read
+- [ ] **Practice questions:** you answered this step's practice questions on your own, without AI, and `NOTES.md` records your score and, for each miss, its domain and the book section you re-read
 - [ ] **[Decisions](../docs/design-calls.md):** the Decisions table in `NOTES.md` has this step's design call, marked Me, with the options you weighed and why, committed before the code that builds it, and every other choice that matters, with who decided it
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-11-done` and pushed

@@ -113,7 +113,7 @@ Run the long golden set three ways: everything in context, context editing, and 
 
 ## Practice questions
 
-> 📝 **Practice in the CCDV-F 1.1 style.** Ten scenario questions, written like the exam's: each shows a developer's system at the moment something goes wrong, and says how many answers to choose. Answer on your own, without AI, in about two minutes each, then check all ten against the answers at the end. They were written for this bootcamp, not taken from the exam, and they aren't graded. Record your score in `NOTES.md` ([step 26](../step-26-know-the-exam/) brings the scores together), and for every miss read the section the answer names. A question marked *PCDV-F only* tests a part of the book that CCDV-F doesn't cover; Panaversity's PCDV-F does.
+> 📝 **Practice in the CCDV-F 1.1 style.** Thirteen scenario questions, written like the exam's: each shows a developer's system at the moment something goes wrong, and says how many answers to choose. Answer on your own, without AI, in about two minutes each, then check them all against the answers at the end. They were written for this bootcamp, not taken from the exam, and they aren't graded. Record your score in `NOTES.md` ([step 26](../step-26-know-the-exam/) brings the scores together), and for every miss read the section the answer names. A question marked *PCDV-F only* tests a part of the book that CCDV-F doesn't cover; Panaversity's PCDV-F does.
 
 **1.** A long-running reconciliation worker follows the rule "never close a period with unmatched items" for the first hour, then closes one anyway. What should the developer check first? *Choose one.*
 
@@ -185,10 +185,31 @@ Run the long golden set three ways: everything in context, context editing, and 
 - **C.** A subagent asked to answer it, so the answer stays inside the subagent's own context.
 - **D.** A side chat with `/btw`, which can read the session but keeps its answers out of it.
 
+**11.** A collections worker's first tool call loads all 2,000 open invoices for a customer, with every field, into the conversation. Its answers get worse as the run goes on. What should the tool do? *Choose one.*
+
+- **A.** Return a short list of ids and totals, with a second tool to fetch one invoice's detail when needed.
+- **B.** Return all the invoices in a compressed format, so the same data takes up fewer tokens in context.
+- **C.** Return the invoices sorted by amount, so the most important ones are near the top of the result.
+- **D.** Return the full list once, then rely on compaction to shorten it after the first few turns have run.
+
+**12.** A three-hour reconciliation run crashed after two hours. On restart, the worker began again at the first account and redid two hours of work. What should it have kept? *Choose one.*
+
+- **A.** The whole conversation, saved after each turn, so the restart can resend it and carry on from there.
+- **B.** A longer timeout for the run, so that a three-hour job always has time to finish in one session.
+- **C.** A note in its memory store of every account it has reconciled, shared across all its companies.
+- **D.** A progress file its code writes as it goes, with each decision made, which it reads on a restart.
+
+**13.** A team must pick between context editing and compaction for long invoice runs. One developer prefers compaction "because summaries sound smarter". How should they decide? *Choose one.*
+
+- **A.** Use both at once on every run, since two strategies together must keep more of the context useful.
+- **B.** Run each on a long golden set and compare accuracy, cost and time, then pick by the numbers.
+- **C.** Pick compaction, since a summary keeps the meaning of every turn while freeing the most space.
+- **D.** Pick context editing, since clearing old tool results never loses what the model needs later.
+
 ### Answers
 
 <details>
-<summary>Open the answers only after you have answered all ten</summary>
+<summary>Open the answers only after you have answered them all</summary>
 
 **1. A.** When a worker stops following a rule, ask first whether the rule was still in the request. (B) models don't tire; the question is what the request contained; (C) guesses at a cause before checking whether the rule was even sent; (D) sampling doesn't explain a rule being followed, then not followed. *Domain 6, Context Management for Long-Running Sessions. Read:* [26.1 Why long sessions drift and bloat](https://agentfactory.panaversity.org/building-ai-workers/context-engineering/why-long-sessions-drift-and-bloat/)
 
@@ -210,6 +231,12 @@ Run the long golden set three ways: everything in context, context editing, and 
 
 **10. D.** A side chat can read the main session but its answers aren't added to it; `/compact` is for summarising history when context fills. Checked against Anthropic's docs in December 2026. (A) compaction shrinks history; the question still joins the main conversation; (B) loses the session context the question depends on; (C) the subagent's result comes back into the main conversation. *Domain 3, Claude Code Operation. Read:* [12.5 Context, sessions and choosing the effort](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/context-sessions-effort/)
 
+**11. A.** Just-in-time retrieval keeps a short reference in context and fetches the detail only for the case in hand. (B) compressed data is still all in context, and harder for the model to read; (C) sorting keeps all 2,000 invoices in context; (D) compaction summarises away detail the worker may need later, and the harm starts before it runs. *Domain 6, Context Management for Long-Running Sessions. Read:* [26.3 Tool-output pruning and context editing](https://agentfactory.panaversity.org/building-ai-workers/context-engineering/tool-output-pruning-and-context-editing/)
+
+**12. D.** A progress file holds the state of the work outside the context window: written as each decision is made, and read on a restart. (A) resending the whole conversation brings back the bloat and cost that slowed the run; (B) a longer timeout doesn't stop crashes; (C) a memory store is for notes across sessions, and sharing it across companies leaks one company's work into another's. *Domain 6, Context Management for Long-Running Sessions. Read:* [26.6 Memory outside the window, scoped per person and company](https://agentfactory.panaversity.org/building-ai-workers/context-engineering/memory-outside-the-window/)
+
+**13. B.** Each strategy trades detail for space differently, so measure both on runs as long as the real work. (A) more strategies don't guarantee better results, and they need measuring too; (C) a summary loses detail, and how much that matters is measured, not assumed; (D) a cleared result can hold something needed later, which is also why it is measured. *Domain 6, Context Management for Long-Running Sessions. Read:* [26.2 Reading context use in a trace](https://agentfactory.panaversity.org/building-ai-workers/context-engineering/reading-context-use-in-a-trace/)
+
 </details>
 
 ## Submission checklist
@@ -223,7 +250,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] A restarted month-end job reads its progress file and decides no invoice twice
 - [ ] Tenant isolation: progress files are per company and per job, and a job for one company can't read another's progress file
 - [ ] `run.md` and `trace.png` show one month-end job
-- [ ] **Practice questions:** you answered this step's ten practice questions on your own, without AI, and `NOTES.md` records your score and, for each miss, its domain and the book section you re-read
+- [ ] **Practice questions:** you answered this step's practice questions on your own, without AI, and `NOTES.md` records your score and, for each miss, its domain and the book section you re-read
 - [ ] **[Decisions](../docs/design-calls.md):** the Decisions table in `NOTES.md` has this step's design call, marked Me, with the options you weighed and why, committed before the code that builds it, and every other choice that matters, with who decided it
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-10-done` and pushed

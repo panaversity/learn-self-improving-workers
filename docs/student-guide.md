@@ -12,7 +12,7 @@ You don't need to read this whole guide now. Do these five things, and come back
 4. **Before each class, do its reading.** It is listed at the end of the class before it. If you are short of time, read the lesson marked **If you read only one** first.
 5. **When you are stuck,** follow the steps in [If you get stuck or fall behind](#if-you-get-stuck-or-fall-behind): ask Claude in your thread, then your study buddy, then the instructor.
 
-**Every class, in one line:** read at home, then in class write your design call and commit it, plan the step with Claude, build it, run the worker and read its trace, let a classmate try to break it, and commit and push before you leave. At home, finish the step, save the run evidence, answer the ten practice questions without AI, and write your reflection in `NOTES.md`.
+**Every class, in one line:** read at home, then in class write your design call and commit it, plan the step with Claude, build it, run the worker and read its trace, let a classmate try to break it, and commit and push before you leave. At home, finish the step, save the run evidence, answer the practice questions without AI, and write your reflection in `NOTES.md`.
 
 **Contents**
 
@@ -97,7 +97,7 @@ Build with AI. Think independently of AI. Deliver measurable value through AI. T
 
 Many developer courses teach you to get code out of an AI. This bootcamp teaches you to **direct, check and govern** an AI Worker: give every run a budget, read what it really did from its trace, measure it against a golden set, gate every action on money behind an approval, and let it learn only lessons that passed a test. That is the skill clients pay a Forward Deployed Engineer for, and it is exactly what the exam's scenarios test.
 
-The exam practice is still extensive. Every step from 1 to 25 ends with **ten scenario-based multiple-choice questions** in the CCDV-F 1.1 style, 250 in all, each with an explanation of why every wrong choice is wrong. Class 20 adds the exam's blueprint mapped to your own work, revision by objective, and the bootcamp's two full 70-question mocks. You prepare for the exam by building the worker, and the questions show you whether you can explain what you built.
+The exam practice is still extensive. Every step from 1 to 25 ends with **10 to 14 scenario-based multiple-choice questions** in the CCDV-F 1.1 style, 306 in all, each with an explanation of why every wrong choice is wrong. Class 20 adds the exam's blueprint mapped to your own work, revision by objective, and the bootcamp's two full 70-question mocks. You prepare for the exam by building the worker, and the questions show you whether you can explain what you built.
 
 **Which exam?** Anthropic's **CCDV-F** (Claude Certified Developer: Foundations) tests what Part I and Part II teach together, so this is the bootcamp you finish before you book it. Panaversity's **PCDV-F** mirrors it. If you did Part I's exam steps, class 20 starts from that work. The practice questions and mocks were written by Claude and checked against the book; an exam expert hasn't reviewed them yet.
 
@@ -156,7 +156,7 @@ A bootcamp is a hands-on training program in which you learn a practical skill b
 
 This bootcamp, **Build and Sell Self Improving AI Workers**, teaches you to build an **AI Worker**: a program that does a real job for many companies, runs on its own schedule, learns from its own work, and adopts a change only when evidence shows it helps without breaking safety, policy or quality. A week with no lesson worth keeping is a success too: refusing a bad lesson is the gate working. Then it teaches you to sell the work the worker does, not the software. Here is how it works:
 
-- **Steps, not lectures.** It has 29 steps: Step 00 (a readiness check), steps 1 to 25 (the build, ending in a capstone) and steps 26 to 28 (exam preparation). Each step is one folder in the bootcamp's GitHub repository, with what to read, what to build, the prompts to give Claude, ten practice questions and a submission checklist.
+- **Steps, not lectures.** It has 29 steps: Step 00 (a readiness check), steps 1 to 25 (the build, ending in a capstone) and steps 26 to 28 (exam preparation). Each step is one folder in the bootcamp's GitHub repository, with what to read, what to build, the prompts to give Claude, 10 to 14 practice questions and a submission checklist.
 - **One worker that grows.** Every step from 1 to 24 adds to the same worker: it starts as a loop of a few dozen lines, gets stops and traces, uses your own Part I MCP server as its hands, moves to Claude Managed Agents, serves many companies, is measured, governed and released to production, learns from its own mistakes under a test and an approval, and ends as a service Stockroom sells by the invoice closed.
 - **A client to work for.** Every step is a job for Stockroom, the made-up startup from Part I, and you are still its Forward Deployed Engineer (FDE).
 - **Your own copy.** You make your own copy of the bootcamp on GitHub, called a *fork*, and commit your code to it. There is no starter or solution code: you write every line with Claude. The fork becomes a portfolio you can show clients and employers.
@@ -240,13 +240,13 @@ Your work stays in your own fork. Never open a pull request to the bootcamp's re
 - **Peer check: try to break a classmate's worker.** You swap seats: read your classmate's trace and `run.md`, try a run for another company, try an action that should need approval, and read their diff. Tell them what you found before they commit.
 - **The class works through a few practice questions together.** The instructor picks homework questions that students find hard and explains the deciding clue in each.
 - **Every class ends with a commit.** Nobody leaves until the work done in class is checked, committed and pushed in GitHub Desktop. Each finished step is tagged `step-NN-done`.
-- **The rest is done at home:** what the class didn't finish, the run evidence, the step's ten practice questions without AI, the reflection in `NOTES.md`, and the reading for the next class.
+- **The rest is done at home:** what the class didn't finish, the run evidence, the step's practice questions without AI, the reflection in `NOTES.md`, and the reading for the next class.
 - **Help fades as your skill grows.** In classes 1 to 3 the instructor runs the first prompt of each step and reviews the plan with you on the projector. In classes 4 to 9 you run the prompts and the instructor reviews your plans. In classes 10 to 18 you challenge and adapt the prompts, and in classes 19 and 20 you work on your own, from a brief.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/class-rhythm-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="../assets/class-rhythm-light.png">
-  <img src="../assets/class-rhythm-light.png" alt="One class: read the Learn first lessons at home; in class, write your design call and commit it, plan the step with Claude, build it, run the worker and read its trace, and let a classmate try to break it; nobody leaves until the work is committed and pushed; after class, finish the step, save the run evidence, answer ten practice questions without AI and write the reflection. The instructor's help fades: shown prompts in classes 1 to 3, your own runs in 4 to 9, adapted prompts in 10 to 18, on your own in 19 and 20." width="100%">
+  <img src="../assets/class-rhythm-light.png" alt="One class: read the Learn first lessons at home; in class, write your design call and commit it, plan the step with Claude, build it, run the worker and read its trace, and let a classmate try to break it; nobody leaves until the work is committed and pushed; after class, finish the step, save the run evidence, answer the practice questions without AI and write the reflection. The instructor's help fades: shown prompts in classes 1 to 3, your own runs in 4 to 9, adapted prompts in 10 to 18, on your own in 19 and 20." width="100%">
 </picture>
 
 **Work in each class.** The class length is left open, but the total work is not. These are the bootcamp's own estimates for a learner who finished Part I, working with Claude Code, including the reading, in class and at home together. Nobody has measured them in class yet, so record your own hours in `NOTES.md`.
@@ -305,9 +305,9 @@ Most classes take the **normal track**: the 20 classes in this guide. If you alr
 **The rules that keep it honest:**
 
 - **Same gates.** A fast-track step is graded exactly like a normal one, with the three gates, the defences and the automatic-fail list.
-- **The 80 percent rule.** After each step, answer its ten practice questions without AI. Each step needs 8 of 10 or better; if you score lower, read the lessons your misses point to before the next fast class.
+- **The 80 percent rule.** After each step, answer its practice questions without AI. Each step needs 80 percent or better; if you score lower, read the lessons your misses point to before the next fast class.
 - **Nothing moves on unpushed.** A fast class starts only from your last step tagged and pushed, with its tests passing.
-- **Moving back is normal.** If a step is returned incomplete, or two steps score below 8 on their practice questions, you move to the normal track at the next milestone. Nothing is lost: your steps and grades stay, and you join the class that comes next.
+- **Moving back is normal.** If a step is returned incomplete, or two steps score below 80 percent on their practice questions, you move to the normal track at the next milestone. Nothing is lost: your steps and grades stay, and you join the class that comes next.
 
 The catch-up sessions after each milestone are open to you too.
 
@@ -421,7 +421,7 @@ The bootcamp's two mocks spread their 70 questions over the CCDV-F 1.1 guide's e
 | 7. Security and Safety | 6 |
 | 8. Tools and MCP | 7 |
 
-**Every step has ten practice questions: do them at home.** Steps 1 to 25 each end with ten scenario questions in this style, 250 in all. After finishing a step's build, answer all ten on your own, without AI, in about two minutes each. Then open the answers at the end of the section. Each answer says why every wrong choice is wrong, which domain and objective it tests, and which book lesson to re-read for a miss. Record your score, and the domain and book section of each miss, in `NOTES.md`: the grader checks that record, never the score itself, and class 20 gathers them by domain.
+**Every step has practice questions: do them at home.** Steps 1 to 25 each end with 10 to 14 scenario questions in this style, 306 in all. After finishing a step's build, answer them all on your own, without AI, in about two minutes each. Then open the answers at the end of the section. Each answer says why every wrong choice is wrong, which domain and objective it tests, and which book lesson to re-read for a miss. Record your score, and the domain and book section of each miss, in `NOTES.md`: the grader checks that record, never the score itself, and class 20 gathers them by domain.
 
 **In class,** the instructor works through a few of the harder homework questions with the class, and you argue them out in pairs before the answer is shown. The timed sittings come in class 20: the book's Connector sample exam (unless you met its gate in Part I), then the bootcamp's two 70-question mocks, Mock A and Mock B, and a readiness gate before you book.
 
@@ -471,7 +471,7 @@ Every class uses Claude Pro (Claude Code in your project) and API credit, or the
 | Claude writes the match rule for you | You asked before writing your own design call | Close the thread, write your options and choice in `NOTES.md`, commit, then ask Claude to challenge it |
 | Push is rejected because the fork is behind | The bootcamp was updated since you cloned | **Sync fork** on GitHub, then **Fetch origin** and **Pull origin**, then push |
 
-**At home:** Step 00's remaining checks and their reading, `NOTES.md`, tagged `step-00-done`; finish step 01, write `run.md` from one real run and save `trace.png`, then commit, tag `step-01-done` and push; the optional OpenAI port if you want it; the ten practice questions without AI, with your score in `NOTES.md`; the three reflection lines; the reading for class 2.
+**At home:** Step 00's remaining checks and their reading, `NOTES.md`, tagged `step-00-done`; finish step 01, write `run.md` from one real run and save `trace.png`, then commit, tag `step-01-done` and push; the optional OpenAI port if you want it; the practice questions without AI, with your score in `NOTES.md`; the three reflection lines; the reading for class 2.
 
 **Claude plan:** Claude Pro or higher, for Claude Code in a Claude project, plus API credit in your Console workspace for the worker's own calls; set the monthly spending limit before step 1. **Free route:** OpenCode (or Codex on ChatGPT's free plan) instead of Claude Code, and the worker on a free AI API that supports tool calling, through Cloudflare AI Gateway, as the Quratulain Zero-Cost AI Workflow describes; write the provider's daily limit in `NOTES.md` in place of a spending limit.
 

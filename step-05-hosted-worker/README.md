@@ -114,7 +114,7 @@ Add a test session that asks the worker to fetch a page from a host not on the a
 
 ## Practice questions
 
-> 📝 **Practice in the CCDV-F 1.1 style.** Ten scenario questions, written like the exam's: each shows a developer's system at the moment something goes wrong, and says how many answers to choose. Answer on your own, without AI, in about two minutes each, then check all ten against the answers at the end. They were written for this bootcamp, not taken from the exam, and they aren't graded. Record your score in `NOTES.md` ([step 26](../step-26-know-the-exam/) brings the scores together), and for every miss read the section the answer names. A question marked *PCDV-F only* tests a part of the book that CCDV-F doesn't cover; Panaversity's PCDV-F does.
+> 📝 **Practice in the CCDV-F 1.1 style.** Thirteen scenario questions, written like the exam's: each shows a developer's system at the moment something goes wrong, and says how many answers to choose. Answer on your own, without AI, in about two minutes each, then check them all against the answers at the end. They were written for this bootcamp, not taken from the exam, and they aren't graded. Record your score in `NOTES.md` ([step 26](../step-26-know-the-exam/) brings the scores together), and for every miss read the section the answer names. A question marked *PCDV-F only* tests a part of the book that CCDV-F doesn't cover; Panaversity's PCDV-F does.
 
 **1.** A small insurer wants its claims worker to run unattended for an hour at a time, in a sandbox, keeping its history if the office's connection drops, without the team running servers of its own. Its tools are all reachable over the internet. Which runtime fits best? *Choose one.*
 
@@ -186,10 +186,31 @@ Add a test session that asks the worker to fetch a page from a host not on the a
 - **C.** As a custom tool the team's application carries out, so every call passes the action service.
 - **D.** As a skill whose instructions tell the worker to check approvals before marking invoices ready.
 
+**11.** A team moves its worker from an SDK on a laptop to a hosted runtime. They plan to drop their approval checks and evals, "because the platform runs it now". What stays theirs? *Choose one.*
+
+- **A.** Nothing that matters for safety, since the platform's sandbox now limits whatever the worker does.
+- **B.** The decisions: whom each run acts for, its tools, what needs approval, and checking the work.
+- **C.** Only the prompt, since the platform takes over tools, permissions, budgets and the record of work.
+- **D.** Only the instructions and the budget, since the platform enforces permissions and checks results.
+
+**12.** A team keeps its hosted agent's definition in a file, but each developer applies changes from their own laptop without seeing what will change. One apply quietly removed a tool. What practice prevents this? *Choose one.*
+
+- **A.** Let only the team lead apply changes, from the console, after reading the file in the repository.
+- **B.** Apply every change twice, once in the morning and once at night, so a bad change is quickly undone.
+- **C.** Copy the definition into the console by hand, field by field, so each value is checked as it is typed.
+- **D.** Plan first to preview the difference, review it, then apply from CI and commit the updated lock file.
+
+**13.** A developer's code creates a new agent and a new environment for every invoice it processes, then starts a session. The platform's list of agents now runs to thousands. What is the right shape? *Choose one.*
+
+- **A.** One agent, environment and session per company, kept open all month so that it can hold every invoice.
+- **B.** A new agent per invoice, but one shared environment, since the environment is the costly part to make.
+- **C.** One agent and one environment, made once and shared by every run, with a new session for each run of work.
+- **D.** One session for all companies, with each invoice sent as a new message so the history stays complete.
+
 ### Answers
 
 <details>
-<summary>Open the answers only after you have answered all ten</summary>
+<summary>Open the answers only after you have answered them all</summary>
 
 **1. C.** Choose where a worker runs from what its work needs: here a sandbox, durable sessions and no servers to run point to a managed runtime. (A) an hour-long run doesn't fit a short-lived function, and the team keeps every limit by hand; (B) ties hour-long runs to one laptop that may sleep, with no sandbox and no durable history; (D) works, but it is a server the team must run, patch and watch, which the insurer wants to avoid. *Domain 1, Architecture and Runtime Selection. Read:* [23.17 Which extras are worth their cost, and where should the worker run?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/patterns-and-when-to-host-it-yourself/)
 
@@ -211,6 +232,12 @@ Add a test session that asks the worker to fetch a page from a host not on the a
 
 **10. C.** In a managed runtime, a custom tool runs in your own application, so a governed action passes your checks before it happens. (A) puts the key in the sandbox and skips the service that checks approvals; (B) hands the effect to a tool the team doesn't control or audit; (D) a skill is guidance; nothing enforces the check. *Domain 8, Capability Mechanism Selection. Read:* [22.4 Which tools can the worker see, and where does each call run?](https://agentfactory.panaversity.org/building-ai-workers/agent-sdks/tools-and-where-each-call-runs/)
 
+**11. B.** Hosting moves the machinery (the loop, the sandbox, the sessions), not the product's decisions. (A) a sandbox limits where code runs, not whether an action is right or approved; (C) tools, permissions and the record of work stay the team's to choose; (D) the platform enforces the policy you set, but choosing it and checking the results stay yours. *Domain 1, Architecture and Runtime Selection. Read:* [23.1 What moves when the worker leaves my laptop?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/the-worker-leaves-the-laptop/)
+
+**12. D.** A plan shows what an apply would change before it happens, and the lock file records which version of each resource is live. (A) one person in the console still makes unreviewed changes that no file records; (B) applying more often doesn't show what a change does; (C) copying by hand adds typos and leaves no record. *Domain 2, Configuration and SDLC Integration. Read:* [23.4 How do I change the worker so that every change is reviewed?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/resources-as-code/)
+
+**13. C.** The agent and the environment are made once and reused; a session is one run, and its events are what happened in it. (A) a month-long session mixes many runs and grows without end; (B) the agent is a definition too, and shouldn't be remade for each invoice; (D) one session for all companies breaks the rule of one person and one company per session. *Domain 1, Architecture and Runtime Selection. Read:* [23.2 What is a hosted worker made of?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/four-resources/)
+
 </details>
 
 ## Submission checklist
@@ -224,7 +251,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] Every session has a budget, and the sandbox allows exactly one host
 - [ ] `run.md` and `trace.png` show a finished session, and NOTES.md explains a budget stop from its events
 - [ ] NOTES.md lists the agent and environment ids for this step
-- [ ] **Practice questions:** you answered this step's ten practice questions on your own, without AI, and `NOTES.md` records your score and, for each miss, its domain and the book section you re-read
+- [ ] **Practice questions:** you answered this step's practice questions on your own, without AI, and `NOTES.md` records your score and, for each miss, its domain and the book section you re-read
 - [ ] **[Decisions](../docs/design-calls.md):** the Decisions table in `NOTES.md` has this step's design call, marked Me, with the options you weighed and why, committed before the code that builds it, and every other choice that matters, with who decided it
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-05-done` and pushed

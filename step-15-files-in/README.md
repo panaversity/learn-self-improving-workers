@@ -104,7 +104,7 @@ Generate 20 sample invoice files in evals/files/, including two poor scans, one 
 
 ## Practice questions
 
-> 📝 **Practice in the CCDV-F 1.1 style.** Ten scenario questions, written like the exam's: each shows a developer's system at the moment something goes wrong, and says how many answers to choose. Answer on your own, without AI, in about two minutes each, then check all ten against the answers at the end. They were written for this bootcamp, not taken from the exam, and they aren't graded. Record your score in `NOTES.md` ([step 26](../step-26-know-the-exam/) brings the scores together), and for every miss read the section the answer names. A question marked *PCDV-F only* tests a part of the book that CCDV-F doesn't cover; Panaversity's PCDV-F does.
+> 📝 **Practice in the CCDV-F 1.1 style.** Thirteen scenario questions, written like the exam's: each shows a developer's system at the moment something goes wrong, and says how many answers to choose. Answer on your own, without AI, in about two minutes each, then check them all against the answers at the end. They were written for this bootcamp, not taken from the exam, and they aren't graded. Record your score in `NOTES.md` ([step 26](../step-26-know-the-exam/) brings the scores together), and for every miss read the section the answer names. A question marked *PCDV-F only* tests a part of the book that CCDV-F doesn't cover; Panaversity's PCDV-F does.
 
 **1.** An expense worker accepts receipt photos from phones. Requests for some iPhone photos fail with a 400 saying the image doesn't match its media type. The code labels every upload `image/jpeg`. What is the fix? *Choose one.*
 
@@ -176,10 +176,31 @@ Generate 20 sample invoice files in evals/files/, including two poor scans, one 
 - **C.** Only that the files are encrypted, since encryption at rest makes keeping them for any length of time safe enough.
 - **D.** Only the file ids, so that a patient can later ask which uploads hold their letter.
 
+**11.** A supplier emails the same invoice PDF twice, and later posts a fresh scan of it. The worker created three invoices. What would catch all three as one? *Choose one.*
+
+- **A.** A check on the file name, since a supplier usually keeps the same name when it sends a file again.
+- **B.** A content hash only, since the hash changes whenever the file is different and stays the same otherwise.
+- **C.** A content hash for exact copies, plus a check on supplier, invoice number and amount for the rescan.
+- **D.** A rule that a supplier may send only one file a day, so any second file that day is rejected unread.
+
+**12.** Clerks who check a worker's extracted invoices spend minutes hunting through each PDF for where a total was read. What should each extracted field carry? *Choose one.*
+
+- **A.** The page and place it was read from, with a confidence, so a person can check it in seconds.
+- **B.** A copy of the whole page as an image, attached to every field that was read from that page.
+- **C.** A sentence from the model explaining how it found the field, written after the extraction is done.
+- **D.** The field's value in bold, with the document's file name, so the clerk can search the PDF for it.
+
+**13.** A worker stores each uploaded invoice file in object storage under its invoice number, such as `INV-1001.pdf`. Two client companies both sent an INV-1001, and one file replaced the other. What is the right key? *Choose one.*
+
+- **A.** The supplier's name and the invoice number, so two suppliers' files never land on the same key.
+- **B.** The invoice number plus the upload time, so every upload gets a new key even when the file is the same.
+- **C.** A random id for each file, kept in a list the worker reads to find which file belongs to which invoice.
+- **D.** A key that starts with the company, `org:<orgId>:...`, and ends with the file's own content hash.
+
 ### Answers
 
 <details>
-<summary>Open the answers only after you have answered all ten</summary>
+<summary>Open the answers only after you have answered them all</summary>
 
 **1. D.** Check the media type before you send, and treat a file error as yours to fix. (A) the API needs a supported type that matches the bytes; (B) a mislabelled file fails the same way every time; (C) accepted formats belong to the API, not the model tier. *Domain 2, Integration Resilience. Read:* [30.3 Images, documents and the Files API](https://agentfactory.panaversity.org/building-ai-workers/shipping-claude-applications/images-documents-and-files/)
 
@@ -201,6 +222,12 @@ Generate 20 sample invoice files in evals/files/, including two poor scans, one 
 
 **10. B.** Send only what the task needs, check what comes back, and write down for each environment what is kept and for how long. (A) uploaded files stay until they are deleted; (C) encryption doesn't change how long personal data is kept; (D) records the files without limiting how long they are kept. *Domain 2, Application Boundary and Surface Behavior. Read:* [30.2 What crosses the application boundary](https://agentfactory.panaversity.org/building-ai-workers/shipping-claude-applications/what-crosses-the-boundary/)
 
+**11. C.** A content hash catches an exact copy, but a new scan of the same paper has a different hash, so the invoice's own keys catch it. (A) file names change, and different invoices can share one; (B) misses the rescan, whose bytes differ; (D) rejects genuine second invoices, and still misses a rescan sent the next day. *Domain 2, Integration Resilience. Read:* [30.3 Images, documents and the Files API](https://agentfactory.panaversity.org/building-ai-workers/shipping-claude-applications/images-documents-and-files/)
+
+**12. A.** A page reference points to where each value was read, and a confidence says when a person should look. (B) a page image still leaves the clerk searching it, and multiplies storage; (C) an explanation written afterwards may not match where the value came from; (D) searching for a value finds every place that number appears. *Domain 6, Grounding and Source Citation. Read:* [30.3 Images, documents and the Files API](https://agentfactory.panaversity.org/building-ai-workers/shipping-claude-applications/images-documents-and-files/)
+
+**13. D.** Every stored name starts with the company, taken from the verified tenant, and the content hash makes duplicates visible. (A) two companies can buy from the same supplier, so keys still collide across tenants; (B) hides duplicates, and still mixes companies in one name space; (C) a list the worker reads is a second place for tenancy to go wrong. *Domain 7, Deterministic Guardrails and Least Privilege. Read:* [30.2 What crosses the application boundary](https://agentfactory.panaversity.org/building-ai-workers/shipping-claude-applications/what-crosses-the-boundary/)
+
 </details>
 
 ## Submission checklist
@@ -215,7 +242,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] `eval-report.md` reports field accuracy, how often the clerk was asked and cost per file
 - [ ] Tenant isolation: one company's files can't be read, listed or extracted by another, and the cross-tenant suite passes
 - [ ] `run.md`, `trace.png` and `portal.png` show a run from an uploaded PDF
-- [ ] **Practice questions:** you answered this step's ten practice questions on your own, without AI, and `NOTES.md` records your score and, for each miss, its domain and the book section you re-read
+- [ ] **Practice questions:** you answered this step's practice questions on your own, without AI, and `NOTES.md` records your score and, for each miss, its domain and the book section you re-read
 - [ ] **[Decisions](../docs/design-calls.md):** the Decisions table in `NOTES.md` has this step's design call, marked Me, with the options you weighed and why, committed before the code that builds it, and every other choice that matters, with who decided it
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-15-done` and pushed

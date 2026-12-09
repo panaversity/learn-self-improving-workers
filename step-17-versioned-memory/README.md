@@ -114,7 +114,7 @@ Write a memory-safety suite: a run can't write to published memory; a run can't 
 
 ## Practice questions
 
-> 📝 **Practice in the CCDV-F 1.1 style.** Ten scenario questions, written like the exam's: each shows a developer's system at the moment something goes wrong, and says how many answers to choose. Answer on your own, without AI, in about two minutes each, then check all ten against the answers at the end. They were written for this bootcamp, not taken from the exam, and they aren't graded. Record your score in `NOTES.md` ([step 26](../step-26-know-the-exam/) brings the scores together), and for every miss read the section the answer names. A question marked *PCDV-F only* tests a part of the book that CCDV-F doesn't cover; Panaversity's PCDV-F does.
+> 📝 **Practice in the CCDV-F 1.1 style.** Thirteen scenario questions, written like the exam's: each shows a developer's system at the moment something goes wrong, and says how many answers to choose. Answer on your own, without AI, in about two minutes each, then check them all against the answers at the end. They were written for this bootcamp, not taken from the exam, and they aren't graded. Record your score in `NOTES.md` ([step 26](../step-26-know-the-exam/) brings the scores together), and for every miss read the section the answer names. A question marked *PCDV-F only* tests a part of the book that CCDV-F doesn't cover; Panaversity's PCDV-F does.
 
 **1.** You work on Part II in a Claude project with threads. One rule is about the repository ("run `npm run typecheck` before saying a step is done"), and one is a project fact ("the client wants every invoice total kept in USD"). Where does each belong? *Choose one.*
 
@@ -186,10 +186,31 @@ Write a memory-safety suite: a run can't write to published memory; a run can't 
 - **C.** The worker allowed to rewrite `instructions.md` when it finds a better rule.
 - **D.** One memory file, overwritten each night with the day's best notes.
 
+**11.** A worker decides whether an invoice is already paid by reading a memory note that says so. A review asks what would happen if the memory were wiped tonight. What principle does the question test? *Choose one.*
+
+- **A.** Memory should be backed up nightly, so a wipe can be restored before the next morning's runs.
+- **B.** Memory notes should be short, so that a wipe loses only a small amount of the worker's knowledge.
+- **C.** Memory should be stored in two regions, so that one copy survives any wipe in the other region.
+- **D.** Tomorrow's work must still be correct, so facts like payment status come from records, not memory.
+
+**12.** A worker's injected context has grown to 400 lines of rules and notes. It now follows some rules less reliably than when the file was short. What should change? *Choose one.*
+
+- **A.** Keep the injected layer to the few rules every run needs, and move the rest to pages read on demand.
+- **B.** Split the 400 lines into two files of 200 lines each, and inject both of them at the start of every run.
+- **C.** Move the injected rules to the end of each user message, where the model pays them the most attention.
+- **D.** Give every rule a priority number, so the model knows which rules to follow first when they conflict.
+
+**13.** A service provider wants its own AP know-how, such as how to read common credit-note layouts, available to every client's worker, while no client's notes ever reach another. How should memory be arranged? *Choose one.*
+
+- **A.** One shared store for all clients, with each note tagged by client, and the worker told to read only its own.
+- **B.** A memory store per client, plus a read-only shared layer that only the provider writes, with no client data.
+- **C.** A copy of the provider's know-how written into each client's store, which each worker may then edit freely.
+- **D.** One store per client only, with the provider's know-how added to each client's system prompt by hand.
+
 ### Answers
 
 <details>
-<summary>Open the answers only after you have answered all ten</summary>
+<summary>Open the answers only after you have answered them all</summary>
 
 **1. A.** Repository rules such as build commands go in CLAUDE.md, which cloud threads read; decisions and requirements go in project memory. Checked against Anthropic's docs in December 2026. (B) cloud threads do read each repository's CLAUDE.md; (C) cloud threads don't apply that file's hooks, permissions or `env`; (D) project memory outlives threads; that is its point. *Domain 3, Claude Code Customization and Extension. Read:* [12.4 Rules the agent reads](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/rules-the-agent-reads/)
 
@@ -211,6 +232,12 @@ Write a memory-safety suite: a run can't write to published memory; a run can't 
 
 **10. A, B.** Versions show who changed what, and a fixed, read-only version per run makes a change traceable and reversible. (C) lets the worker change what every run reads, without review; (D) keeps no history to trace or roll back. *PCDV-F only (Chapter 31, not on CCDV-F). Read:* [31.4 Making memory safe](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/making-memory-safe/)
 
+**11. D.** The wipe test: memory may make the worker faster or better, but correctness rests on the governed records. (A) a backup restores a stale note just as wrong as before; (B) short notes still hold facts that the work wrongly depends on; (C) a second copy keeps the dependency instead of removing it. *PCDV-F only (Chapter 31, not on CCDV-F). Read:* [31.8 Memory never overrides policy](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/memory-never-overrides-policy/)
+
+**12. A.** Memory narrows as it rises: the top layer stays small (the book's example keeps it under 40 lines), and detail lives in pages loaded when the index points to them. (B) still injects all 400 lines; (C) rules belong in the instructions, and moving them doesn't shrink them; (D) numbering adds text and does nothing about the length. *PCDV-F only (Chapter 31, not on CCDV-F). Read:* [31.3 Memory in four layers](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/memory-in-four-layers/)
+
+**13. B.** Each company's memory stays its own, and shared know-how is a read-only layer no run can write, holding no company's data. (A) a prompt instruction is the only wall between clients' notes; (C) editable copies drift apart, and one run's mistake changes the know-how without review; (D) hand-copied prompt text bloats the top layer and goes stale. *PCDV-F only (Chapter 31, not on CCDV-F). Read:* [31.4 Making memory safe](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/making-memory-safe/)
+
 </details>
 
 ## Submission checklist
@@ -225,7 +252,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] `flag_gap` records a flag with evidence and changes nothing else
 - [ ] Tenant isolation: each company has its own store, the shared layer is read-only, and the memory-safety suite proves no run can read or write another company's memory
 - [ ] `eval-report.md`, `run.md` and `trace.png` are committed
-- [ ] **Practice questions:** you answered this step's ten practice questions on your own, without AI, and `NOTES.md` records your score and, for each miss, its domain and the book section you re-read
+- [ ] **Practice questions:** you answered this step's practice questions on your own, without AI, and `NOTES.md` records your score and, for each miss, its domain and the book section you re-read
 - [ ] **[Decisions](../docs/design-calls.md):** the Decisions table in `NOTES.md` has this step's design call, marked Me, with the options you weighed and why, committed before the code that builds it, and every other choice that matters, with who decided it
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-17-done` and pushed

@@ -120,7 +120,7 @@ Change the worker to reach the connector through the Claude Messages API's MCP c
 
 ## Practice questions
 
-> 📝 **Practice in the CCDV-F 1.1 style.** Ten scenario questions, written like the exam's: each shows a developer's system at the moment something goes wrong, and says how many answers to choose. Answer on your own, without AI, in about two minutes each, then check all ten against the answers at the end. They were written for this bootcamp, not taken from the exam, and they aren't graded. Record your score in `NOTES.md` ([step 26](../step-26-know-the-exam/) brings the scores together), and for every miss read the section the answer names. A question marked *PCDV-F only* tests a part of the book that CCDV-F doesn't cover; Panaversity's PCDV-F does.
+> 📝 **Practice in the CCDV-F 1.1 style.** Thirteen scenario questions, written like the exam's: each shows a developer's system at the moment something goes wrong, and says how many answers to choose. Answer on your own, without AI, in about two minutes each, then check them all against the answers at the end. They were written for this bootcamp, not taken from the exam, and they aren't graded. Record your score in `NOTES.md` ([step 26](../step-26-know-the-exam/) brings the scores together), and for every miss read the section the answer names. A question marked *PCDV-F only* tests a part of the book that CCDV-F doesn't cover; Panaversity's PCDV-F does.
 
 **1.** A distributor's AP worker needs read-only lookups of purchase orders and goods receipts held in the distributor's own system. The same lookups are already used by staff in Claude and in ChatGPT, and the company's rules must hold whichever app asks. Which mechanism fits best? *Choose one.*
 
@@ -192,10 +192,31 @@ Change the worker to reach the connector through the Claude Messages API's MCP c
 - **C.** Put the sign-in server's address in the tool descriptions, so the model can tell the client where to go.
 - **D.** Accept calls with no token from known clients, and check tokens only on calls that change data.
 
+**11.** A developer's loop logs every tool it runs. After moving the purchase-order lookups to the MCP connector, the log shows no tool calls, yet the answers quote purchase-order data. What explains this? *Choose one.*
+
+- **A.** The model has learned the purchase orders from earlier runs and now answers from what it remembers.
+- **B.** The connector caches every purchase order on the first call, so later runs never need to call a tool.
+- **C.** The log is broken, as every tool call the model makes must still pass through the developer's own loop.
+- **D.** The platform now calls the MCP server itself; the calls come back as MCP tool blocks in the response.
+
+**12.** A worker reads invoices through a team's MCP server under its own service identity. A developer gives that identity a role that can also write invoices, "so later steps won't need a change". What is the problem? *Choose one.*
+
+- **A.** None, as long as the system prompt tells the worker that it must never call any of the write tools.
+- **B.** A worker that reads supplier text now holds rights it doesn't need; keep it read-only for now.
+- **C.** The role should belong to a person instead, so that every write the worker makes has a human name on it.
+- **D.** Write rights should be given to the model through a tool description, not to the identity it acts as.
+
+**13.** A developer adds a remote MCP server to Messages API requests through the MCP connector. To sign in, they put the server's bearer token in the system prompt and ask the model to send it. What should they do instead? *Choose one.*
+
+- **A.** Pass the token in the connector's authorization field for that server, where the model never sees it.
+- **B.** Put the token in each tool's description, so only that tool's own calls carry it to the server.
+- **C.** Encode the token in base64 first, so the model can pass it along without reading the value.
+- **D.** Ask the user to paste the token at the start of each conversation, so no copy of it is ever stored.
+
 ### Answers
 
 <details>
-<summary>Open the answers only after you have answered all ten</summary>
+<summary>Open the answers only after you have answered them all</summary>
 
 **1. A.** A connector fits when the job lives in another system, several AI apps need it, and a rule must hold whichever app asks. (B) reaches public pages, not a private system, and gives no company-level control; (C) a skill carries know-how, not access to another system, and can't enforce rules for every app; (D) copies the same access into several places, so a rule has to be kept true in each copy. *Domain 8, Capability Mechanism Selection. Read:* [17.5 When is a connector worth writing?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/built-in-custom-skill-or-connector/)
 
@@ -217,6 +238,12 @@ Change the worker to reach the connector through the Claude Messages API's MCP c
 
 **10. A.** A connector that needs sign-in answers with a 401 that leads the client to its document, and the document names the sign-in server. (B) a 403 means "signed in but not allowed"; a call with no token needs a 401 so the client starts sign-in; (C) sign-in is the client's job, guided by the server, not something the model negotiates; (D) leaves reads open to anyone who claims to be a known client. *Domain 8, MCP Server Development and Integration. Read:* [18.3 Where does the app send you to sign in?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/finding-the-door/)
 
+**11. D.** With the MCP connector the platform makes the call server-side, and the response carries `mcp_tool_use` and `mcp_tool_result` blocks, which the loop should log. (A) the model keeps nothing between calls, and neither does the API; (B) the connector doesn't keep data from one run for the next; (C) server-side calls never pass through the loop, so nothing is broken. *Domain 8, MCP Server Development and Integration. Read:* [22.4 Which tools can the worker see, and where does each call run?](https://agentfactory.panaversity.org/building-ai-workers/agent-sdks/tools-and-where-each-call-runs/)
+
+**12. B.** Least privilege: the service identity gets only what today's job needs, so text planted in a supplier's invoice can't reach a write. (A) a prompt rule isn't a permission, and injected text can override it; (C) the worker acts as its own identity, and lending it a person's rights blurs who did what; (D) a tool description is text the model reads, and it grants nothing. *Domain 7, Deterministic Guardrails and Least Privilege. Read:* [22.4 Which tools can the worker see, and where does each call run?](https://agentfactory.panaversity.org/building-ai-workers/agent-sdks/tools-and-where-each-call-runs/)
+
+**13. A.** The connector takes an `authorization_token` for each server; a credential never goes in text the model reads. (B) a description is text the model reads, so the token is exposed the same way; (C) base64 is an encoding, not a secret, and the model still sees the token; (D) a pasted token passes through the conversation, where the model and the logs see it. *Domain 7, API Key and Credential Handling. Read:* [22.4 Which tools can the worker see, and where does each call run?](https://agentfactory.panaversity.org/building-ai-workers/agent-sdks/tools-and-where-each-call-runs/)
+
 </details>
 
 ## Submission checklist
@@ -231,7 +258,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] The worker can see only the four read-only tools
 - [ ] `run.md` and `trace.png` show a real run through the MCP connector
 - [ ] `ARCHITECTURE.md` is yours: a diagram and boundary rules you wrote before Claude built this step, and the code keeps to them
-- [ ] **Practice questions:** you answered this step's ten practice questions on your own, without AI, and `NOTES.md` records your score and, for each miss, its domain and the book section you re-read
+- [ ] **Practice questions:** you answered this step's practice questions on your own, without AI, and `NOTES.md` records your score and, for each miss, its domain and the book section you re-read
 - [ ] **[Decisions](../docs/design-calls.md):** the Decisions table in `NOTES.md` has this step's design call, marked Me, with the options you weighed and why, committed before the code that builds it, and every other choice that matters, with who decided it
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-03-done` and pushed

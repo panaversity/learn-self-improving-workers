@@ -113,7 +113,7 @@ Write a session-matrix test suite: every person against every company and every 
 
 ## Practice questions
 
-> 📝 **Practice in the CCDV-F 1.1 style.** Ten scenario questions, written like the exam's: each shows a developer's system at the moment something goes wrong, and says how many answers to choose. Answer on your own, without AI, in about two minutes each, then check all ten against the answers at the end. They were written for this bootcamp, not taken from the exam, and they aren't graded. Record your score in `NOTES.md` ([step 26](../step-26-know-the-exam/) brings the scores together), and for every miss read the section the answer names. A question marked *PCDV-F only* tests a part of the book that CCDV-F doesn't cover; Panaversity's PCDV-F does.
+> 📝 **Practice in the CCDV-F 1.1 style.** Twelve scenario questions, written like the exam's: each shows a developer's system at the moment something goes wrong, and says how many answers to choose. Answer on your own, without AI, in about two minutes each, then check them all against the answers at the end. They were written for this bootcamp, not taken from the exam, and they aren't graded. Record your score in `NOTES.md` ([step 26](../step-26-know-the-exam/) brings the scores together), and for every miss read the section the answer names. A question marked *PCDV-F only* tests a part of the book that CCDV-F doesn't cover; Panaversity's PCDV-F does.
 
 **1.** A start-up's customer portal calls the Messages API straight from the browser, with the API key in the page's JavaScript so that answers stream faster. What is the right design? *Choose one.*
 
@@ -185,10 +185,24 @@ Write a session-matrix test suite: every person against every company and every 
 - **C.** Ask the model to judge whether Bilal's agreement sounds genuine before it switches to his vault.
 - **D.** Use Bilal's vault, since the clerk says Bilal agreed, and note the request in the session log.
 
+**11.** A firm's CI job applies its hosted agent files with a stored API key that has no end date. A key made for a contractor who left last year still works. What is the better approach? *Choose one.*
+
+- **A.** Let CI prove who it is with workload identity, and give any key you must keep stored an end date.
+- **B.** Keep the stored key, and add a reminder to delete keys by hand whenever somebody leaves the firm.
+- **C.** Store the key in a private repository instead, where only the firm's own developers can read it.
+- **D.** Share one key across all CI jobs, so there is only a single key for the team to watch and replace.
+
+**12.** A company's audit log records every action its hosted worker takes as "portal-service". After a wrong refund, nobody can say which clerk asked for it. What should the log show? *Choose one.*
+
+- **A.** The clerk's name alone, since a person is accountable for each action and the worker is only a tool.
+- **B.** The model version alone, since the model made the decision and the version is what a fix would change.
+- **C.** The product, the worker's own identity and the person it acted for, kept apart on every action.
+- **D.** The portal's service account and the time, since the portal started the session that took the action.
+
 ### Answers
 
 <details>
-<summary>Open the answers only after you have answered all ten</summary>
+<summary>Open the answers only after you have answered them all</summary>
 
 **1. A.** An API key never goes to the client; a server-side proxy holds it and decides who may use it. (B) the extension is still the client; anyone who installs it can read the key; (C) limits the damage but still hands the key to every visitor; (D) a stolen key still works for days, and every visitor can take the new one. *Domain 7, API Key and Credential Handling. Read:* [23.13 What keeps a leaked key from working forever?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/keys-that-expire-and-no-keys-at-all/)
 
@@ -210,6 +224,10 @@ Write a session-matrix test suite: every person against every company and every 
 
 **10. B.** Each person has their own identity; never let one person's token serve another person's question. (A) reading another person's data is the leak, whether or not anything changes; (C) leaves identity to the model's reading of persuasive text; (D) a claim in a message is not consent, and it lets one person act as another. *Domain 7, Deterministic Guardrails and Least Privilege. Read:* [23.9 Who is the worker acting as?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/three-identities-never-one/)
 
+**11. A.** Workload identity gives each CI job a short-lived token, so no key is stored; a key that must be stored gets an end date, so a leaked one stops working. (B) a manual reminder gets forgotten, and the key still never expires; (C) a key stored in any repository can leak, and it still works forever; (D) one shared key lets a single leak reach every job, and its use can't be traced to one. *Domain 7, API Key and Credential Handling. Read:* [23.13 What keeps a leaked key from working forever?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/keys-that-expire-and-no-keys-at-all/)
+
+**12. C.** Three identities, never one: the product, the worker and the person are each recorded, so every action shows who asked and what did it. (A) drops which worker acted, so a faulty worker can't be found; (B) the model version doesn't say who asked for the refund; (D) is today's problem: the portal starts every session, so it names no one. *Domain 7, Deterministic Guardrails and Least Privilege. Read:* [23.9 Who is the worker acting as?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/three-identities-never-one/)
+
 </details>
 
 ## Submission checklist
@@ -223,7 +241,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] Tenant isolation: the session matrix passes, each session has exactly one vault, chosen on the server from the signed-in person, and no request can name a vault or a company
 - [ ] The model never sees a person's token, as the session's events show
 - [ ] `portal.png`, `run.md` and `trace.png` show a run started by a signed-in clerk
-- [ ] **Practice questions:** you answered this step's ten practice questions on your own, without AI, and `NOTES.md` records your score and, for each miss, its domain and the book section you re-read
+- [ ] **Practice questions:** you answered this step's practice questions on your own, without AI, and `NOTES.md` records your score and, for each miss, its domain and the book section you re-read
 - [ ] **[Decisions](../docs/design-calls.md):** the Decisions table in `NOTES.md` has this step's design call, marked Me, with the options you weighed and why, committed before the code that builds it, and every other choice that matters, with who decided it
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-06-done` and pushed

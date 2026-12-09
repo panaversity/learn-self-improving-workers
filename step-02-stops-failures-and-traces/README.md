@@ -112,7 +112,7 @@ Mark the system prompt and tool definitions for prompt caching, run the triage t
 
 ## Practice questions
 
-> 📝 **Practice in the CCDV-F 1.1 style.** Ten scenario questions, written like the exam's: each shows a developer's system at the moment something goes wrong, and says how many answers to choose. Answer on your own, without AI, in about two minutes each, then check all ten against the answers at the end. They were written for this bootcamp, not taken from the exam, and they aren't graded. Record your score in `NOTES.md` ([step 26](../step-26-know-the-exam/) brings the scores together), and for every miss read the section the answer names. A question marked *PCDV-F only* tests a part of the book that CCDV-F doesn't cover; Panaversity's PCDV-F does.
+> 📝 **Practice in the CCDV-F 1.1 style.** Thirteen scenario questions, written like the exam's: each shows a developer's system at the moment something goes wrong, and says how many answers to choose. Answer on your own, without AI, in about two minutes each, then check them all against the answers at the end. They were written for this bootcamp, not taken from the exam, and they aren't graded. Record your score in `NOTES.md` ([step 26](../step-26-know-the-exam/) brings the scores together), and for every miss read the section the answer names. A question marked *PCDV-F only* tests a part of the book that CCDV-F doesn't cover; Panaversity's PCDV-F does.
 
 **1.** A travel agency's rebooking worker sometimes calls `search_flights` forty times in one run, each time with slightly different dates, and never gives an answer. Its loop has no limits. Which change addresses the cause? *Choose one.*
 
@@ -184,10 +184,31 @@ Mark the system prompt and tool definitions for prompt caching, run the triage t
 - **C.** A smaller, faster model for the whole batch, so each call finishes sooner and a stall costs less time.
 - **D.** A retry with exponential backoff whenever a call returns an overloaded error, so the batch keeps moving.
 
+**11.** A payroll bureau tells its API provider that "some calls failed yesterday afternoon" and asks why. The provider can't trace any of them. What should the worker's logs have kept for each failed call? *Choose one.*
+
+- **A.** The full prompt and response of each call, so the provider's engineers can replay the exact request.
+- **B.** A screenshot of the error shown to the user, with the time on the user's own device when it happened.
+- **C.** The request id from each response, with the time, the error type and the status code of that call.
+- **D.** The API key used for the call, so the provider can find every request that the key made that day.
+
+**12.** An insurer's claims worker took four minutes on one run, and the developer wants to know which part was slow. The log has only the run's start and end times. What should the worker record? *Choose one.*
+
+- **A.** A timer around the whole run that warns when a run takes longer than two minutes, with the claim number.
+- **B.** The model's own account, at the end of each run, of which step took the longest and the reason why.
+- **C.** A count of tool calls per run, compared with the average count, so an unusual run stands out at once.
+- **D.** A span for every model call and tool call, each with its duration and tokens, in one trace for the run.
+
+**13.** A finance lead wants to know what last night's run did without reading its 3,000-line trace. What should each run leave behind? *Choose one.*
+
+- **A.** A short run record: the input, each decision and its reason, how it stopped, its cost and its trace id.
+- **B.** The full trace, emailed to the finance lead every morning, so that nothing the run did is ever hidden.
+- **C.** The model's final message only, which already sums up in its own words what the worker did in the run.
+- **D.** A dashboard with the average cost and length of all runs this month, updated after each run finishes.
+
 ### Answers
 
 <details>
-<summary>Open the answers only after you have answered all ten</summary>
+<summary>Open the answers only after you have answered them all</summary>
 
 **1. B.** Never rely on the model alone to stop: limits your code checks before every call are what end a runaway loop. (A) leaves the stop to the model, which is what failed; an instruction is not a limit; (C) `max_tokens` caps one response's length; it does nothing about how many turns the loop runs; (D) slows the runaway loop down without ever stopping it. *Domain 1, Agent Pattern Diagnosis. Read:* [21.8 What stops a loop that never finishes?](https://agentfactory.panaversity.org/building-ai-workers/agent-loop-by-hand/the-stops-you-add-yourself/)
 
@@ -209,6 +230,12 @@ Mark the system prompt and tool definitions for prompt caching, run the triage t
 
 **10. B.** Give every request a deadline and every run a time limit, alongside the turn limit and cost cap. (A) the model can't hurry a call that is stuck waiting on the network; (C) a faster model can still hang on a stalled connection; (D) a hanging call returns no error at all, so a retry rule never fires. *Domain 2, Integration Resilience. Read:* [21.8 What stops a loop that never finishes?](https://agentfactory.panaversity.org/building-ai-workers/agent-loop-by-hand/the-stops-you-add-yourself/)
 
+**11. C.** A request id names one call on the provider's side, so with the time and the error it lets them find exactly what happened. (A) the provider doesn't replay prompts, and logging them in full keeps data the logs shouldn't hold; (B) a user's screen and clock don't identify a call on the provider's side; (D) an API key must never be written to a log, and the provider doesn't need it to trace a request. *Domain 2, Integration Resilience. Read:* [21.9 A call failed. Do I fix it, or try again?](https://agentfactory.panaversity.org/building-ai-workers/agent-loop-by-hand/when-the-loop-goes-wrong/)
+
+**12. D.** A span times each piece of work and the trace ties the spans into one tree, so the slow call shows itself. (A) says that a run was slow, not where; (B) the model doesn't measure time, so its account is a guess; (C) a count shows how many calls ran, not which one was slow. *Domain 4, Failure-Mode Diagnosis. Read:* [21.10 How do I know which steps really ran?](https://agentfactory.panaversity.org/building-ai-workers/agent-loop-by-hand/reading-a-trace/)
+
+**13. A.** A run record is a short summary of one run that a person can read, pointing to the trace for detail. (B) 3,000 lines is exactly what the finance lead can't read; (C) the final message is the model's own account, and it can claim work that never ran; (D) averages hide what this one run did. *Domain 4, Failure-Mode Diagnosis. Read:* [21.10 How do I know which steps really ran?](https://agentfactory.panaversity.org/building-ai-workers/agent-loop-by-hand/reading-a-trace/)
+
 </details>
 
 ## Submission checklist
@@ -221,7 +248,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] Tests cover all six stop reasons and a retry with backoff
 - [ ] Every run has a dollar cap checked before every model call
 - [ ] `run.md` and `trace.png` show one real run, its cost and its request ids, and NOTES.md compares the cost with and without caching
-- [ ] **Practice questions:** you answered this step's ten practice questions on your own, without AI, and `NOTES.md` records your score and, for each miss, its domain and the book section you re-read
+- [ ] **Practice questions:** you answered this step's practice questions on your own, without AI, and `NOTES.md` records your score and, for each miss, its domain and the book section you re-read
 - [ ] **[Decisions](../docs/design-calls.md):** the Decisions table in `NOTES.md` has this step's design call, marked Me, with the options you weighed and why, committed before the code that builds it, and every other choice that matters, with who decided it
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-02-done` and pushed

@@ -76,7 +76,7 @@ This map lines up the bootcamp's 25 building steps with the 24 objectives of Ant
 
 ## Preparing for the exam itself
 
-Every step from 1 to 25 ends with ten practice questions in the CCDV-F 1.1 style, each answer naming its domain, objective and a book lesson. Then three exam steps prepare you directly:
+Every step from 1 to 25 ends with 10 to 14 practice questions in the CCDV-F 1.1 style, each answer naming its domain, objective and a book lesson. Then three exam steps prepare you directly:
 
 - [Step 26: Know the Exam](../step-26-know-the-exam/) maps the guide's 24 objectives to the evidence in your Part I and Part II forks (this map and Part I's are where you start), gathers your practice-question scores by domain, and takes a timed baseline on the book's [PCDV-F Connector sample exam](https://agentfactory.panaversity.org/appendices/exams/developer-foundations/connector-sample-exam/), unless you met its readiness gate in Part I's [step 24](https://github.com/panaversity/learn-mcp/tree/main/step-24-timed-practice). If you did Part I's exam steps 22 to 24, it starts from Part I's blueprint and fills in the rows Part I left for Part II.
 - [Step 27: Revise Your Weak Domains](../step-27-revise-weak-domains/) revises objective by objective, with a drill against the real API or tool for each.

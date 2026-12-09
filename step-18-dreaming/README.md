@@ -104,7 +104,7 @@ Run a dream for each company. Show me each candidate and check its evidence agai
 
 ## Practice questions
 
-> 📝 **Practice in the CCDV-F 1.1 style.** Ten scenario questions, written like the exam's: each shows a developer's system at the moment something goes wrong, and says how many answers to choose. Answer on your own, without AI, in about two minutes each, then check all ten against the answers at the end. They were written for this bootcamp, not taken from the exam, and they aren't graded. Record your score in `NOTES.md` ([step 26](../step-26-know-the-exam/) brings the scores together), and for every miss read the section the answer names. A question marked *PCDV-F only* tests a part of the book that CCDV-F doesn't cover; Panaversity's PCDV-F does.
+> 📝 **Practice in the CCDV-F 1.1 style.** Thirteen scenario questions, written like the exam's: each shows a developer's system at the moment something goes wrong, and says how many answers to choose. Answer on your own, without AI, in about two minutes each, then check them all against the answers at the end. They were written for this bootcamp, not taken from the exam, and they aren't graded. Record your score in `NOTES.md` ([step 26](../step-26-know-the-exam/) brings the scores together), and for every miss read the section the answer names. A question marked *PCDV-F only* tests a part of the book that CCDV-F doesn't cover; Panaversity's PCDV-F does.
 
 **1.** A team asks its morning AP worker to spend the end of each run tidying its memory too. The runs now overrun their budget, and the memory changes repeat whatever happened that day. What design fixes both problems? *Choose one.*
 
@@ -176,10 +176,31 @@ Run a dream for each company. Show me each candidate and check its evidence agai
 - **C.** Evidence attached to every candidate, and a sample check of automatic approvals.
 - **D.** Approval tiers, so that low-risk lessons don't need a person at all.
 
+**11.** A dream proposes: "Totals from Harbor Foods are wrong because its PDFs are rotated." The reviewer can't tell what was actually seen. How should the candidate be written? *Choose one.*
+
+- **A.** The observation and its sessions (six totals wrong, by id), kept apart from the guessed cause.
+- **B.** The cause alone, stated firmly, since the reviewer only needs to know what to fix in the worker.
+- **C.** The cause and a confidence score from the dream, so the reviewer can see how sure the dream is.
+- **D.** A proposed fix for rotated PDFs, since a candidate is more useful when it is ready to be applied.
+
+**12.** A dream counts nine sessions behind a candidate lesson. Seven of them are retries of one stuck invoice. The promotion rule needs five independent sessions. What should count? *Choose one.*
+
+- **A.** All nine, since each session is a separate run with its own trace and its own start time.
+- **B.** Seven, since the two sessions on other invoices may be about a different problem altogether.
+- **C.** Whatever number the dream reports, since the dream read the sessions and knows which ones matter.
+- **D.** Three: retries of the stuck invoice count once, by the rule written down before the first dream.
+
+**13.** To find more patterns, a provider runs one dream over every client company's sessions together, and writes the lessons to each company's memory. What is wrong with this? *Choose one.*
+
+- **A.** Nothing, as long as the dream's instructions tell it to keep each company's details out of the lessons.
+- **B.** A dream may read only sessions whose readers may see the memory it updates: one dream per company.
+- **C.** It costs more, since one large dream over many sessions is dearer than several small dreams would be.
+- **D.** The lessons will be too general, since patterns found across companies rarely help any one of them.
+
 ### Answers
 
 <details>
-<summary>Open the answers only after you have answered all ten</summary>
+<summary>Open the answers only after you have answered them all</summary>
 
 **1. C.** Two loops: the task loop does the work, and the dreaming loop improves the memory, out of band, with its own time and view. (A) still one session's view, with the work and the tidying sharing a budget; (B) the run still sees only its own day, so its changes stay narrow; (D) shares the run's budget and still sees only one session. *PCDV-F only (Chapter 31, not on CCDV-F). Read:* [31.2 Two loops over one memory](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/two-loops-over-one-memory/)
 
@@ -201,6 +222,12 @@ Run a dream for each company. Show me each candidate and check its evidence agai
 
 **10. C, D.** Review fatigue is met with tiers, evidence with every candidate, and a sample check of automatic approvals. (A) piles more on the tired reviewer, across company lines; (B) spreads the fatigue around; each reviewer still sees mostly good proposals with nothing to check them against. *PCDV-F only (Chapter 31, not on CCDV-F). Read:* [31.12 What can go wrong](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/what-can-go-wrong/)
 
+**11. A.** What was seen is kept apart from why the dream thinks it happened, so the reviewer can test the cause against the evidence. (B) hides the evidence the cause rests on; (C) the dream's confidence is not evidence; (D) skips from a guess straight to a change. *PCDV-F only (Chapter 31, not on CCDV-F). Read:* [31.5 Dreaming: a second loop](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/dreaming-a-second-loop/)
+
+**12. D.** Independent sessions are on different cases with different inputs, neither started by the other; a retry counts once, and the rule is fixed in advance. (A) retries repeat one case; (B) counts the retries, not the cases; (C) the dream's own count is what the rule exists to check. *PCDV-F only (Chapter 31, not on CCDV-F). Read:* [31.5 Dreaming: a second loop](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/dreaming-a-second-loop/)
+
+**13. B.** What a dream reads follows who may read the memory it writes, so one company's sessions feed only that company's memory. (A) an instruction is the only wall, and one company's data can still reach another's lessons; (C) cost isn't the problem; (D) general lessons can help, but they still mustn't carry another company's data. *PCDV-F only (Chapter 31, not on CCDV-F). Read:* [31.5 Dreaming: a second loop](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/dreaming-a-second-loop/)
+
 </details>
 
 ## Submission checklist
@@ -216,7 +243,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] A test proves the dream never reads a holdout case, a holdout result or a session from an eval run
 - [ ] Tenant isolation: each dream reads one company's sessions only and writes only to that company's candidates store
 - [ ] `run.md` and `trace.png` show one dream and its candidates
-- [ ] **Practice questions:** you answered this step's ten practice questions on your own, without AI, and `NOTES.md` records your score and, for each miss, its domain and the book section you re-read
+- [ ] **Practice questions:** you answered this step's practice questions on your own, without AI, and `NOTES.md` records your score and, for each miss, its domain and the book section you re-read
 - [ ] **[Decisions](../docs/design-calls.md):** the Decisions table in `NOTES.md` has this step's design call, marked Me, with the options you weighed and why, committed before the code that builds it, and every other choice that matters, with who decided it
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-18-done` and pushed

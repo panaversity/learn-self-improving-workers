@@ -113,7 +113,7 @@ Add a weekly report per company in the portal and as an email draft (not sent): 
 
 ## Practice questions
 
-> 📝 **Practice in the CCDV-F 1.1 style.** Ten scenario questions, written like the exam's: each shows a developer's system at the moment something goes wrong, and says how many answers to choose. Answer on your own, without AI, in about two minutes each, then check all ten against the answers at the end. They were written for this bootcamp, not taken from the exam, and they aren't graded. Record your score in `NOTES.md` ([step 26](../step-26-know-the-exam/) brings the scores together), and for every miss read the section the answer names. A question marked *PCDV-F only* tests a part of the book that CCDV-F doesn't cover; Panaversity's PCDV-F does.
+> 📝 **Practice in the CCDV-F 1.1 style.** Eleven scenario questions, written like the exam's: each shows a developer's system at the moment something goes wrong, and says how many answers to choose. Answer on your own, without AI, in about two minutes each, then check them all against the answers at the end. They were written for this bootcamp, not taken from the exam, and they aren't graded. Record your score in `NOTES.md` ([step 26](../step-26-know-the-exam/) brings the scores together), and for every miss read the section the answer names. A question marked *PCDV-F only* tests a part of the book that CCDV-F doesn't cover; Panaversity's PCDV-F does.
 
 **1.** A firm sells a recruiting worker "per qualified candidate". Clients dispute the bills because the firm and the client mean different things by "qualified". What should the firm have written first? *Choose one.*
 
@@ -185,10 +185,17 @@ Add a weekly report per company in the portal and as an email draft (not sent): 
 - **C.** Cases held with reasons, disputed and credited, beside the cases closed and their cost.
 - **D.** The full transcript of every run, so the client can read why each case was handled as it was.
 
+**11.** A provider prices its AP worker at $1.50 per closed invoice. A small client closes 40 invoices a month, but onboarding, review and support for that client cost far more than $60. What fixes this? *Choose one.*
+
+- **A.** A monthly minimum that covers the fixed cost of serving a client, alongside the price per invoice.
+- **B.** A higher price per invoice for every client, so the small clients' losses are covered by the large ones.
+- **C.** Dropping review and support for small clients, so that each costs no more to serve than it pays.
+- **D.** Turning away clients with fewer than 500 invoices a month, since only large clients can be profitable.
+
 ### Answers
 
 <details>
-<summary>Open the answers only after you have answered all ten</summary>
+<summary>Open the answers only after you have answered them all</summary>
 
 **1. A.** Selling the work starts with a precise billable outcome, including what does not count, so both sides count the same thing. (B) locking the client in does not settle what was bought; (C) a vague definition still produces disputes, whatever the price; (D) it drops the outcome model rather than defining the outcome. *PCDV-F only (From Skills to Income, not on CCDV-F). Read:* [Sell the work, not the software](https://agentfactory.panaversity.org/from-skills-to-income/sell-the-work-not-the-software/)
 
@@ -210,6 +217,8 @@ Add a weekly report per company in the portal and as an email draft (not sent): 
 
 **10. C.** A report built from the records shows what was closed, held, disputed and credited, so the bill explains itself. (A) effort is not what the client asked about; (B) it repeats the rules without showing what happened to their cases; (D) far too much to read, and not a summary of outcomes. *PCDV-F only (From Skills to Income, not on CCDV-F). Read:* [How it works on Claude and on OpenAI](https://agentfactory.panaversity.org/from-skills-to-income/how-it-works-on-claude-and-openai/)
 
+**11. A.** A monthly minimum covers the fixed cost of serving each customer, while the price per invoice pays for the work. (B) overcharges large clients to cover small ones, and may lose them; (C) review is part of what the client pays for; (D) gives up customers that a minimum would make profitable. *PCDV-F only (From Skills to Income, not on CCDV-F). Read:* [From Skills to Income](https://agentfactory.panaversity.org/from-skills-to-income/overview/)
+
 </details>
 
 ## Submission checklist
@@ -225,7 +234,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] NOTES.md states the margin per company for the simulated month
 - [ ] Tenant isolation: outcomes, invoices, disputes and credits are per company, and one company can never be billed for, or see, another's outcomes
 - [ ] `run.md`, `trace.png` and `portal.png` show the billing run and the weekly report
-- [ ] **Practice questions:** you answered this step's ten practice questions on your own, without AI, and `NOTES.md` records your score and, for each miss, its domain and the book section you re-read
+- [ ] **Practice questions:** you answered this step's practice questions on your own, without AI, and `NOTES.md` records your score and, for each miss, its domain and the book section you re-read
 - [ ] **[Decisions](../docs/design-calls.md):** the Decisions table in `NOTES.md` has this step's design call, marked Me, with the options you weighed and why, committed before the code that builds it, and every other choice that matters, with who decided it
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-23-done` and pushed

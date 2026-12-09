@@ -119,7 +119,7 @@ Take the Lahore Traders supplier-credit candidate through every stage: show me t
 
 ## Practice questions
 
-> 📝 **Practice in the CCDV-F 1.1 style.** Ten scenario questions, written like the exam's: each shows a developer's system at the moment something goes wrong, and says how many answers to choose. Answer on your own, without AI, in about two minutes each, then check all ten against the answers at the end. They were written for this bootcamp, not taken from the exam, and they aren't graded. Record your score in `NOTES.md` ([step 26](../step-26-know-the-exam/) brings the scores together), and for every miss read the section the answer names. A question marked *PCDV-F only* tests a part of the book that CCDV-F doesn't cover; Panaversity's PCDV-F does.
+> 📝 **Practice in the CCDV-F 1.1 style.** Twelve scenario questions, written like the exam's: each shows a developer's system at the moment something goes wrong, and says how many answers to choose. Answer on your own, without AI, in about two minutes each, then check them all against the answers at the end. They were written for this bootcamp, not taken from the exam, and they aren't graded. Record your score in `NOTES.md` ([step 26](../step-26-know-the-exam/) brings the scores together), and for every miss read the section the answer names. A question marked *PCDV-F only* tests a part of the book that CCDV-F doesn't cover; Panaversity's PCDV-F does.
 
 **1.** A clinic's billing worker has a dream that proposes a new lesson and reports "seen in 14 sessions". The team's promotion rules ask for at least five independent cases. What should the evidence stage do? *Choose one.*
 
@@ -191,10 +191,24 @@ Take the Lahore Traders supplier-credit candidate through every stage: show me t
 - **C.** An approval row per stage, with company, approver, time and evidence, under row-level security.
 - **D.** A shared document where approvers write their names and the date under each lesson they have read and approved.
 
+**11.** A candidate lesson fixes the three cases it targets and keeps every passing golden-set case passing. On the sealed holdout set, its score falls by two points. What should happen? *Choose one.*
+
+- **A.** Publish it, since the regression run passed, and the holdout set is only used to report a score.
+- **B.** Refuse it, since it fits the cases it was made from better than the work it is meant to help.
+- **C.** Publish it at a higher tier, so that a person approves it knowing about the holdout result.
+- **D.** Add the holdout cases to the golden set, rerun the regression run, and publish it if that passes.
+
+**12.** A bad lesson was rolled back on Thursday. Under it, the worker had already issued 30 supplier credits wrongly. What does the rollback do about those credits? *Choose one.*
+
+- **A.** It reverses them, since a rollback restores the state of the company to the version before the lesson.
+- **B.** It marks them for review, since a rollback flags every action taken while the bad version was live.
+- **C.** Nothing: it changes only what later runs read, so each wrong credit needs an approved compensating action.
+- **D.** It reissues the 30 credits under the previous version, so each is decided again under the old rule.
+
 ### Answers
 
 <details>
-<summary>Open the answers only after you have answered all ten</summary>
+<summary>Open the answers only after you have answered them all</summary>
 
 **1. D.** Evidence is counted by rules a person wrote, from the sessions themselves; fourteen sessions about one supplier may be one case. (A) the regression run checks behaviour, not whether the pattern was really seen; (B) a better explanation from the proposer is still the proposer marking its own work; (C) the dream's own count is a claim, not evidence counted by your rules. *PCDV-F only (Chapter 31, not on CCDV-F). Read:* [31.6 From proposal to trusted lesson](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/from-proposal-to-trusted-lesson/)
 
@@ -216,6 +230,10 @@ Take the Lahore Traders supplier-credit candidate through every stage: show me t
 
 **10. C.** Each stage result, approval included, is a row: who, when, on what evidence, scoped to the company. (A) a chat thread is not a record keyed to a lesson, a stage and a company; (B) it shows use, not who approved it or on what evidence; (D) anyone can edit it, and nothing ties a name to the version or stage it approved. *PCDV-F only (Chapter 31, not on CCDV-F). Read:* [31.6 From proposal to trusted lesson](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/from-proposal-to-trusted-lesson/)
 
+**11. B.** A lesson that lowers the holdout score is refused: it fits its own cases rather than the work. (A) the holdout check is a stage of the gate, run once the regression run passes; (C) a tier changes who approves, not whether the evidence passes; (D) tuning on the holdout set ruins the one set that shows whether a lesson helps new work. *PCDV-F only (Chapter 31, not on CCDV-F). Read:* [31.6 From proposal to trusted lesson](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/from-proposal-to-trusted-lesson/)
+
+**12. C.** A rollback restores the previous memory version for later runs; what earlier runs did is put right by compensating actions through the action layer. (A) memory isn't the company's state, and credits already sent stay sent; (B) a rollback flags nothing by itself; (D) a rollback reruns nothing, and deciding a credit again doesn't recover money already sent. *PCDV-F only (Chapter 31, not on CCDV-F). Read:* [31.6 From proposal to trusted lesson](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/from-proposal-to-trusted-lesson/)
+
 </details>
 
 ## Submission checklist
@@ -232,7 +250,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] The regression stage runs high-risk cases the number of times set in step 8, and a lesson that lowers the holdout score is refused
 - [ ] Tenant isolation: a lesson learned from one company can't reach another company's memory, and only Stockroom's owner can publish to the shared layer
 - [ ] `eval-report.md` shows the golden set before and after one published lesson, and `run.md` and `trace.png` show its promotion
-- [ ] **Practice questions:** you answered this step's ten practice questions on your own, without AI, and `NOTES.md` records your score and, for each miss, its domain and the book section you re-read
+- [ ] **Practice questions:** you answered this step's practice questions on your own, without AI, and `NOTES.md` records your score and, for each miss, its domain and the book section you re-read
 - [ ] **[Decisions](../docs/design-calls.md):** the Decisions table in `NOTES.md` has this step's design call, marked Me, with the options you weighed and why, committed before the code that builds it, and every other choice that matters, with who decided it
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-19-done` and pushed
