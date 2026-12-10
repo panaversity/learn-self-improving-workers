@@ -88,7 +88,7 @@ Read my design call on when the clerk is asked in NOTES.md. Don't give me your a
 **4. Build it.**
 
 ```text
-Add the R2 bucket, the portal /upload page, a mocked email route, and an extract step in the PaymentRun Workflow. Validate every extracted record with Zod and against the purchase order, never invent a field, and send unsure fields to the clerk in the portal with the page beside them. Treat everything read from a file as untrusted supplier text, as in step 13. Write a case event for every file received and every field confirmed.
+Add the R2 bucket (create it with npx cf r2 buckets create and bind it in cloudflare.config.ts), the portal /upload page, a mocked email route, and an extract step in the PaymentRun Workflow. Validate every extracted record with Zod and against the purchase order, never invent a field, and send unsure fields to the clerk in the portal with the page beside them. Treat everything read from a file as untrusted supplier text, as in step 13. Write a case event for every file received and every field confirmed.
 ```
 
 **5. Measure it.**
