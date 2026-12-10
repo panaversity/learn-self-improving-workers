@@ -40,7 +40,7 @@ The stack is the Agent Factory Stack from Part I, plus the book's Chapter 31 ref
 | Agent SDK | Claude Agent SDK for TypeScript, run locally (step 4) |
 | Hosted worker | Claude Managed Agents, with the agent and environment kept as reviewed files (step 5 on) |
 | The worker's hands | The learner's Part I MCP server (read-only lookups), reached through the MCP connector, plus custom tools for governed actions |
-| Portal, inbox and action layer | Cloudflare Workers: the portal, webhooks and the action layer (DSoR) that carries out every governed action, deployed with the Cloudflare CLI (`cf` 1.0) from a typed `cloudflare.config.ts`, as in Part I; a Worker copied from Part I that still has `wrangler.jsonc` is converted with `cf migrate` |
+| Portal, inbox and action layer | Cloudflare Workers: the portal, webhooks and the action layer (DSoR) that carries out every governed action, deployed with the Cloudflare CLI (`cf` 1.0) from a typed `cloudflare.config.ts`, as in Part I; a Worker copied from Part I that still has `wrangler.jsonc` is converted with `cf migrate` and then moved to Cloudflare's Vite plugin, because `cf migrate` keeps Wrangler's bundler for a plain Worker |
 | Identity | Better Auth with the organization plugin, as in Part I: product, worker and person identities kept apart (step 6) |
 | Event inbox | Cloudflare Queues (step 7 on) |
 | Files | Cloudflare R2 for original invoice files, read with Claude's PDF support (step 15) |
