@@ -11,6 +11,7 @@ A service that sells closed invoices is accountable for each one, so a person mu
 - [31.6 From proposal to trusted lesson](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/from-proposal-to-trusted-lesson/). How a correction becomes a lesson only through the gate.
 - [31.11 From agent to AI worker](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/from-agent-to-ai-worker/). Who the worker reports to, and goals measured over weeks.
 - [31.12 What can go wrong](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/what-can-go-wrong/). Reviewers who rubber-stamp, and lessons learned from the wrong feedback.
+- [Automating Repeatable Processes with AI: controls and gates](https://agentfactory.panaversity.org/automating-repeatable-processes/controls-and-gates/), a case study for FDEs. A stricter version of this step's idea: there a review gate relaxes to sampling only after a run of clean audits and goes back to checking everything after any miss, while your review desk grows and shrinks its sample with the error rate. Compare the two when you choose your thresholds.
 
 **Official docs:**
 

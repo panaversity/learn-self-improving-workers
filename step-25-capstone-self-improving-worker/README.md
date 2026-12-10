@@ -21,6 +21,7 @@ Re-read the lessons behind the parts you use, and these:
 - [31.12 What can go wrong](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/what-can-go-wrong/). Your risk list.
 - [Chapter 31 reference](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/reference/). The reference stack, and how to test the whole design.
 - [From Skills to Income](https://agentfactory.panaversity.org/from-skills-to-income/overview/) and [Selling the work](../docs/selling-the-work.md).
+- [Automating Repeatable Processes with AI](https://agentfactory.panaversity.org/automating-repeatable-processes/overview/), a case study for FDEs. Read it before you hand the worker to a client. Its playbook and [starter templates](https://agentfactory.panaversity.org/automating-repeatable-processes/starter-templates/) (`gate-policy.md`, `evaluation.md`) cover the process around your worker: who approves what, and when a gate may relax.
 
 ## Why this step matters
 

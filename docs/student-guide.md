@@ -396,15 +396,15 @@ An example, from Step 02's practice questions:
 
 > A bank's statement worker retries every failed API call five times with exponential backoff. The logs show one request that failed five times with a 400 `invalid_request_error`, costing six minutes. What should the code do with that error? *Choose one.*
 >
-> - **A.** Keep retrying the 400, but with a longer backoff, since the service may accept the same request once it is less busy.
+> - **A.** Keep the retries, but cap total retry time at one minute and alert a person when a request fails five times.
 > - **B.** Treat a 400 as the model refusing the task, and show the person the refusal message instead of an answer.
 > - **C.** Switch to a different model on a 400, since another model may accept a request that this one rejected.
-> - **D.** Fix the request, because a 400 is the caller's own fault; retry only the service's faults, with backoff, and record each request id.
+> - **D.** Fix the request, since a 400 is the caller's fault; retry only service faults, with backoff, and log request ids.
 
 <details>
 <summary>Answer</summary>
 
-**D**. Sort every failure by whose fault it is before acting: fix your own, retry the service's. (A) a bad request stays bad, so every retry repeats the same mistake; (B) confuses a broken request with a refusal, which arrives as a normal 200 response; (C) a malformed request fails on any model; falling back hides a bug in your code. *Domain 2, Integration Resilience. Read:* [21.9 A call failed. Do I fix it, or try again?](https://agentfactory.panaversity.org/building-ai-workers/agent-loop-by-hand/when-the-loop-goes-wrong/)
+**D**. Sort every failure by whose fault it is before acting: fix your own, retry the service's. (A) caps the waste but still retries a request that can never succeed; the fix is in the request; (B) confuses a broken request with a refusal, which arrives as a normal 200 response; (C) a malformed request fails on any model; falling back hides a bug in your code. *Domain 2, Integration Resilience. Read:* [21.9 A call failed. Do I fix it, or try again?](https://agentfactory.panaversity.org/building-ai-workers/agent-loop-by-hand/when-the-loop-goes-wrong/)
 
 </details>
 
