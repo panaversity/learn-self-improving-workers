@@ -70,7 +70,7 @@ An `/upload` page in the portal and an `invoices@` email route (mocked) that sto
 **1. Start a new thread for this step, then copy your step 14 code.**
 
 ```text
-Copy my step-14 code into step-15-files-in/, skipping README.md, NOTES.md, run.md, eval-report.md, the screenshots, node_modules/, .wrangler/, dist/, traces/, .env and .dev.vars. Rename the Workers and hosted resources to step 15, create a Neon branch step-15 from step-14, and point everything at it. Run all tests and the eval.
+Copy my step-14 code into step-15-files-in/, skipping README.md, NOTES.md, run.md, eval-report.md, the screenshots, node_modules/, .cloudflare/, .wrangler/, dist/, traces/, .env and .dev.vars. Rename the Workers and hosted resources to step 15, create a Neon branch step-15 from step-14, and point everything at it. Run all tests and the eval.
 ```
 
 **2. Plan the files path.**

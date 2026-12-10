@@ -73,7 +73,7 @@ Every SDK chooses defaults for you: which built-in tools are on, where sessions 
 **1. Start a new thread for this step, then copy your step 3 code.**
 
 ```text
-Copy my step-03 code into step-04-agent-sdk/, skipping README.md, NOTES.md, run.md, node_modules/, .wrangler/, dist/, traces/, .env and .dev.vars. Rename the connector Worker to lsiw-step-04-connector, create a Neon branch step-04 from step-03 and point the connector at it. Run npm install and all tests.
+Copy my step-03 code into step-04-agent-sdk/, skipping README.md, NOTES.md, run.md, node_modules/, .cloudflare/, .wrangler/, dist/, traces/, .env and .dev.vars. Rename the connector Worker to lsiw-step-04-connector, create a Neon branch step-04 from step-03 and point the connector at it. Run npm install and all tests.
 ```
 
 **2. Read the defaults and fill in the map.**

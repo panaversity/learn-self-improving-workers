@@ -11,7 +11,7 @@ A service that sells closed invoices is accountable for each one, so a person mu
 - [31.6 From proposal to trusted lesson](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/from-proposal-to-trusted-lesson/). How a correction becomes a lesson only through the gate.
 - [31.11 From agent to AI worker](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/from-agent-to-ai-worker/). Who the worker reports to, and goals measured over weeks.
 - [31.12 What can go wrong](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/what-can-go-wrong/). Reviewers who rubber-stamp, and lessons learned from the wrong feedback.
-- [Automating Repeatable Processes with AI: controls and gates](https://agentfactory.panaversity.org/automating-repeatable-processes/controls-and-gates/), a case study for FDEs. A stricter version of this step's idea: there a review gate relaxes to sampling only after a run of clean audits and goes back to checking everything after any miss, while your review desk grows and shrinks its sample with the error rate. Compare the two when you choose your thresholds.
+- [Automating Repeatable Processes with AI: controls and gates](https://agentfactory.panaversity.org/automating-repeatable-processes/controls-and-gates/), a case study for FDEs and AI-native startup founders. A stricter version of this step's idea: there a review gate relaxes to sampling only after a run of clean audits and goes back to checking everything after any miss, while your review desk grows and shrinks its sample with the error rate. Compare the two when you choose your thresholds.
 
 **Official docs:**
 
@@ -72,7 +72,7 @@ Approvals stop a bad action before it happens, but most mistakes in AP are quiet
 **1. Start a new thread for this step, then copy your step 20 code.**
 
 ```text
-Copy my step-20 code into step-21-the-review-desk/, skipping README.md, NOTES.md, run.md, eval-report.md, the screenshots, node_modules/, .wrangler/, dist/, traces/, .env and .dev.vars. Rename the Workers, the R2 bucket and the hosted resources to step 21, create a Neon branch step-21 from step-20, and point everything at it. Run all tests and the eval.
+Copy my step-20 code into step-21-the-review-desk/, skipping README.md, NOTES.md, run.md, eval-report.md, the screenshots, node_modules/, .cloudflare/, .wrangler/, dist/, traces/, .env and .dev.vars. Rename the Workers, the R2 bucket and the hosted resources to step 21, create a Neon branch step-21 from step-20, and point everything at it. Run all tests and the eval.
 ```
 
 **2. Your design call: how much the review desk samples.** The rails: a reviewer opens only queued cases, every open is recorded, and a correction goes through the action layer. Yours: the sampling rule per company: what share is sampled at random, which risk rules always pull an invoice in (a new supplier? a large amount? a lesson just promoted?), and how the sample grows or shrinks with the error rate. Think it through yourself first: in the Decisions table of `NOTES.md`, write at least two ways to do it, the one you choose and why, and commit it in GitHub Desktop (`step-21: design call`) before you ask Claude, so your history shows you decided first ([how](../docs/design-calls.md)). Then let Claude challenge you.

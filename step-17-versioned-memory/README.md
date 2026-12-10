@@ -73,7 +73,7 @@ A `memory/` service in the portal Worker and R2: for each company, `published/v1
 **1. Start a new thread for this step, then copy your step 16 code.**
 
 ```text
-Copy my step-16 code into step-17-versioned-memory/, skipping README.md, NOTES.md, run.md, eval-report.md, the screenshots, node_modules/, .wrangler/, dist/, traces/, .env and .dev.vars. Rename the Workers, the R2 bucket and the hosted resources to step 17, create a Neon branch step-17 from step-16, and point everything at it. Run all tests and the eval.
+Copy my step-16 code into step-17-versioned-memory/, skipping README.md, NOTES.md, run.md, eval-report.md, the screenshots, node_modules/, .cloudflare/, .wrangler/, dist/, traces/, .env and .dev.vars. Rename the Workers, the R2 bucket and the hosted resources to step 17, create a Neon branch step-17 from step-16, and point everything at it. Run all tests and the eval.
 ```
 
 **2. Your design call: where each kind of knowledge lives.** The rails: memory never overrides policy, each company's memory is its own, and published memory is read-only to a run. Yours: sort what the AP worker knows into the four layers of book lessons 31.2 to 31.4. For each kind of note (a supplier's habits, a tool quirk, a company's approval rule, a one-off correction), decide whether it belongs in a company's memory, Stockroom's shared layer, ap_policies, the case record or the business system. Think it through yourself first: in the Decisions table of `NOTES.md`, write at least two ways to do it, the one you choose and why, and commit it in GitHub Desktop (`step-17: design call`) before you ask Claude, so your history shows you decided first ([how](../docs/design-calls.md)). Then let Claude challenge you.

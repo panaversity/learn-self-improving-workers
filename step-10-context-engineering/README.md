@@ -79,7 +79,7 @@ A `month-end` job for one company: 600 generated invoices on the step 10 Neon br
 **1. Start a new thread for this step, then copy your step 9 code.**
 
 ```text
-Copy my step-09 code into step-10-context-engineering/, skipping README.md, NOTES.md, run.md, eval-report.md, the screenshots, node_modules/, .wrangler/, dist/, traces/, .env and .dev.vars. Rename the Workers and hosted resources to step 10, create a Neon branch step-10 from step-09, and point everything at it. Run all tests and the eval.
+Copy my step-09 code into step-10-context-engineering/, skipping README.md, NOTES.md, run.md, eval-report.md, the screenshots, node_modules/, .cloudflare/, .wrangler/, dist/, traces/, .env and .dev.vars. Rename the Workers and hosted resources to step 10, create a Neon branch step-10 from step-09, and point everything at it. Run all tests and the eval.
 ```
 
 **2. Measure the problem.**

@@ -72,7 +72,7 @@ A `promote` pipeline in the portal Worker that takes each candidate through the 
 **1. Start a new thread for this step, then copy your step 18 code.**
 
 ```text
-Copy my step-18 code into step-19-promotion-protocol/, skipping README.md, NOTES.md, run.md, eval-report.md, the screenshots, node_modules/, .wrangler/, dist/, traces/, .env and .dev.vars. Keep docs/promotion-rules.md unchanged. Rename the Workers, the R2 bucket and the hosted resources to step 19, create a Neon branch step-19 from step-18, and point everything at it. Run all tests and the eval.
+Copy my step-18 code into step-19-promotion-protocol/, skipping README.md, NOTES.md, run.md, eval-report.md, the screenshots, node_modules/, .cloudflare/, .wrangler/, dist/, traces/, .env and .dev.vars. Keep docs/promotion-rules.md unchanged. Rename the Workers, the R2 bucket and the hosted resources to step 19, create a Neon branch step-19 from step-18, and point everything at it. Run all tests and the eval.
 ```
 
 **2. Plan the pipeline.**

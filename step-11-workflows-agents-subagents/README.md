@@ -78,7 +78,7 @@ A `PaymentRun` Workflow in the portal Worker: gather the company's open invoices
 **1. Start a new thread for this step, then copy your step 10 code.**
 
 ```text
-Copy my step-10 code into step-11-workflows-agents-subagents/, skipping README.md, NOTES.md, run.md, eval-report.md, the screenshots, node_modules/, .wrangler/, dist/, traces/, .env and .dev.vars. Rename the Workers and hosted resources to step 11, create a Neon branch step-11 from step-10, and point everything at it. Run all tests and the eval.
+Copy my step-10 code into step-11-workflows-agents-subagents/, skipping README.md, NOTES.md, run.md, eval-report.md, the screenshots, node_modules/, .cloudflare/, .wrangler/, dist/, traces/, .env and .dev.vars. Rename the Workers and hosted resources to step 11, create a Neon branch step-11 from step-10, and point everything at it. Run all tests and the eval.
 ```
 
 **2. Your design call: the shape of the job.** First, without Claude, write the table yourself in the Decisions table of `NOTES.md`: each part of the AP job as a rule, a Workflow step, the agent's judgement or a subagent's narrow task, with your reason, and commit it in GitHub Desktop (`step-11: design call`) before you ask Claude ([how](../docs/design-calls.md)). Then let Claude challenge it.

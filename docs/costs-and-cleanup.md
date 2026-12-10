@@ -28,6 +28,8 @@ From step 8, every push runs the golden set. Keep it affordable: run it with the
 
 The bootcamp uses one branch per step from step 3 (`step-03` to `step-25`), which is more than Neon's Free plan allows at once. Delete a step's branch as soon as its grade is in, keeping only the step you are working on and the one before it. Regression runs in step 19 on create and delete their own branches, so check none are left behind.
 
+**Why so many branches?** A Neon branch is a full copy of a database, made in seconds without copying the data. Because Claude writes your migrations and can be wrong, each step and each regression run gets its own copy: a bad migration damages only that branch, which is deleted and made again from its parent, and no two runs collide. An idle branch scales to zero, and Neon can delete a branch on its own at a time you set, at most 30 days ahead ([branch expiration](https://neon.com/docs/guides/branch-expiration)). A branch never merges back, so the migration file, not the branch, moves forward. And it copies its parent's data, roles and passwords, so you branch from sample data, never from a client's production data. AWS previewed the same idea for Aurora PostgreSQL in December 2026, and one AWS engineer's [post](https://builder.aws.com/content/3MISi36HkFzQjTRWcLL8kPvDAOf/introducing-database-branching-for-amazon-aurora-postgresql) presents it as a fit for AI agents that work in parallel and make mistakes.
+
 ## After a step is graded
 
 You may delete:

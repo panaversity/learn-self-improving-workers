@@ -60,7 +60,7 @@ Tags are final. To fix something after tagging, commit the fix and add a new tag
 
 ## 7. Keep secrets out of git
 
-- Keep local values in `.env` (Node scripts) and `.dev.vars` (Workers), and deployed values in `wrangler secret put` and your Console workspace. The `.gitignore` already keeps them out of git.
+- Keep local values in `.env` (Node scripts) and `.dev.vars` (Workers), and deployed values in Worker secrets (`cf workers secrets update`) and your Console workspace. The `.gitignore` already keeps them out of git.
 - Never commit an API key, a vault credential, a token or a connection string. Commit `.env.example` and `.dev.vars.example` with placeholders.
 - Never commit a trace or a transcript that holds a real person's data or a key. The bootcamp's data is made up, so keep it that way: use only synthetic companies, people and invoices. In the capstone, a client of your own may give you real records only if they are anonymised, with the client's written permission.
 - Turn on **secret scanning** and **push protection** for your fork (on GitHub, **Settings → Advanced Security**, or **Code security** on older pages), so GitHub blocks a push that contains a known kind of key. From step 8, your CI also runs a secret scan on every push.

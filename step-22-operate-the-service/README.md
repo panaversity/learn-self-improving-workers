@@ -77,7 +77,7 @@ Selling the work means selling reliability. A customer forgives a slow day they 
 **1. Start a new thread for this step, then copy your step 21 code.**
 
 ```text
-Copy my step-21 code into step-22-operate-the-service/, skipping README.md, NOTES.md, run.md, eval-report.md, the screenshots, node_modules/, .wrangler/, dist/, traces/, .env and .dev.vars. Rename the Workers, the R2 bucket and the hosted resources to step 22, create a Neon branch step-22 from step-21, and point everything at it. Run all tests and the eval.
+Copy my step-21 code into step-22-operate-the-service/, skipping README.md, NOTES.md, run.md, eval-report.md, the screenshots, node_modules/, .cloudflare/, .wrangler/, dist/, traces/, .env and .dev.vars. Rename the Workers, the R2 bucket and the hosted resources to step 22, create a Neon branch step-22 from step-21, and point everything at it. Run all tests and the eval.
 ```
 
 **2. Your design call: the service levels Stockroom promises.** The rail: every service level is measured from the case record and the inbox, never estimated. Yours: which three or four service levels a customer would care about, the target for each plan, and the error budget. Promise too much and you break it every week; promise too little and nobody buys. Think it through yourself first: in the Decisions table of `NOTES.md`, write at least two ways to do it, the one you choose and why, and commit it in GitHub Desktop (`step-22: design call`) before you ask Claude, so your history shows you decided first ([how](../docs/design-calls.md)). Then let Claude challenge you.

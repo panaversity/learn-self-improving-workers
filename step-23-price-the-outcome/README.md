@@ -73,7 +73,7 @@ Selling the work changes what you are responsible for. A software seat is paid f
 **1. Start a new thread for this step, then copy your step 22 code.**
 
 ```text
-Copy my step-22 code into step-23-price-the-outcome/, skipping README.md, NOTES.md, run.md, eval-report.md, the screenshots, node_modules/, .wrangler/, dist/, traces/, .env and .dev.vars. Rename the Workers, the R2 bucket and the hosted resources to step 23, create a Neon branch step-23 from step-22, and point everything at it. Run all tests and the eval.
+Copy my step-22 code into step-23-price-the-outcome/, skipping README.md, NOTES.md, run.md, eval-report.md, the screenshots, node_modules/, .cloudflare/, .wrangler/, dist/, traces/, .env and .dev.vars. Rename the Workers, the R2 bucket and the hosted resources to step 23, create a Neon branch step-23 from step-22, and point everything at it. Run all tests and the eval.
 ```
 
 **2. Your design call: the price.** The rails: only an outcome the accounting system confirmed is billed, never twice, and never to the wrong company. Yours: the monthly minimum, the price per invoice closed, the credit when Stockroom gets one wrong, and the target margin, checked against your step 20 cost report. A price is a decision you will have to defend to a customer. Think it through yourself first: in the Decisions table of `NOTES.md`, write at least two ways to do it, the one you choose and why, and commit it in GitHub Desktop (`step-23: design call`) before you ask Claude, so your history shows you decided first ([how](../docs/design-calls.md)). Then let Claude challenge you.

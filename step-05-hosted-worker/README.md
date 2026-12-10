@@ -74,7 +74,7 @@ A hosted runtime takes the loop off your hands, but not the responsibility. Ever
 **1. Start a new thread for this step, then copy your step 4 code.**
 
 ```text
-Copy my step-04 code into step-05-hosted-worker/, skipping README.md, NOTES.md, run.md, node_modules/, .wrangler/, dist/, traces/, .env and .dev.vars. Rename the connector Worker to lsiw-step-05-connector, create a Neon branch step-05 from step-04 and point the connector at it. Keep the step 4 worker in worker/ for comparison, and create an empty agent/ folder.
+Copy my step-04 code into step-05-hosted-worker/, skipping README.md, NOTES.md, run.md, node_modules/, .cloudflare/, .wrangler/, dist/, traces/, .env and .dev.vars. Rename the connector Worker to lsiw-step-05-connector, create a Neon branch step-05 from step-04 and point the connector at it. Keep the step 4 worker in worker/ for comparison, and create an empty agent/ folder.
 ```
 
 **2. Your design call: what the hosted worker may do alone.** The rails: your connector is its only MCP server, its network allow list holds only your connector's host, every session has a budget, and propose_ready_to_pay never runs without a person. Yours: for each tool, allow, ask or deny, and the size of a session's budget, worked out from your step 4 costs. Think it through yourself first: in the Decisions table of `NOTES.md`, write at least two ways to do it, the one you choose and why, and commit it in GitHub Desktop (`step-05: design call`) before you ask Claude, so your history shows you decided first ([how](../docs/design-calls.md)). Then let Claude challenge you.

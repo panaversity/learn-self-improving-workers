@@ -123,7 +123,7 @@ This bootcamp follows the **[Panaversity AI Method](docs/panaversity-ai-method.m
 3. **Work in threads**, one per step, and paste the step's prompts in order.
 4. **You commit, not Claude.** Read the diff, then commit, tag and push in GitHub Desktop.
 5. **Long jobs while your computer is off** run in a cloud session on your fork, and come back as a branch you review.
-6. **Least access.** Let routine step commands run under narrow permissions, approve anything sensitive yourself, and refuse every `git push`. Keep keys in `.env` and `.dev.vars`, never in a prompt. Your worker gets the same rule in step 12.
+6. **Least access.** Let routine step commands run under narrow permissions, approve anything sensitive yourself, and refuse every `git push`. You don't type Cloudflare commands: Claude runs them, and you approve and question each one ([Let Claude Run the Cloudflare CLI](docs/cloudflare-cli-with-your-agent.md), with setups for Claude, Codex and OpenCode and prompts that teach each command). Keep keys in `.env` and `.dev.vars`, never in a prompt. Your worker gets the same rule in step 12.
 7. **Improve, then check and commit.** Run the step's tests and checklist, grade the work out of 10 with evidence, and improve it in rounds toward 9.5 (the [Dr. Gilsdorf method](https://agentfactory.panaversity.org/claude-and-chatgpt-2/new-way-of-working/how-the-panaversity-team-works/#how-do-we-improve-the-work)). A failed test or a cross-tenant leak means the step isn't done, whatever the grade says. For milestone steps, get a second AI's independent review.
 
 ### Set up: fork, clone and sync

@@ -78,7 +78,7 @@ A `TriageResult` schema in `step-09-prompts-and-structured-output/shared/`: per 
 **1. Start a new thread for this step, then copy your step 8 code.**
 
 ```text
-Copy my step-08 code into step-09-prompts-and-structured-output/, skipping README.md, NOTES.md, run.md, eval-report.md, the screenshots, node_modules/, .wrangler/, dist/, traces/, .env and .dev.vars. Rename the Workers and hosted resources to step 9, create a Neon branch step-09 from step-08, and point everything at it. Run all tests and the eval, and keep the eval report as my baseline.
+Copy my step-08 code into step-09-prompts-and-structured-output/, skipping README.md, NOTES.md, run.md, eval-report.md, the screenshots, node_modules/, .cloudflare/, .wrangler/, dist/, traces/, .env and .dev.vars. Rename the Workers and hosted resources to step 9, create a Neon branch step-09 from step-08, and point everything at it. Run all tests and the eval, and keep the eval report as my baseline.
 ```
 
 **2. Your design call: the reason codes.** The rail: the output is checked by a schema in code, never trusted because the model was asked nicely. Yours: the fixed list of reason codes, and exactly when the worker must say it needs a person instead of picking one. Too few codes hide the problem; too many, and neither the worker nor the clerk can tell them apart. Think it through yourself first: in the Decisions table of `NOTES.md`, write at least two ways to do it, the one you choose and why, and commit it in GitHub Desktop (`step-09: design call`) before you ask Claude, so your history shows you decided first ([how](../docs/design-calls.md)). Then let Claude challenge you.

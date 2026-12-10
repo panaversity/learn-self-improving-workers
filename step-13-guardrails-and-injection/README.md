@@ -78,7 +78,7 @@ No single defence stops prompt injection: models can be fooled, filters can be b
 **1. Start a new thread for this step, then copy your step 12 code.**
 
 ```text
-Copy my step-12 code into step-13-guardrails-and-injection/, skipping README.md, NOTES.md, run.md, eval-report.md, the screenshots, node_modules/, .wrangler/, dist/, traces/, .env and .dev.vars. Rename the Workers and hosted resources to step 13, create a Neon branch step-13 from step-12, and point everything at it. Run all tests and the eval.
+Copy my step-12 code into step-13-guardrails-and-injection/, skipping README.md, NOTES.md, run.md, eval-report.md, the screenshots, node_modules/, .cloudflare/, .wrangler/, dist/, traces/, .env and .dev.vars. Rename the Workers and hosted resources to step 13, create a Neon branch step-13 from step-12, and point everything at it. Run all tests and the eval.
 ```
 
 **2. List the layers.**

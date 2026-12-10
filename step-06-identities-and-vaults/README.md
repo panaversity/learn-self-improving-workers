@@ -71,7 +71,7 @@ Most multi-tenant leaks in agent products come from one shortcut: a single power
 **1. Start a new thread for this step, then copy your step 5 code.**
 
 ```text
-Copy my step-05 code into step-06-identities-and-vaults/, skipping README.md, NOTES.md, run.md, node_modules/, .wrangler/, dist/, traces/, .env and .dev.vars. Rename the connector Worker to lsiw-step-06-connector and the hosted resources to step 6, create a Neon branch step-06 from step-05 and point the connector at it. Run all tests.
+Copy my step-05 code into step-06-identities-and-vaults/, skipping README.md, NOTES.md, run.md, node_modules/, .cloudflare/, .wrangler/, dist/, traces/, .env and .dev.vars. Rename the connector Worker to lsiw-step-06-connector and the hosted resources to step 6, create a Neon branch step-06 from step-05 and point the connector at it. Run all tests.
 ```
 
 **2. Plan the three identities.**

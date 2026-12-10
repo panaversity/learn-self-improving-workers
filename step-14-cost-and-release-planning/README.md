@@ -80,7 +80,7 @@ A `cost` report (`npm run cost`) that reads a week of traces and the runs table 
 **1. Start a new thread for this step, then copy your step 13 code.**
 
 ```text
-Copy my step-13 code into step-14-cost-and-release-planning/, skipping README.md, NOTES.md, run.md, eval-report.md, the screenshots, node_modules/, .wrangler/, dist/, traces/, .env and .dev.vars. Rename the Workers and hosted resources to step 14, create a Neon branch step-14 from step-13, and point everything at it. Run all tests and the eval.
+Copy my step-13 code into step-14-cost-and-release-planning/, skipping README.md, NOTES.md, run.md, eval-report.md, the screenshots, node_modules/, .cloudflare/, .wrangler/, dist/, traces/, .env and .dev.vars. Rename the Workers and hosted resources to step 14, create a Neon branch step-14 from step-13, and point everything at it. Run all tests and the eval.
 ```
 
 **2. Measure the cost.**

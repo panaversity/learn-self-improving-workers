@@ -40,7 +40,7 @@ The stack is the Agent Factory Stack from Part I, plus the book's Chapter 31 ref
 | Agent SDK | Claude Agent SDK for TypeScript, run locally (step 4) |
 | Hosted worker | Claude Managed Agents, with the agent and environment kept as reviewed files (step 5 on) |
 | The worker's hands | The learner's Part I MCP server (read-only lookups), reached through the MCP connector, plus custom tools for governed actions |
-| Portal, inbox and action layer | Cloudflare Workers: the portal, webhooks and the action layer (DSoR) that carries out every governed action |
+| Portal, inbox and action layer | Cloudflare Workers: the portal, webhooks and the action layer (DSoR) that carries out every governed action, deployed with the Cloudflare CLI (`cf` 1.0) from a typed `cloudflare.config.ts`, as in Part I; a Worker copied from Part I that still has `wrangler.jsonc` is converted with `cf migrate` |
 | Identity | Better Auth with the organization plugin, as in Part I: product, worker and person identities kept apart (step 6) |
 | Event inbox | Cloudflare Queues (step 7 on) |
 | Files | Cloudflare R2 for original invoice files, read with Claude's PDF support (step 15) |
@@ -65,7 +65,7 @@ Don't introduce another language, host, agent runtime or database without a main
 ├── README.md                 # bootcamp overview and roadmap
 ├── SUBMITTING.md             # how students fork, tag and submit, and the rubric
 ├── LICENSE                   # MIT
-├── .gitignore                # keeps node_modules, .wrangler, .dev.vars and .env out of forks
+├── .gitignore                # keeps node_modules, .cloudflare, .wrangler, .dev.vars and .env out of forks
 ├── assets/                   # hero images and diagrams, light and dark PNGs rendered from assets/src/*.svg
 ├── docs/                     # student guides: panaversity-ai-method.md (linked from the README and every step), desired-outcomes.md (the four shared outcomes and this program's stage), take-charge-of-your-own-learning.md (how to be a self-directed learner, linked from the README, the method page and every step's Reflection item), design-calls.md (rails, defaults and design calls, and the Decisions table, linked from the README and every step's design call and Decisions item), ccdv-f-skills-map.md, costs-and-cleanup.md, quratulain-zero-cost-ai-workflow.md (the Quratulain Zero-Cost AI Workflow, written for this program only: it covers how to reach zero cost here and never mentions the other Panaversity programs), selling-the-work.md, student-guide.md (the Student Guide for learners taking the bootcamp in a class: 20 classes mapped to the steps in the seven milestones, with objectives, deliverables, each class's design calls, in-class and at-home work, and the reading for the next class; its diagrams are assets/class-*-light/-dark.png from assets/src/class-*.svg. It is kept in sync with an instructor-only Instructor Guide and slide decks, and it must never link them. When steps change, update the affected classes)
 └── step-NN-<name>/           # one folder per step
@@ -107,7 +107,7 @@ Don't introduce another language, host, agent runtime or database without a main
   28. `step-28-timed-practice`: an exam-day plan, the Connector sample re-sit, Mock A and Mock B (in `mock-a/` and `mock-b/`, 70 questions each), a readiness gate and the booking decision (the learner's design call)
 - **Every step builds on the same worker.** No standalone exercises: evals, guardrails, memory and pricing are all learned by building them into Stockroom's AP desk worker.
 - **Each step is self-contained and starts from a copy of the previous step's code.** Never import code across step folders. Each step has its own `package.json`, config, `tsconfig.json` and lockfile. No root workspace.
-- Each step's first prompt copies the previous step's code into the new folder, skipping `README.md`, `NOTES.md`, `node_modules/`, `.wrangler/`, `dist/`, `.dev.vars` and `.env`, and renames anything deployed. Keep that prompt when editing a step.
+- Each step's first prompt copies the previous step's code into the new folder, skipping `README.md`, `NOTES.md`, `node_modules/`, `.cloudflare/`, `.wrangler/`, `dist/`, `.dev.vars` and `.env`, and renames anything deployed. Keep that prompt when editing a step.
 - Each step folder holds up to four parts: `worker/` (the local loop, steps 1 to 4), `connector/` (the MCP server, from step 3), `agent/` (the hosted worker as files, from step 5), `portal/` (portal, webhooks, inbox, Workflows and memory service, from step 6) and `actions/` (the action layer, from step 12). Deployed Workers are named `lsiw-step-NN-<part>` (for example `lsiw-step-07-portal`), and Managed Agents resources carry the step number, so earlier steps stay live while they are graded.
 - **One Neon branch per step** from step 3, in a Neon project made for this bootcamp, created from the previous step's branch by each step's copy prompt; regression runs in step 19 on use their own short-lived branches.
 - Prompts must never ask Claude to write or edit a step's `README.md`. Learner write-ups go in `NOTES.md` in the step folder.
@@ -148,6 +148,7 @@ This file is also read by the learner's own Claude in their fork, so this rule i
 
 Run commands from inside the step folder. Provide these scripts in every step so the commands stay the same: `dev`, `test`, `typecheck`, `eval` (from step 8) and `deploy` (from step 5).
 
+- **The agent runs the Cloudflare CLI, the learner doesn't.** Learners never type `cf` or `wrangler` commands: prompts ask Claude (or Codex or OpenCode) to run them, and the learner approves each one and asks for an explanation. The exception is a secret value: Claude writes the `cf workers secrets update <NAME>` command, and the learner runs it in their own terminal and pastes the value, so no key enters a chat. `docs/cloudflare-cli-with-your-agent.md` is the learner-facing guide (agent rules for Claude, Codex and OpenCode, and prompts that teach each command).
 - **Secrets:** `.dev.vars` for Workers, `.env` for local Node scripts, both git-ignored; commit `.dev.vars.example` and `.env.example`. Never commit an API key, a vault credential or a connection string.
 - **Spend:** every API key lives in a bootcamp-only Console workspace with a spending limit. Every run has a dollar cap.
 - **Deploying:** only deploy or create hosted resources when asked.
@@ -216,7 +217,7 @@ The same rules as Part I:
 
 ## Git
 
-Small, focused commits with descriptive messages. Don't commit build output, `node_modules/`, `.wrangler/`, `.dev.vars`, `.env` or secrets. Don't rewrite published history.
+Small, focused commits with descriptive messages. Don't commit build output, `node_modules/`, `.cloudflare/`, `.wrangler/`, `.dev.vars`, `.env` or secrets. Don't rewrite published history.
 
 ## Useful references
 

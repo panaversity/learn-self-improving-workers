@@ -1173,7 +1173,7 @@ Help me understand the problem and guide me through fixing it, one step at a tim
 - **You keep the code, not Claude.** Claude never commits or pushes; you read every change and commit it yourself.
 - **You make the design calls.** Write your options and your choice first and commit them; Claude challenges, but never picks.
 - **Your fork is public.** Nothing confidential goes in it: no secrets, no real client's data, names, prices or documents, even with names removed.
-- **No secrets in git.** Keys go in `.env` and `.dev.vars` (never committed) and `wrangler secret put`. If you commit one, rotate it first, then clean it up.
+- **No secrets in git.** Keys go in `.env` and `.dev.vars` (never committed) and Worker secrets (`cf workers secrets update`). If you commit one, rotate it first, then clean it up.
 - **A spending limit before any run.** Every run has a budget, and your workspace has a monthly limit.
 - **Bootcamp accounts only.** Use Console, Cloudflare, Neon and Stripe (test mode) accounts made for the bootcamp, never a client's or an employer's.
 - **Never paste a sample exam or mock question into an AI.**

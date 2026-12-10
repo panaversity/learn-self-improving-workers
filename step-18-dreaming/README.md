@@ -70,7 +70,7 @@ A `dream` job in the portal Worker, scheduled weekly per company and after any r
 **1. Start a new thread for this step, then copy your step 17 code.**
 
 ```text
-Copy my step-17 code into step-18-dreaming/, skipping README.md, NOTES.md, run.md, eval-report.md, the screenshots, node_modules/, .wrangler/, dist/, traces/, .env and .dev.vars. Rename the Workers, the R2 bucket and the hosted resources to step 18, create a Neon branch step-18 from step-17, and point everything at it. Run all tests and the eval.
+Copy my step-17 code into step-18-dreaming/, skipping README.md, NOTES.md, run.md, eval-report.md, the screenshots, node_modules/, .cloudflare/, .wrangler/, dist/, traces/, .env and .dev.vars. Rename the Workers, the R2 bucket and the hosted resources to step 18, create a Neon branch step-18 from step-17, and point everything at it. Run all tests and the eval.
 ```
 
 **2. Give the dream something to find.**

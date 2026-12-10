@@ -77,7 +77,7 @@ A worker that can act is only as safe as the place its actions pass through. If 
 **1. Start a new thread for this step, then copy your step 11 code.**
 
 ```text
-Copy my step-11 code into step-12-action-layer/, skipping README.md, NOTES.md, run.md, eval-report.md, the screenshots, node_modules/, .wrangler/, dist/, traces/, .env and .dev.vars. Rename the Workers and hosted resources to step 12, create a Neon branch step-12 from step-11, and point everything at it. Run all tests and the eval.
+Copy my step-11 code into step-12-action-layer/, skipping README.md, NOTES.md, run.md, eval-report.md, the screenshots, node_modules/, .cloudflare/, .wrangler/, dist/, traces/, .env and .dev.vars. Rename the Workers and hosted resources to step 12, create a Neon branch step-12 from step-11, and point everything at it. Run all tests and the eval.
 ```
 
 **2. Plan the action lifecycle.**

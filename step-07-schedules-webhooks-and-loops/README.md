@@ -70,7 +70,7 @@ The step 6 portal Worker gains: a cron trigger that, every 15 minutes, finds the
 **1. Start a new thread for this step, then copy your step 6 code.**
 
 ```text
-Copy my step-06 code into step-07-schedules-webhooks-and-loops/, skipping README.md, NOTES.md, run.md, the screenshots, node_modules/, .wrangler/, dist/, traces/, .env and .dev.vars. Rename the Workers to lsiw-step-07-connector and lsiw-step-07-portal and the hosted resources to step 7, create a Neon branch step-07 from step-06, and point both Workers at it. Run all tests, including the session matrix.
+Copy my step-06 code into step-07-schedules-webhooks-and-loops/, skipping README.md, NOTES.md, run.md, the screenshots, node_modules/, .cloudflare/, .wrangler/, dist/, traces/, .env and .dev.vars. Rename the Workers to lsiw-step-07-connector and lsiw-step-07-portal and the hosted resources to step 7, create a Neon branch step-07 from step-06, and point both Workers at it. Run all tests, including the session matrix.
 ```
 
 **2. Plan the triggers.**
