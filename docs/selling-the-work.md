@@ -44,7 +44,7 @@ The book puts it in one line, in [Case 4](https://agentfactory.panaversity.org/c
 
 ## Before you sell to a real client
 
-This bootcamp uses made-up companies and Stripe test mode. Before a real customer, you also need a contract that says what you are responsible for, insurance where your field requires it, the customer's data protection rules, and a person accountable for every approval the worker can't give. Learn those from professionals in your field, and never let the worker approve what a qualified person must.
+This bootcamp uses made-up companies and Stripe test mode. Before a real customer, you also need a contract that says what you are responsible for, insurance where your field requires it, the customer's data protection rules, and a person accountable for every approval the worker can't give. Learn those from professionals in your field. If you can't find one, interview Claude as the expert and check each claim against a primary source ([how](take-charge-of-your-own-learning.md#when-you-need-an-expert-and-cant-find-one-interview-ai)), but a qualified person still signs anything high-stakes, and never let the worker approve what a qualified person must.
 
 ---
 
