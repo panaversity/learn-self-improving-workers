@@ -14,6 +14,11 @@ The worker leaves your laptop. In this step you move the AP worker to Claude Man
 - [23.7 Where can the worker send data?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/the-sandbox-and-its-network/). A sandbox with a network allow list, where every host is a whole open door.
 - [23.8 Which tools may run without asking?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/permission-policies/). Allow, ask and decide, per tool.
 
+**Optional viewing** (Anthropic describing its own product, so read its claims as Anthropic's):
+
+- [Claude Managed Agents and the evolution of agentic surfaces](https://www.youtube.com/watch?v=K0X9QDRkIdg) (Gagan Bhat and Isabella Kai He of Anthropic, AI Engineer, 31 minutes), with the write-up [Scaling Managed Agents: decoupling the brain from the hands](https://www.anthropic.com/engineering/managed-agents). Why Anthropic moved from the Messages API and the Agent SDK to a hosted runtime, the agent, environment and session from 23.2, and the session's events from 23.3. It also shows features this step doesn't use (memory, outcomes, scheduled agents); build what the step asks.
+- [Claude Managed Agents on Cloudflare Sandboxes](https://blog.cloudflare.com/claude-managed-agents/) (Cloudflare blog, May 2026). The same brain-and-hands split with the hands on Cloudflare: each session's tools run in a Cloudflare sandbox, with outbound traffic through proxies or Workers that can add credentials and allow only certain endpoints. Useful when a client wants execution on their own cloud account. Optional; this step uses Managed Agents' own environment. Read it as Cloudflare's description of its product.
+
 **Official docs:**
 
 - [Managed Agents overview](https://platform.claude.com/docs/en/managed-agents/overview) and [quickstart](https://platform.claude.com/docs/en/managed-agents/quickstart).
